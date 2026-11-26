@@ -380,7 +380,7 @@ export default async function SkillPage() {
           <p>
             So trees get finished by a shortcut. You write the first levels in full, then follow one option
             per scene down to an ending and delete the options nobody followed. We did exactly this, and the
-            script that does it is still in the repo. <Link href={`/story/${METAMORPHOSIS}/tree`}>The Metamorphosis</Link>{" "}
+            script that does it is still in the repo. {books.some((b) => b.id === METAMORPHOSIS) ? <Link href={`/story/${METAMORPHOSIS}/tree`}>The Metamorphosis</Link> : "The Metamorphosis"}{" "}
             shows the shape: 1, 3, 9 and 24 scenes on its first four levels, then 27, 32, 37. The tripling
             stops and long single lines take over.
           </p>
