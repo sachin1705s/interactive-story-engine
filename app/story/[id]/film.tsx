@@ -110,12 +110,22 @@ export default function Film({
           </button>
         ) : (
           <div className="film-words" key={`${node.id}:${page}`}>
-            <p className="film-caption">{typeset(current.text.replace(/\s*\n+\s*/g, " "))}</p>
+            <p className={`film-caption${current.text.length > 480 ? " longer" : current.text.length > 300 ? " long" : ""}`}>
+              {typeset(current.text.replace(/\s*\n+\s*/g, " "))}
+            </p>
             {error && <p className="film-error">{error}</p>}
             {!last ? null : node.ending ? (
               <div className="film-end">
                 <strong>The End</strong>
-                <span>{node.beat !== null ? "As it happened" : "A course history did not take"}</span>
+                <span>
+                  {story.narration === "history"
+                    ? node.beat !== null
+                      ? "As it happened"
+                      : "A course history did not take"
+                    : node.beat !== null
+                      ? "The original ending"
+                      : "An ending the author never wrote"}
+                </span>
                 {lastFork && (
                   <button onClick={() => onGo(lastFork, pagesOf(story.nodes[lastFork]).length - 1, "back")}>
                     Back to the last untried fork
@@ -164,6 +174,8 @@ function Plates({ src, alt }: { src: string; alt: string }) {
   const [state, setState] = useState<"loading" | "ready" | "failed">("loading");
   const [count, setCount] = useState(0);
   const [attempt, setAttempt] = useState(0);
+  /** Pictures found to be taller than wide: plates drawn for a book page. */
+  const [tall, setTall] = useState<Record<string, boolean>>({});
   if (src !== top) {
     if (state === "ready") setUnder(top);
     setTop(src);
@@ -175,7 +187,11 @@ function Plates({ src, alt }: { src: string; alt: string }) {
     <div className="film-plates">
       {under && under !== top && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={under} src={under} alt="" className={`film-plate drift-${(count + 3) % 4}`} />
+        <img key={under} src={under} alt="" className={`film-plate drift-${(count + 3) % 4}${tall[under] ? " tall" : ""}`} />
+      )}
+      {state === "ready" && tall[top] && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={`back:${top}`} src={top} alt="" className="film-back" />
       )}
       {state !== "failed" && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -183,8 +199,12 @@ function Plates({ src, alt }: { src: string; alt: string }) {
           key={top}
           src={attempt ? `${top}?retry=${attempt}` : top}
           alt={alt}
-          className={`film-plate drift-${count % 4}${state === "ready" ? "" : " unseen"}`}
-          onLoad={() => setState("ready")}
+          className={`film-plate drift-${count % 4}${state === "ready" ? "" : " unseen"}${tall[top] ? " tall" : ""}`}
+          onLoad={(e) => {
+            const img = e.currentTarget;
+            if (img.naturalHeight > img.naturalWidth) setTall((t) => ({ ...t, [top]: true }));
+            setState("ready");
+          }}
           onError={() => setState("failed")}
         />
       )}

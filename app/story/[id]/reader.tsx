@@ -80,34 +80,45 @@ export default function Reader({ id }: { id: string }) {
     [id],
   );
 
+  /** Scenes being written, by choice: a click and writing ahead share one request. */
+  const writing = useRef(new Map<string, Promise<StoryNode>>());
+  const write = useCallback(
+    (nodeId: string, choiceId: string) => {
+      const going = writing.current.get(choiceId);
+      if (going) return going;
+      const job = (async () => {
+        const res = await fetch(`/api/stories/${id}/choose`, writeRequest(loadConnection(), { nodeId, choiceId }));
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "That branch could not be written.");
+        const child = data as StoryNode;
+        setStory((s) => {
+          if (!s) return s;
+          const parent = s.nodes[nodeId];
+          return {
+            ...s,
+            nodes: {
+              ...s.nodes,
+              [child.id]: child,
+              [nodeId]: { ...parent, choices: parent.choices.map((c) => (c.id === choiceId ? { ...c, childId: child.id } : c)) },
+            },
+          };
+        });
+        return child;
+      })();
+      writing.current.set(choiceId, job);
+      job.catch(() => {}).finally(() => writing.current.delete(choiceId));
+      return job;
+    },
+    [id],
+  );
+
   async function pick(node: StoryNode, choice: Choice) {
     if (pending) return;
     if (choice.childId && story?.nodes[choice.childId]) return go(choice.childId, 0, "fwd", node.id);
     setPending(choice.id);
     setError("");
     try {
-      const res = await fetch(
-        `/api/stories/${id}/choose`,
-        writeRequest(loadConnection(), { nodeId: node.id, choiceId: choice.id }),
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "That branch could not be written.");
-      const child = data as StoryNode;
-      setStory((s) => {
-        if (!s) return s;
-        const parent = s.nodes[node.id];
-        return {
-          ...s,
-          nodes: {
-            ...s.nodes,
-            [child.id]: child,
-            [node.id]: {
-              ...parent,
-              choices: parent.choices.map((c) => (c.id === choice.id ? { ...c, childId: child.id } : c)),
-            },
-          },
-        };
-      });
+      const child = await write(node.id, choice.id);
       go(child.id, 0, "fwd", node.id);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -184,13 +195,26 @@ export default function Reader({ id }: { id: string }) {
   const ahead: string[] = [];
   if (story && node) {
     if (!last) ahead.push(panelSrc(story, pageKey(node, page + 1)));
-    else
-      for (const c of node.choices) {
-        const child = c.childId ? story.nodes[c.childId] : null;
-        if (child) ahead.push(panelSrc(story, pageKey(child, 0)));
-      }
+    // The opening picture of every scene a choice here leads to, as soon as that scene exists.
+    for (const c of node.choices) {
+      const child = c.childId ? story.nodes[c.childId] : null;
+      if (child) ahead.push(panelSrc(story, pageKey(child, 0)));
+    }
   }
   const aheadKey = ahead.join("|");
+
+  // Write ahead: on arriving at a scene, start writing every scene its choices lead to, so the
+  // reader's pick is ready by the time they have read to the decision. Only with the machine's
+  // own model: a visitor's key is not spent on scenes they may never read.
+  const hereId = node?.id;
+  const unwritten =
+    story && node && !story.sealed && !story.published && !node.ending
+      ? node.choices.filter((c) => !c.childId).map((c) => c.id).join("|")
+      : "";
+  useEffect(() => {
+    if (!hereId || !unwritten || loadConnection().apiKey) return;
+    for (const choiceId of unwritten.split("|")) write(hereId, choiceId).catch(() => {});
+  }, [hereId, unwritten, write]);
   useEffect(() => {
     for (const src of aheadKey ? aheadKey.split("|") : []) new Image().src = src;
   }, [aheadKey]);

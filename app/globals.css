@@ -2957,3 +2957,183 @@ header.nav.bar {
     display: inline;
   }
 }
+
+/* The story put forward in the hero. */
+.feature {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  max-width: 600px;
+  margin-top: 34px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--cream);
+  text-decoration: none;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+  transition: transform 0.35s var(--ease);
+}
+
+.feature:hover {
+  transform: translateY(-3px);
+}
+
+.feature img {
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.feature-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px 22px 22px;
+}
+
+.feature-words strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.feature-line {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+
+.feature .btn {
+  margin-top: auto;
+}
+
+@media (max-width: 560px) {
+  .feature {
+    grid-template-columns: 1fr;
+  }
+
+  .feature img {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
+
+/* The create form, kept compact so it does not outgrow the hero. */
+.hero .form {
+  width: 100%;
+  max-width: 430px;
+  justify-self: end;
+  padding: 14px;
+  gap: 10px;
+  border-radius: 16px;
+}
+
+.hero .form .label {
+  font-size: 10.5px;
+}
+
+.hero .form .field {
+  gap: 4px;
+}
+
+.hero .form .field input,
+.hero .form .field textarea,
+.hero .form .field select {
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.hero .form .field textarea {
+  min-height: 104px;
+}
+
+.hero .form .tabs {
+  padding: 3px;
+  border-radius: 9px;
+}
+
+.hero .form .tabs button {
+  padding: 6px 10px;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+.hero .form .starters {
+  gap: 5px;
+}
+
+.hero .form .starters button {
+  padding: 5px 9px;
+  font-size: 10.5px;
+  border-radius: 7px;
+}
+
+/* The key and the model sit side by side. */
+.hero .form .connect {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  padding-top: 10px;
+}
+
+.hero .form .connect > .tabs,
+.hero .form .connect > .hint,
+.hero .form .connect > .field:has(input[type="url"]) {
+  grid-column: 1 / -1;
+}
+
+.hero .form .hint {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.hero .form .btn {
+  padding: 10px 16px;
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .hero .form {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 700px) {
+  /* Below 16px, phones zoom the page when a field is tapped. */
+  .hero .form .field input,
+  .hero .form .field textarea,
+  .hero .form .field select {
+    font-size: 16px;
+  }
+}
+
+/* A plate drawn tall for a book page: shown whole, over a blurred copy of itself. */
+.film-back {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  filter: blur(26px) brightness(0.45) saturate(0.9);
+}
+
+.film-plate.tall {
+  object-fit: contain;
+  animation: none;
+}
+
+/* A long passage written for a book page is set smaller so it still sits on the picture. */
+.film-caption.long {
+  font-size: clamp(14px, 1.72cqw, 28px);
+  max-width: 88cqw;
+}
+
+.film-caption.longer {
+  font-size: clamp(13px, 1.4cqw, 23px);
+  max-width: 90cqw;
+  line-height: 1.24;
+}

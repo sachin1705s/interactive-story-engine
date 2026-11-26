@@ -746,7 +746,113 @@ export default async function SkillPage() {
         </section>
 
         <section>
-          <span className="label">Part 5 · Limits</span>
+          <span className="label">Part 5 · Real time</span>
+          <h3>Can a story branch while you read it?</h3>
+          <p>
+            Every story on the shelf is finished before anyone opens it: written to the last ending, drawn,
+            sealed. That is safe and it is also a ceiling. A sealed story can only offer the choices we paid
+            to write. The other way is to write the next scene while you are reading this one, so the book
+            has no back wall. Whether that works is a question of speed, so we timed it.
+          </p>
+          <div className="table-scroll">
+            <table className="loose">
+              <thead>
+                <tr>
+                  <th>Step</th>
+                  <th>Time</th>
+                  <th>How we got it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Reading one caption</td>
+                  <td>8 to 10 seconds</td>
+                  <td>An estimate: about 30 words at an ordinary reading pace</td>
+                </tr>
+                <tr>
+                  <td>Drawing one wide picture, GPU warm</td>
+                  <td>4 to 6 seconds</td>
+                  <td>Four pictures in a row at 896 by 504 on the T4</td>
+                </tr>
+                <tr>
+                  <td>The first picture after the GPU has slept</td>
+                  <td>25 seconds</td>
+                  <td>One request, after the GPU&rsquo;s 60-second idle shutdown</td>
+                </tr>
+                <tr>
+                  <td>Writing one scene: five captions and its choices</td>
+                  <td>about 30 seconds</td>
+                  <td>Napoleon&rsquo;s 57 scenes took 6.1 minutes, five at a time</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="small">
+            Each figure is from one short run on one machine. Treat them as the right size, not as a
+            benchmark.
+          </p>
+          <p>
+            Two things follow. Pictures already keep up: one draws in about half the time it takes to read
+            the caption before it. Scenes do not, if you wait for the click. Thirty seconds of nothing after
+            a choice is where a reader leaves.
+          </p>
+          <p>
+            But a scene takes 45 to 60 seconds to read, and the engine knows the two or three places you can
+            go next. So the reader now writes ahead: the moment you arrive at a scene, it starts writing
+            every scene its choices lead to, side by side, and draws the opening picture of each as soon as
+            its text exists. By the time you reach the decision, all of them are usually waiting. The rest
+            of the chosen scene&rsquo;s pictures draw one page ahead of you.
+          </p>
+          <div className="table-scroll">
+            <table className="loose">
+              <thead>
+                <tr>
+                  <th />
+                  <th>Written when you click</th>
+                  <th>Written ahead</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Wait after a choice</td>
+                  <td>About 30 seconds</td>
+                  <td>None, if you took longer than 30 seconds over the scene</td>
+                </tr>
+                <tr>
+                  <td>Scenes written for each scene read</td>
+                  <td>1</td>
+                  <td>2 or 3</td>
+                </tr>
+                <tr>
+                  <td>What is wasted</td>
+                  <td>Nothing</td>
+                  <td>In a tree, every scene you did not pick. In a woven story, little: another reading arrives there</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            That last row is why weaving and real time fit together. A tree written ahead throws away two
+            scenes in three. A woven story keeps them, because the scene you passed over is a shared scene
+            or a turn that some other road leads into.
+          </p>
+          <p>
+            What would make this good, and not only possible, is the two models. The text model has to hold
+            a plan across scenes it writes minutes apart, which is the job the strands and the
+            &ldquo;what is certain&rdquo; list do for it now; the one we use manages it with slips (see the
+            pitfalls below). The picture model has to draw what the caption says at the speed this one
+            draws, and this one does not: it is fast because it is small, and it wanders because it is small.
+            A model that follows the page as well as the large ones do, in five seconds, is the missing
+            piece. With both, nothing has to be sealed, and a story can keep going for as long as someone is
+            reading it.
+          </p>
+          <p className="lesson">
+            Lesson: you do not need a faster model to remove the wait, only to start before the reader asks.
+          </p>
+        </section>
+
+        <section>
+          <span className="label">Part 6 · Limits</span>
           <h3>What still goes wrong</h3>
 
           <h4>Pitfall 1: Small differences do not survive a shared scene</h4>
@@ -789,7 +895,7 @@ export default async function SkillPage() {
         </section>
 
         <section>
-          <span className="label">Part 6 · The rules, as a skill</span>
+          <span className="label">Part 7 · The rules, as a skill</span>
           <h3>Get the skill</h3>
           <p>
             Everything above, and the rest of how these stories are made (designing a choice, pacing pages,

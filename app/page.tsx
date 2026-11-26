@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { EMPTY, loadConnection, saveConnection, writeRequest, type Connection } from "@/lib/connection";
-import { thumbSrc } from "@/lib/panel";
+import { panelSrc, thumbSrc } from "@/lib/panel";
 import { STYLES, type StorySummary, type StyleId } from "@/lib/types";
 
 const STARTERS = [
@@ -12,6 +12,9 @@ const STARTERS = [
   { label: "The Yellow Wallpaper", url: "https://gutenberg.pglaf.org/1/9/5/1952/1952-0.txt" },
   { label: "The Metamorphosis", url: "https://gutenberg.pglaf.org/5/2/0/5200/5200-0.txt" },
 ];
+
+/** The story shown first: Napoleon, the first told in captions. */
+const FEATURED = "s-00dffed8c19a";
 
 interface Config {
   canCreate: boolean;
@@ -67,6 +70,9 @@ export default function Home() {
     }
   }
 
+  // The story put forward in the hero, when it is on this shelf.
+  const featured = stories?.find((st) => st.id === FEATURED && st.status === "ready");
+
   return (
     <>
       <header className="nav">
@@ -107,6 +113,20 @@ export default function Home() {
                   Give it a link or paste text. Works on pages with the story as text. Use stories you have
                   the right to adapt; public-domain texts are safe.
                 </p>
+              )}
+              {featured?.rootId && (
+                <Link href={`/story/${featured.id}`} className="feature">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={panelSrc(featured, `${featured.rootId}-p2`)} alt="" />
+                  <span className="feature-words">
+                    <span className="label">Start here</span>
+                    <strong>{featured.title}</strong>
+                    <span className="feature-line">From Toulon to Saint Helena. You make his decisions.</span>
+                    <span className="btn">
+                      Try it <span className="ar">→</span>
+                    </span>
+                  </span>
+                </Link>
               )}
             </div>
 

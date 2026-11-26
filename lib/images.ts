@@ -4,10 +4,9 @@ import { STYLES } from "./types";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-/** Same seed for every panel of a story keeps the rendering style steady. */
-function seedFor(storyId: string) {
+function seedFor(text: string) {
   let h = 2166136261;
-  for (const ch of storyId) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  for (const ch of text) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return h >>> 0;
 }
 
@@ -63,7 +62,10 @@ export function panel(storyId: string, key: string): Promise<Buffer> {
     const [width, height] = story.format === "documentary" ? [896, 504] : page ? [512, 768] : [768, 512];
     // The model reads only the start of a long prompt, so the style and the period come first and stay short.
     const prompt = [STYLES[story.style].prompt, story.bible?.period, subject].filter(Boolean).join(", ");
-    const png = await render(prompt, seedFor(storyId), width, height);
+    // A book keeps one seed so its plates match. Wide frames get a seed each: with one seed
+    // the model composed every frame the same way, whatever the caption said.
+    const seed = seedFor(story.format === "documentary" ? `${storyId}:${key}` : storyId);
+    const png = await render(prompt, seed, width, height);
     await writeImage(storyId, key, png);
     return png;
   });
