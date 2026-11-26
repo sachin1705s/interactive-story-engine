@@ -1,6 +1,6 @@
 ---
 name: branching-adaptation
-description: Turn a finished linear story (a short story, a chapter, a plot summary, a manga synopsis) into a branching, illustrated story where the reader steers the protagonist. Use when adapting a source into branches, designing or reviewing choices, deciding where branches rejoin or end, pacing pages, writing scene and picture prompts, choosing a picture style, laying the story out as a book, taking a story from source to finished, or checking a branch graph. Built for the Inkfork engine but the rules apply to any choice-based adaptation.
+description: Turn a finished linear story (a short story, a chapter, a plot summary, a manga synopsis) into a branching, illustrated story where the reader steers the protagonist. Use when adapting a source into branches, designing or reviewing choices, deciding where branches rejoin or end, pacing pages, writing scene and picture prompts, choosing a picture style, laying the story out as a book or as captioned frames, writing the next scenes while the reader reads, taking a story from source to finished, or checking a branch graph. Built for the Inkfork engine but the rules apply to any choice-based adaptation.
 ---
 
 # Branching adaptation
@@ -125,6 +125,18 @@ number of paths.
 - **So the lasting consequence of a choice is which strand the reader is in.**
   Small differences between paths do not survive a shared scene; do not
   promise that they do.
+- **One decision per stage.** A stage that packs two decisions loses the first
+  one: the reader picks it, and the next scene opens years later with its
+  result never told. Give each stage one decision, tell the others as events,
+  and open the next stage by showing what the last decision did.
+- **A premise changes the vocabulary.** If a strand's premise removes a title,
+  a marriage, a death or a possession, every later scene of that strand must
+  stop using the words that depended on it. A strand where the crown was
+  refused has no emperor, no empress and no abdication. List those words when
+  you plan the strand.
+- **A turn does not undo itself.** A turn whose only road is the option the
+  reader just refused teaches them that choosing is pointless. If nothing
+  else can follow, the departure was not a real option; cut it.
 - **Count.** About three scenes per strand per stage: 9 stages and 3 strands is
   some 70 scenes, every one of them asking, with thousands of readings.
 
@@ -154,6 +166,13 @@ number of paths.
 - The last page ends on the decision. The choice comes out of the dramatic
   moment; it does not interrupt it.
 - Never list the options in the prose. Never summarise the plot ahead.
+- Told as captions (section 10), a page is a frame: 20-38 words, one or two
+  sentences, one paragraph, and under 30 on the last frame. A caption sits on
+  the picture, so it cannot carry what a book page can.
+- Real events are narrated, not staged: past tense, plain statements of who
+  did what, where and when, with one fact of the period where it explains the
+  moment. Keep to the record wherever the story follows it. Where the story
+  leaves the record, narrate just as plainly and invent no quotations.
 - Give each scene a 3-4 word title for maps and menus.
 - Every page has one picture. One picture shows one moment, never a sequence.
 - Describe who is visible by current appearance, not by name, including any
@@ -167,19 +186,58 @@ number of paths.
   who will read it. An engraved or etched plate suits a 1915 Kafka story; a
   watercolour suits a folk tale; manga or anime suits a story told that way.
 - Lock the style in one opening phrase that begins every picture prompt of the
-  book, and use one seed for the whole book. The phrase must say
+  book. The phrase must say
   "illustration" (or name the medium: etching, watercolour, ink). Without it
   the image model drifts into photographs, and one photograph among drawings
   breaks the book.
+- Words that describe film push a small model into photographs: "cinematic",
+  "backlight", "silhouette", "documentary still". Name a medium and a line
+  instead: "flat colour ink illustration, bold black outlines, gouache".
+- Add a period line after the style: at most 12 words naming the era and the
+  two or three most recognisable items of dress or equipment ("1790s Hudson
+  Valley, tricorn hats, knee breeches, candlelight"). Without it every picture
+  drifts toward the model's default century. No names of people in it.
+- A small image model reads only the first 75 or so tokens of a prompt. Style
+  and period together stay under about 30, so the subject is not cut off.
+- Seeds. Tall plates in a book share one seed, which keeps them alike. Wide
+  frames each get their own seed: with one seed the model composes every
+  frame the same way (a row of standing figures) whatever the caption says.
 - Look at the first two or three pictures before drawing hundreds. If they do
   not match the story, change the style then; changing later means redrawing
   everything.
 - Small image models ignore period and modesty unless told. Put the period's
   clothing in each character's drawable description in the bible.
+- Know what the model cannot do. A one-billion-parameter model holds a style
+  and a rough era; it does not keep one face across frames, and it gets
+  particular hats, uniforms and objects wrong about one time in three. If
+  the story depends on those, use a larger model or choose a looser style.
 
-## 10. Lay it out as a book
+## 10. Lay it out: a book, or captioned frames
 
-The reader should feel they are holding a book, not using an app.
+Two layouts. Frames are the default for new stories; the book suits a story
+whose pages were written long.
+
+**Frames.** One wide picture fills the window and its words sit on it.
+
+- The caption runs along the bottom over a shade that rises from the foot of
+  the picture: a display serif in small capitals, centred, balanced lines.
+- The decision sits under the last caption of a scene: a ruled heading, then
+  one framed plate per option, side by side, each with its number. Number
+  keys take them.
+- The picture is the control: its left third goes back, the rest goes on.
+  Arrow keys and a swipe do the same. A row of small marks shows where you
+  are in the scene.
+- The title card shows the title and one word to begin. The scene's number
+  and name sit small in a corner; nothing else is on the picture.
+- Pictures dissolve into each other and drift slowly while they are up. Turn
+  both off for readers who ask for reduced motion.
+- An older story can be shown this way without redrawing: a plate drawn tall
+  is shown whole over a blurred copy of itself, and a passage written for a
+  book page is set smaller. Do not crop a tall plate to fit.
+
+**The book.** The reader should feel they are holding a book, not using an app.
+
+- The closed book shows its title and nothing else: no blurb, no button.
 
 - One spread per screen: a picture on one page, words on the other. The page
   that asks always has its words on the right-hand page.
@@ -248,6 +306,43 @@ Before calling a story finished:
 In Inkfork: `node scripts/check.mjs <storyId> <base>`. Open choices are reported
 as problems until the story is closed.
 
+The check proves the graph is whole and nothing more. Then read:
+
+- The original strand end to end. For real events, check every date, name,
+  place and number against a source.
+- Every shared scene once for each road into it: does it fit a reader who
+  came that way? Look for a title or fact the strand's premise removed.
+- Every turn's roads: can that strand's premise hold after what just happened?
+- Every ending: is it earned by the last two choices?
+- A sheet of thirty pictures taken from across the story, not the first ten.
+
+## 13. Writing while the reader reads
+
+A sealed story offers only what was written in advance. To let a story keep
+going, write the next scenes while the current one is being read.
+
+- Know the budget. Measured on one small setup: a caption takes 8-10 seconds
+  to read, a wide picture 4-6 seconds to draw on a warm GPU (25 seconds on a
+  cold one), a scene of five captions about 30 seconds to write. So pictures
+  keep pace page by page; a scene written on the click does not.
+- Write ahead. The moment the reader arrives at a scene, start writing every
+  scene its choices lead to, side by side, and draw the opening picture of
+  each as soon as its text exists. A scene takes 45-60 seconds to read, so
+  the reader's pick is ready before they reach the decision.
+- Share the work. A click on a choice that is already being written waits
+  for that same request; it never starts a second one.
+- Weave. In a tree, two of every three scenes written ahead are never read.
+  In a woven story they are shared scenes and turns that other roads lead
+  into, so little is wasted.
+- Spend only your own model on it. Never write ahead on a visitor's API key:
+  they would pay for scenes they may never see.
+- Keep the plan. Writing live is where continuity breaks, because scenes are
+  written minutes apart with no one reading between. The strands, the
+  one-clock rule and the list of what is certain do the remembering.
+- What is still missing is the picture model: one that draws what the caption
+  says, in the five seconds this one takes.
+
+
 ## Diagnosing a story that is not working
 
 | Symptom | Cause | Fix |
@@ -265,6 +360,13 @@ as problems until the story is closed.
 | Pages look empty | Short text set small, or text floating mid-page | Set short pages larger; top-align; open scenes like chapters |
 | Pictures do not belong together | No locked style, or the style does not say "illustration" | One opening phrase and one seed per book; check the first pictures |
 | Feels like an app | Product chrome, buttons, capitals, taped photos | Section 10 |
+| Every picture is composed the same way | One seed for a whole story of wide frames | A seed per picture |
+| Pictures show the wrong century | No period line, or the subject was cut off by a long prompt | A 12-word period line after the style; keep both short |
+| Pictures look like film stills | Film words in the style line | Name a medium and a line; drop "cinematic" and "backlight" |
+| A choice is made and its result is never shown | Two decisions packed into one stage | One decision per stage; open the next stage on its result |
+| A shared scene uses a title or fact its strand abolished | The premise was not carried into the vocabulary | List the words the premise kills when planning the strand |
+| A turn offers only the option just refused | The departure had nowhere to go | Cut the departure, or give the turn a second road |
+| Half a minute of nothing after a choice | Scenes written on the click | Write ahead (section 13) |
 | Pictures appear late while reading | Pages left to be drawn on first view | Render everything before calling it finished |
 
 ## Inkfork specifics
@@ -276,6 +378,16 @@ as problems until the story is closed.
   strands kept in the bible. Without it the story is a branch-and-bottleneck
   tree, where `MAX_DRIFT` (3) is how many scenes a departure may run before
   it must end.
+- Layout: a new story is shown as captioned frames (`format: "documentary"`,
+  reader in `app/story/[id]/film.tsx`); send `"format": "book"` for the book
+  (`reader.tsx`, cover in `cover.tsx`). `"narration": "history"` selects the
+  narrator's voice of section 8; without it the story is told as fiction.
+- The period line is `bible.period`, written with the bible and joined into
+  every picture prompt in `lib/images.ts`. `PATCH /api/stories/<id>` takes
+  `period`, `format`, `narration`, and `redraw: true` to throw the pictures
+  away and draw them again.
+- Writing ahead (section 13) is in `reader.tsx`: it runs for unsealed stories
+  when no visitor key is set.
 - `scripts/close.mjs` writes a woven story whole; for a tree it follows one
   option per scene from each open choice, which leaves the flat tail above.
 - `scripts/check.mjs` counts readings, the scenes where branches meet, and how
@@ -292,6 +404,9 @@ as problems until the story is closed.
   keys (`<sceneId>` for the last page, `<sceneId>-p<n>` before it) in
   `lib/panel.ts`. The book layout of section 10 is `app/story/[id]/reader.tsx`
   and the reader block of `app/globals.css`.
+- Hosting on Vercel: deploy with `--archive=tgz` (thousands of pictures exceed
+  the daily file-upload limit otherwise), and keep `public/` and `data/` in
+  `outputFileTracingExcludes`, or every route bundles the pictures.
 - Changing `next.config.ts` while a script runs restarts the dev server and
   kills the script; stop and start the server cleanly afterwards.
 - Sources: use text you have the right to adapt, or write a plot summary in

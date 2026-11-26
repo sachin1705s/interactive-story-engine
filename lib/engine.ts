@@ -111,7 +111,7 @@ Write the story bible:
 - tone: a few words.
 - period: at most 12 words that tell an illustrator the era and what people wore and carried, so that no picture drifts into the wrong century, for example "Victorian England 1890s, gas lamps, top hats, long dresses". Name the era and the two or three most recognisable items of dress or equipment. No names of people.
 - players: the 2 to 6 characters who matter most, protagonist first. Use the names above. "role" is a plain label such as protagonist, husband, rival. "visual" is a specific physical description an illustrator could draw from without knowing the name: age, build, hair, face, clothing. "summary" is what they want.
-- beats: exactly ${count} beats, one per stage, in the same order. Each beat is one or two sentences stating what concretely happens in that stage: who does or decides what, and what changes. Build each beat around a decision the protagonist makes there, because the reader will be offered that decision. Write events, not commentary ("she tears the letter up", not "she reflects on her feelings"). The last beat is how the story ends.`,
+- beats: exactly ${count} beats, one per stage, in the same order. Each beat is one or two sentences stating what concretely happens in that stage: who does or decides what, and what changes. Build each beat around a decision the protagonist makes there, because the reader will be offered that decision. One decision per beat: if a stage holds two, make the later one the decision and tell the earlier one as something that happened, with its result. Write events, not commentary ("she tears the letter up", not "she reflects on her feelings"). The last beat is how the story ends.`,
     schema: obj({
       title: str,
       logline: str,
@@ -475,7 +475,7 @@ ${bible.beats.map((b, i) => `${i + 1}. ${b.summary}`).join("\n")}
 The original plot is one strand of the book. Design exactly 2 more strands: two other courses the same story could take because the protagonist chose otherwise. A reader moves between strands by their choices, and readers who made different choices earlier can meet in the same scene, so:
 - "name": 2 to 4 words.
 - A strand changes what is at stake; it never removes it. The story's central danger, temptation or want stays alive in every strand and still has to be faced, in a different form and at a different price. A strand in which the trouble simply never happens is not a story.
-- "premise": one sentence stating what is lastingly different in this strand: a standing situation (something known, lost, kept, broken, or someone gone or won over), worded so that it is true however exactly the reader got there. The two premises pull the story toward different values, and differ from each other as much as from the original.
+- "premise": one sentence stating what is lastingly different in this strand: a standing situation (something known, lost, kept, broken, or someone gone or won over), worded so that it is true however exactly the reader got there. The two premises pull the story toward different values, and differ from each other as much as from the original. Once the premise removes a title, a marriage, a death or a possession, no later stage of that strand may use the words that depended on it.
 - "start": the number of the first stage this strand has, between 2 and ${latest}. The premise must already be able to hold when that stage opens: it comes about through a different decision at stage "start" minus 1.
 - "beats": one entry for every stage from "start" to ${total}, in order, each with its "stage" number. Entry k is the original stage k as it happens when the premise holds: the same hour, the same occasion and the same people coming and going as in the original stage with that number (the same night, the same morning after, the same knock at the door), with a different thing done or decided. Never run ahead of the original's clock or fall behind it, so that a reader can cross from one strand to another between any two stages. "happens" says what concretely takes place, in one or two sentences, built around a decision the protagonist makes there, and must make sense to a reader who knows only the premise and the original stages before "start". The last entry is this strand's ending: complete, earned, different from the original ending and from the other strand's, and not a punishment.`,
     schema: obj({
@@ -557,7 +557,7 @@ async function writeWoven(story: Story, parent: StoryNode | null, choice: Choice
     if (!parent) {
       task += `\nThis is the opening of the book. Use the first pages to bring the reader into the place and introduce the protagonist before anything is asked of them.`;
     } else {
-      task += `\nReaders reach this scene by more than one road: some came straight along this course, others turned into it from elsewhere. Each of them has just decided to do what this stage begins with, so open the first page with that being done. Rely only on what is listed as certain; do not mention particular earlier incidents beyond it, and do not explain how things came to stand as they do.`;
+      task += `\nReaders reach this scene by more than one road: some came straight along this course, others turned into it from elsewhere. Each of them has just decided to do what this stage begins with, so open the first page with that being done. Rely only on what is listed as certain; do not mention particular earlier incidents beyond it, and do not explain how things came to stand as they do. Use no title, rank, marriage, death or possession that this course has removed: if the course says a crown was refused, nobody here is an emperor. Within the first two pages, say in a sentence what came of the decision that led here.`;
     }
     if (ending) {
       task += original
@@ -583,7 +583,7 @@ End the last page on a dilemma: a moment where the protagonist must decide which
 ${ahead
   .map((s) => `${s.id}: ${s.premise ? `${s.premise} ` : "The story as originally written. "}Next there: "${s.beats[stage + 1]}"`)
   .join("\n")}
-Offer a course only if, after your scene, everything it takes for granted is or can at once become true and its next stage could happen as written. Use each course at most once.${
+Offer a course only if, after your scene, everything it takes for granted is or can at once become true and its next stage could happen as written. Use each course at most once. A road must not simply take back the choice the reader just made.${
         mayEnd
           ? `\nOne road may instead have "leads_to": "end": a decision that closes the story for good here, in a last scene of its own. Offer it only if your scene has earned an ending.`
           : ""
