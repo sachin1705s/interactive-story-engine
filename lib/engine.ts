@@ -235,11 +235,11 @@ const VOICE =
 const NARRATION =
   "Write as the narrator of a history documentary: past tense, third person, plain declarative sentences that say what happened and who did it, with the place and the date where they matter. Where it helps, add one fact of the period that explains the moment: what a rank meant, how far a march was, what a law said, how many men stood in the line. Use real names, places and numbers and keep to the record wherever the story follows what really happened; where it leaves the record, narrate what follows just as plainly and invent no quotations. No dialogue beyond a short spoken line now and then. Never address the reader, never list options inside the text, never summarise the plot ahead.";
 
-const voiceOf = (story: Story) => (story.format === "documentary" ? NARRATION : VOICE);
+const voiceOf = (story: Story) => (story.narration === "history" ? NARRATION : VOICE);
 
 const pageRules = (count: number, story?: Story) =>
   story?.format === "documentary"
-    ? `The scene is told over exactly ${count} frames of an illustrated documentary. Each frame is one full-width picture with its narration set as a caption along the bottom. The reader moves from frame to frame and decides nothing until the end of the last one. A frame is a "page" in your reply.
+    ? `The scene is told over exactly ${count} frames, like a film in stills. Each frame is one full-width picture with its narration set as a caption along the bottom. The reader moves from frame to frame and decides nothing until the end of the last one. A frame is a "page" in your reply.
 - A caption is short: 20 to 38 words, one or two sentences, a single paragraph. Each frame carries one step of the scene: one event, one fact, one thing seen.
 - The frames before the last set the moment up: where and when it is, who is there, what is at stake, and the facts the reader needs to weigh the decision that is coming.
 - Every frame says something new. None repeats another, pads, or stalls.

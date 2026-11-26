@@ -17,12 +17,13 @@ export async function PATCH(request: Request, { params }: Ctx) {
   const refused = refuseWrite(request);
   if (refused) return refused;
   const { id } = await params;
-  const body = (await request.json().catch(() => ({}))) as { period?: string; redraw?: boolean };
+  const body = (await request.json().catch(() => ({}))) as { period?: string; redraw?: boolean; narration?: string };
   if (!(await readStory(id).catch(() => null))) return Response.json({ error: "not found" }, { status: 404 });
   if (body.redraw) await clearImages(id);
   const story = await updateStory(id, (s) => {
     if (typeof body.period === "string" && s.bible) s.bible.period = body.period.trim().slice(0, 160) || undefined;
     if (body.redraw) s.art = (s.art ?? 0) + 1;
+    if (body.narration === "history") s.narration = "history";
   });
   return Response.json({ period: story.bible?.period ?? null, art: story.art ?? 0 });
 }

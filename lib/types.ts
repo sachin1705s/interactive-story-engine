@@ -152,6 +152,8 @@ export interface Story {
    * a frame, instead of as a book. Unset is the book.
    */
   format?: "documentary";
+  /** "history" is told as a documentary narrator would tell real events; unset is told as fiction. */
+  narration?: "history";
   /** Bumped when the pictures are thrown away to be drawn again, so browsers fetch the new ones. */
   art?: number;
   /** Set by scripts/publish.mjs: panels are static files under /panels. */

@@ -124,17 +124,20 @@ export default function Film({
                 <button onClick={() => onGo(story.rootId!, 0, "back")}>Start over</button>
               </div>
             ) : only ? null : (
-              <ol className="film-choices">
-                {node.choices.map((c, i) => (
-                  <li key={c.id}>
-                    <button className={pending === c.id ? "busy" : undefined} disabled={!!pending} onClick={() => onPick(node, c)}>
-                      <span className="n">{i + 1}</span>
-                      <span>{pending === c.id ? "Writing what happens next…" : typeset(c.label)}</span>
-                      {c.childId && pending !== c.id && <i>seen</i>}
-                    </button>
-                  </li>
-                ))}
-              </ol>
+              <>
+                <p className="film-ask">The decision</p>
+                <ol className="film-choices">
+                  {node.choices.map((c, i) => (
+                    <li key={c.id}>
+                      <button className={pending === c.id ? "busy" : undefined} disabled={!!pending} onClick={() => onPick(node, c)}>
+                        <span className="n">{i + 1}</span>
+                        <span className="what">{pending === c.id ? "Writing what happens next\u2026" : typeset(c.label)}</span>
+                        <Chevron />
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </>
             )}
           </div>
         )}

@@ -23,6 +23,7 @@ export async function POST(request: Request) {
     style?: string;
     weave?: boolean;
     format?: string;
+    narration?: string;
     llm?: unknown;
   };
   const style: StyleId = body.style && body.style in STYLES ? (body.style as StyleId) : "manga";
@@ -70,7 +71,9 @@ export async function POST(request: Request) {
     nodes: {},
   };
   if (body.weave) story.weave = true;
-  if (body.format === "documentary") story.format = "documentary";
+  // Captions over wide pictures are the house format; "book" asks for the page-turning book instead.
+  if (body.format !== "book") story.format = "documentary";
+  if (body.narration === "history") story.narration = "history";
   await writeSource(story.id, text.slice(0, MAX_SOURCE_CHARS));
   await createStory(story);
   after(() => withLlm(llm, () => buildStory(story.id)));
