@@ -4,7 +4,7 @@
  */
 type Ref = { id: string; published?: boolean; art?: number };
 
-const drawn = (story: Ref, nodeId: string) => `/api/stories/${story.id}/image/${nodeId}${story.art ? `?v=${story.art}` : ""}`;
+const drawn = (story: Ref, nodeId: string) => `/api/stories/${story.id}/image/${nodeId}${story.art ? `~${story.art}` : ""}`;
 
 export const panelSrc = (story: Ref, nodeId: string) =>
   story.published ? `/panels/${story.id}/${nodeId}.webp` : drawn(story, nodeId);
