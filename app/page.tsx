@@ -1,69 +1,303 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { EMPTY, loadConnection, saveConnection, writeRequest, type Connection } from "@/lib/connection";
+import { thumbSrc } from "@/lib/panel";
+import { STYLES, type StorySummary, type StyleId } from "@/lib/types";
+
+const STARTERS = [
+  { label: "The Legend of Sleepy Hollow", url: "https://gutenberg.pglaf.org/4/41/41-0.txt" },
+  { label: "The Yellow Wallpaper", url: "https://gutenberg.pglaf.org/1/9/5/1952/1952-0.txt" },
+  { label: "The Metamorphosis", url: "https://gutenberg.pglaf.org/5/2/0/5200/5200-0.txt" },
+];
+
+interface Config {
+  canCreate: boolean;
+  needsCode: boolean;
+  needsModel: boolean;
+}
 
 export default function Home() {
+  const router = useRouter();
+  const [config, setConfig] = useState<Config | null>(null);
+  const [mode, setMode] = useState<"url" | "text">("url");
+  const [url, setUrl] = useState("");
+  const [title, setTitle] = useState("");
+  const [text, setText] = useState("");
+  const [style, setStyle] = useState<StyleId>("manga");
+  const [conn, setConn] = useState<Connection>(EMPTY);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [stories, setStories] = useState<StorySummary[] | null>(null);
+
+  useEffect(() => {
+    fetch("/api/stories")
+      .then((r) => r.json())
+      .then(setStories)
+      .catch(() => setStories([]));
+    fetch("/api/config")
+      .then((r) => r.json())
+      .then((c: Config) => {
+        setConfig(c);
+        setConn(loadConnection());
+      })
+      .catch(() => setConfig({ canCreate: false, needsCode: false, needsModel: false }));
+  }, []);
+
+  const edit = (patch: Partial<Connection>) => setConn((c) => ({ ...c, ...patch }));
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    saveConnection(conn);
+    try {
+      const res = await fetch(
+        "/api/stories",
+        writeRequest(conn, mode === "url" ? { url, style } : { text, title, style }),
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not start that story.");
+      router.push(`/story/${data.id}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      setBusy(false);
+    }
+  }
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <header className="nav">
+        <div className="wrap">
+          <div className="bar">
+            <Link href="/" className="logo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/interact-studio-logo.jpg" alt="" width={28} height={28} />
+              inkfork
+            </Link>
+            <nav className="links" aria-label="Primary">
+              <a href="#stories">Your stories</a>
+              <Link href="/skill">The skill</Link>
+              <a href="https://www.interactstudio.space/">interactstudio</a>
+            </nav>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="wrap in">
+            <div>
+              <span className="chip">
+                <span className="dot" />
+                Narrative branching · An interactstudio experiment
+              </span>
+              <h1>
+                Read the story. Then <em>break it</em>.
+              </h1>
+              <p className="sub">
+                Inkfork reads the plot of a story, then deals it back a scene at a time as illustrated panels.
+                At each one you pick what the protagonist does: follow the original, or take a turn the author
+                never wrote.
+              </p>
+              {config?.canCreate && (
+                <p className="fine">
+                  Give it a link or paste text. Works on pages with the story as text. Use stories you have
+                  the right to adapt; public-domain texts are safe.
+                </p>
+              )}
+            </div>
+
+            {config === null ? (
+              <div />
+            ) : !config.canCreate ? (
+              <div className="form">
+                <span className="label">Reading room</span>
+                <p className="note">
+                  This copy holds finished stories. Every branch is already written and drawn, so nothing
+                  here needs a model running.
+                </p>
+                <div>
+                  <a className="btn" href="#stories">
+                    Pick a story <span className="ar">→</span>
+                  </a>
+                </div>
+              </div>
+            ) : (
+              <form className="form" onSubmit={submit}>
+                <div className="tabs" role="group" aria-label="Story source">
+                  <button type="button" aria-pressed={mode === "url"} onClick={() => setMode("url")}>
+                    From a link
+                  </button>
+                  <button type="button" aria-pressed={mode === "text"} onClick={() => setMode("text")}>
+                    Paste text
+                  </button>
+                </div>
+
+                {mode === "url" ? (
+                  <>
+                    <label className="field">
+                      <span className="label">Story page or .txt link</span>
+                      <input
+                        type="url"
+                        required
+                        placeholder="https://"
+                        value={url}
+                        onChange={(e) => setUrl(e.target.value)}
+                      />
+                    </label>
+                    <div className="starters">
+                      <span className="label">Try</span>
+                      {STARTERS.map((s) => (
+                        <button type="button" key={s.url} onClick={() => setUrl(s.url)}>
+                          {s.label}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <label className="field">
+                      <span className="label">Title</span>
+                      <input value={title} onChange={(e) => setTitle(e.target.value)} />
+                    </label>
+                    <label className="field">
+                      <span className="label">Story text</span>
+                      <textarea required minLength={600} value={text} onChange={(e) => setText(e.target.value)} />
+                    </label>
+                  </>
+                )}
+
+                <label className="field">
+                  <span className="label">Panel style</span>
+                  <select value={style} onChange={(e) => setStyle(e.target.value as StyleId)}>
+                    {Object.entries(STYLES).map(([id, s]) => (
+                      <option key={id} value={id}>
+                        {s.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                {(config.needsModel || conn.apiKey) && (
+                  <fieldset className="connect">
+                    <legend className="label">Story model</legend>
+                    <div className="tabs" role="group" aria-label="Model provider">
+                      <button
+                        type="button"
+                        aria-pressed={conn.provider === "anthropic"}
+                        onClick={() => edit({ provider: "anthropic" })}
+                      >
+                        Claude API
+                      </button>
+                      <button
+                        type="button"
+                        aria-pressed={conn.provider === "openai"}
+                        onClick={() => edit({ provider: "openai" })}
+                      >
+                        Other endpoint
+                      </button>
+                    </div>
+                    {conn.provider === "openai" && (
+                      <label className="field">
+                        <span className="label">OpenAI-compatible base URL</span>
+                        <input
+                          type="url"
+                          required
+                          placeholder="https://api.openai.com/v1"
+                          value={conn.baseUrl}
+                          onChange={(e) => edit({ baseUrl: e.target.value })}
+                        />
+                      </label>
+                    )}
+                    <label className="field">
+                      <span className="label">API key</span>
+                      <input
+                        type="password"
+                        required={config.needsModel}
+                        autoComplete="off"
+                        value={conn.apiKey}
+                        onChange={(e) => edit({ apiKey: e.target.value })}
+                      />
+                    </label>
+                    <label className="field">
+                      <span className="label">
+                        Model{conn.provider === "anthropic" ? " (optional)" : ""}
+                      </span>
+                      <input
+                        required={conn.provider === "openai"}
+                        placeholder={conn.provider === "anthropic" ? "claude-opus-5-5" : ""}
+                        value={conn.model}
+                        onChange={(e) => edit({ model: e.target.value })}
+                      />
+                    </label>
+                    <p className="hint">
+                      The key stays in this browser and is sent with each scene request. The server does not
+                      store it.
+                    </p>
+                  </fieldset>
+                )}
+
+                {config.needsCode && (
+                  <label className="field">
+                    <span className="label">Studio code</span>
+                    <input
+                      type="password"
+                      required
+                      autoComplete="off"
+                      value={conn.code}
+                      onChange={(e) => edit({ code: e.target.value })}
+                    />
+                  </label>
+                )}
+
+                {error && <p className="error">{error}</p>}
+                <div>
+                  <button className="btn" disabled={busy}>
+                    {busy ? "Fetching the story" : "Fork this story"} <span className="ar">→</span>
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </section>
+
+        <section className="shelf wrap" id="stories">
+          <div className="eyebrow">
+            <span className="sq" style={{ background: "var(--cyan)" }} />
+            <span className="label">Shelf</span>
+          </div>
+          <h2>Your stories</h2>
+          {stories === null ? null : stories.length === 0 ? (
+            <p className="empty">Nothing here yet. The first story you fork shows up on this shelf.</p>
+          ) : (
+            <div className="shelf-grid">
+              {stories.map((s) => (
+                <Link key={s.id} href={`/story/${s.id}`} className="card">
+                  <div className="card-art">
+                    {s.rootId && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={thumbSrc(s, s.rootId)} alt="" loading="lazy" />
+                    )}
+                  </div>
+                  <div className="card-body">
+                    <h3>{s.title}</h3>
+                    <p>
+                      {s.status === "ready"
+                        ? `${s.nodeCount} scene${s.nodeCount === 1 ? "" : "s"}`
+                        : s.status === "working"
+                          ? s.progress || "Being read"
+                          : "Stopped with an error"}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
       </main>
-    </div>
+    </>
   );
 }

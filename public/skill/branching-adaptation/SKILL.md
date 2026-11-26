@@ -1,0 +1,298 @@
+---
+name: branching-adaptation
+description: Turn a finished linear story (a short story, a chapter, a plot summary, a manga synopsis) into a branching, illustrated story where the reader steers the protagonist. Use when adapting a source into branches, designing or reviewing choices, deciding where branches rejoin or end, pacing pages, writing scene and picture prompts, choosing a picture style, laying the story out as a book, taking a story from source to finished, or checking a branch graph. Built for the Inkfork engine but the rules apply to any choice-based adaptation.
+---
+
+# Branching adaptation
+
+Adapt a linear source into a designed possibility space: the original plot is
+the spine, the reader's choices bend it, and every path reaches an ending
+worth reading. The author controls the space; the reader navigates it.
+
+This skill combines three public skills, rewritten for one use case:
+`interactive-fiction` from jwynia/agent-skills (MIT), `interactive-fiction`
+and `adaptation` from danjdewhurst/story-skills (MIT), and `visual-novel` and
+`dialogue-systems` from gamedev-skills/awesome-gamedev-agent-skills
+(Apache-2.0).
+
+## 1. Read the source into a bible
+
+1. **Spine.** Reduce the source to 5-10 beats in order, covering the whole
+   plot including its ending. A beat is an event, not commentary: who does or
+   decides what, and what changes.
+2. **Decision points.** Build each beat around a moment where the protagonist
+   chooses, because the reader will be offered that choice. A beat with no
+   decision in it becomes a scene with a fake choice.
+3. **Cast.** Two to six players, protagonist first. For each: role, what they
+   want, and a drawable description (age, build, hair, face, clothing) that
+   works without the name. Use the names the source uses; never the author's.
+4. **Setting and tone**, one line each.
+
+## 2. Pick the structure before writing
+
+| Structure | Shape | Use it when |
+|-----------|-------|-------------|
+| Weave | The plot runs in a few strands side by side; paths cross between them and share scenes (section 6) | Default for anything read over more than a few scenes. Every scene can ask a real question and the count stays small |
+| Branch and bottleneck | Paths leave the spine and rejoin at key beats, each path keeping its own copy of the scenes | When later scenes must quote what happened earlier on that exact path |
+| Gauntlet | A near-linear spine; departures end quickly | Short sources, or when the original must stay dominant |
+| Sorting hat | An early choice picks one of a few long routes | Sources with distinct factions or points of view |
+| Time cave | Every choice branches for good | Only very short pieces: 10 binary choices is 1,024 endings |
+
+Count before committing. Three options per scene with no rejoining triples the
+tree at every level: 13 levels is over a million scenes. Set a budget (scenes,
+endings, longest reading) before writing.
+
+Do not pay for a tree by writing its first levels in full and then following
+one option per scene to an ending. It looks finished, but past the first forks
+most scenes have one way on and the reader stops deciding: in the books closed
+that way here, only an eighth to a quarter of the scenes that go on asked a
+real question. If the
+budget cannot hold the tree, weave.
+
+## 3. Design every choice
+
+A choice passes only if it is all four:
+
+- **Meaningful:** each option leads to different content or a different way of
+  being the protagonist. Two options that land in the same place unchanged are
+  a false choice. Cut one. Fewer real choices beat many false ones.
+- **Informed:** the scene has shown enough for the reader to guess what each
+  option means. No blind options that punish.
+- **Irreversible:** a decisive act. Looking, thinking, waiting and hesitating
+  are not choices.
+- **Acknowledged:** the next scene opens by showing the choice carried out.
+
+Then make it a dilemma:
+
+- Options pull toward different values (duty or desire, safety or truth), so
+  reasonable readers disagree. No obviously right or obviously foolish option.
+- Options are things this protagonist would plausibly do. Constrain through the
+  fiction (who she is, where she is, what time allows), not through arbitrary
+  limits.
+- Options are parallel in length and tone, so none reads as the "real" one.
+- Write each as a short command starting with a verb, without the
+  protagonist's name: "Sell the watch", "Follow the stranger into the fog".
+- One option follows the source. Do not mark it, and do not always list it first.
+
+## 4. Carry state down the path
+
+- After each scene, record 0-2 lasting changes: an object sold or lost, a
+  secret told, a trust broken, a change in how someone looks.
+- Feed every later scene on that path the full list. A later scene must keep
+  them true and should let at least one show. This is how an early choice
+  pays off later.
+- Pay off each important choice with at least one later line, image or option.
+  A choice that is never mentioned again feels fake even when it was real.
+
+## 5. Rejoining the spine
+
+- A departed branch may rejoin only where the next original beat could still
+  plausibly happen.
+- Play the rejoined beat as it would happen now, with the path's changes
+  intact. Never reset to the source as if nothing happened.
+- If one scene is shared by several incoming paths, its prose must be true on
+  every one of them. What differs by path stays out, or the paths do not
+  merge there.
+
+## 6. Weaving: let branches meet
+
+A woven story is a graph. Scenes are shared between readings instead of copied
+for each path, so its size grows with stages times strands, not with the
+number of paths.
+
+- **Strands.** The original plot is one strand. Plan two more before writing
+  any scene: other courses the same story takes because the protagonist chose
+  otherwise. Each has a premise: one standing fact that is lastingly different
+  (something known, lost, kept, broken; someone gone or won over), worded so
+  it is true however the reader got there.
+- **A strand changes the stakes; it never removes them.** The story's danger,
+  temptation or want stays alive in every strand, in another form and at
+  another price. A strand where the trouble never happens is not a story.
+- **Stages keep one clock.** Write every strand stage by stage against the
+  original: stage 5 of a strand is the same hour and occasion as the original
+  stage 5 (the same morning, the same knock at the door), with a different
+  thing done. Readers can then cross between any two stages. A strand that
+  runs ahead of the clock cannot be crossed into.
+- **Shared scenes.** Each strand has one scene per stage, reached by every
+  reading that stands there. Its prose relies only on what is certain for all
+  of them: the premise and the plot up to that stage. It does not mention how
+  the reader arrived. It opens on the act every road into it ends with.
+- **Turns.** A choice that leaves the strand gets a scene of its own, which
+  shows it carried out and what it cost. That is where a choice is
+  acknowledged. The turn then ends on a decision whose options are roads into
+  the next stage of different strands, offered only where that strand's
+  premise can now hold, or into an ending of its own.
+- **So the lasting consequence of a choice is which strand the reader is in.**
+  Small differences between paths do not survive a shared scene; do not
+  promise that they do.
+- **Count.** About three scenes per strand per stage: 9 stages and 3 strands is
+  some 70 scenes, every one of them asking, with thousands of readings.
+
+## 7. Endings
+
+- Every path ends. No scene may stall with nothing to pick.
+- Each ending pays off the choices on its own path and should feel earned by them.
+- Endings are parallel, not ranked. A departure's ending is a valid outcome of
+  what the reader valued, not a punishment or a failure state. It can be sad.
+- Give endings comparable weight. If the source's ending is "the" ending,
+  the others must still be worth reaching.
+
+## 8. Scenes, pages and pictures
+
+- Most of the book is story. A scene runs over 5 pages (6 for the opening) and
+  only the last page asks anything, so four pages in five are read, not
+  answered. A reader who is asked on every page stops caring what is asked.
+- A page holds little, as in a picture book: 30-50 words, present tense,
+  concrete: what people do and say, what is seen and heard. One small step of
+  the scene per page. The last page stays under 40, because it shares its
+  page with the options.
+- The first page shows the last choice carried out. The pages before the last
+  set the scene up: the place and the hour, the things in the room, what
+  people say, the small actions that show what the protagonist wants and what
+  is in the way. Set up with events, objects and talk, not with feelings.
+  Every page shows something new; none pads.
+- The last page ends on the decision. The choice comes out of the dramatic
+  moment; it does not interrupt it.
+- Never list the options in the prose. Never summarise the plot ahead.
+- Give each scene a 3-4 word title for maps and menus.
+- Every page has one picture. One picture shows one moment, never a sequence.
+- Describe who is visible by current appearance, not by name, including any
+  change on this path (cropped hair, a missing ring).
+- Vary framing: wide when the place is new, close on a face or hands at a
+  decision. No two pages of one scene are framed the same way.
+
+## 9. One picture style per book
+
+- Choose the style from the source, not from habit: its period, its mood and
+  who will read it. An engraved or etched plate suits a 1915 Kafka story; a
+  watercolour suits a folk tale; manga or anime suits a story told that way.
+- Lock the style in one opening phrase that begins every picture prompt of the
+  book, and use one seed for the whole book. The phrase must say
+  "illustration" (or name the medium: etching, watercolour, ink). Without it
+  the image model drifts into photographs, and one photograph among drawings
+  breaks the book.
+- Look at the first two or three pictures before drawing hundreds. If they do
+  not match the story, change the style then; changing later means redrawing
+  everything.
+- Small image models ignore period and modesty unless told. Put the period's
+  clothing in each character's drawable description in the bible.
+
+## 10. Lay it out as a book
+
+The reader should feel they are holding a book, not using an app.
+
+- One spread per screen: a picture on one page, words on the other. The page
+  that asks always has its words on the right-hand page.
+- A scene opens like a chapter: a numeral, the choice that led there as its
+  title, a drop cap, the first words in small capitals, starting about a third
+  of the way down. Other pages start at the top.
+- Pictures are printed plates: a thin rule, a plate mark, a small italic
+  caption. No tape, tilt or photo frames.
+- Typeset the text: a face made for long reading, curled quotes and
+  apostrophes, real dashes, old-style numerals for page numbers. Straight
+  quotes are the fastest tell that text was not typeset. Do not let the
+  browser hyphenate; it breaks words badly.
+- A page with few words is set larger, so the page is not mostly empty.
+- Options are lines of the book (numbered, italic), not app buttons. A scene
+  with one way on is a page turn, never a one-option "choice".
+- Few ways to turn a page: the page corner, the arrow keys, a swipe. Nothing
+  inside the book is set in capitals or monospace like a product label.
+- Controls that are not the book stay out of sight while reading. Nothing
+  sits on the desk unless it is plainly what it is.
+- The reader can turn back past a choice and choose again, and can see the
+  choices already made.
+
+## 11. From source to finished book
+
+Every story takes the same road. Do the steps in order and do not skip the
+looks.
+
+1. **Source.** Text you may adapt (section "Inkfork specifics"). Check the
+   title that was read from it: a chapter numeral is not a title.
+2. **Bible** (section 1). Read the beats before going on: they must cover the
+   whole plot and each must hold a decision.
+3. **Style** (section 9). Chosen for this story.
+4. **Opening.** Write the first scene and read its pages aloud: 30-50 words
+   each, each one new, the last one ending on a real dilemma. Look at its
+   pictures. Fix the bible or the style now if either is off.
+5. **Strands** (section 6), for a woven story. Read them against the original
+   stage by stage before any scene is written: same clock, stakes alive,
+   three different endings. Re-plan if not; scenes inherit every flaw here.
+6. **Write it.** A woven story is written whole: every choice of every scene.
+   A tree is written to its first one or two levels in full, then every open
+   choice through to an ending, then sealed (a choice that was never written
+   is removed). Read two readings end to end. After this nothing waits on a
+   model.
+7. **Check** (section 12). Fix what it reports.
+8. **Render everything.** Draw the picture for every page of every scene, then
+   count pictures against pages and redraw any that are missing. A story is
+   not finished while any page can still ask a GPU for its picture.
+9. **Read it as a reader** on a laptop-height window and on a phone: no page
+   overflows, no options cut off, no blank plates.
+10. **Publish** only after 6 to 9.
+
+A story already written in an older format is brought forward by retelling
+its scenes as pages, keeping its choices and its graph; do not mix page
+formats inside one book.
+
+## 12. Check the graph
+
+Before calling a story finished:
+
+- Every scene is reachable from the opening.
+- Every choice leads to a written scene, or the choice is removed.
+- Every path reaches an ending; count endings by kind (source ending, new ending).
+- Shortest and longest reading are both acceptable lengths.
+- No duplicate options in a scene.
+
+In Inkfork: `node scripts/check.mjs <storyId> <base>`. Open choices are reported
+as problems until the story is closed.
+
+## Diagnosing a story that is not working
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| Goes flat after the first forks | A tree closed one line per choice: most later scenes have one way on | Weave it (section 6) |
+| A shared scene contradicts how the reader got there | It was written from one path's history | Write it only from the strand's premise and the plot so far |
+| Readers cannot cross between strands | Strands run on different clocks | Re-plan stage by stage against the original |
+| "It doesn't matter what I pick" | Options converge with no trace | Record a lasting change and show it later; cut false options |
+| Too many scenes to write | Time-cave growth | Rejoin at beats; force departures to end within a few scenes |
+| Reads like a menu | Choices interrupt scenes, or come on every page | End scenes on the dilemma; give each scene pages that only set it up |
+| Departures feel like wrong turns | Endings ranked against the source | Rewrite endings as outcomes of a value, not failures |
+| The protagonist feels like nobody | Options she would never take | Constrain options to her character |
+| A returning branch ignores what happened | Rejoin reset to the source | Replay the beat with the path's changes |
+| Feels like a quiz, not a story | Too few pages between choices, too many words on each | Five short pages a scene, one small step each, choice only on the last |
+| Pages look empty | Short text set small, or text floating mid-page | Set short pages larger; top-align; open scenes like chapters |
+| Pictures do not belong together | No locked style, or the style does not say "illustration" | One opening phrase and one seed per book; check the first pictures |
+| Feels like an app | Product chrome, buttons, capitals, taped photos | Section 10 |
+| Pictures appear late while reading | Pages left to be drawn on first view | Render everything before calling it finished |
+
+## Inkfork specifics
+
+- Engine: `lib/engine.ts`. The scene prompt there implements sections 3-8; the
+  bible prompt implements section 1. Change this skill and those prompts together.
+- Structure: a story created with `"weave": true` (in the `POST /api/stories`
+  body) is woven: `planStrands`, `writeWoven` and `joinShared` in the engine,
+  strands kept in the bible. Without it the story is a branch-and-bottleneck
+  tree, where `MAX_DRIFT` (3) is how many scenes a departure may run before
+  it must end.
+- `scripts/close.mjs` writes a woven story whole; for a tree it follows one
+  option per scene from each open choice, which leaves the flat tail above.
+- `scripts/check.mjs` counts readings, the scenes where branches meet, and how
+  many scenes ask a real question.
+- Section 11 in commands, against a running app at `<base>`:
+  create the story (form or `POST /api/stories`), then
+  `node scripts/explore.mjs <id> 1 <base>` (first forks),
+  `node scripts/close.mjs <id> <base>` (every line to an ending, pictures, seal),
+  `node scripts/check.mjs <id> <base>` (section 12),
+  `node scripts/expand.mjs <id> <base> --draw` (draws any picture still missing;
+  also retells scenes of an older one-passage story as pages),
+  `node scripts/publish.mjs <id>` (bundle for the hosted build).
+- Picture styles live in `lib/types.ts` (`STYLES`); pages and their picture
+  keys (`<sceneId>` for the last page, `<sceneId>-p<n>` before it) in
+  `lib/panel.ts`. The book layout of section 10 is `app/story/[id]/reader.tsx`
+  and the reader block of `app/globals.css`.
+- Changing `next.config.ts` while a script runs restarts the dev server and
+  kills the script; stop and start the server cleanly afterwards.
+- Sources: use text you have the right to adapt, or write a plot summary in
+  your own words. Do not paste a copyrighted book's text.

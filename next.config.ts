@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // The dev badge sat on the reader's desk.
+  devIndicators: false,
+  // Published stories are read from disk by the API routes.
+  outputFileTracingIncludes: { "/api/**": ["./published/stories/*.json"] },
 };
 
 export default nextConfig;

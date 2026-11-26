@@ -6,12 +6,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "prebuild": "mkdir -p public/skill/branching-adaptation && cp .claude/skills/branching-adaptation/SKILL.md public/skill/branching-adaptation/SKILL.md"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@mozilla/readability": "^0.6.0",
+    "@types/three": "^0.187.0",
+    "@vercel/blob": "^2.9.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "linkedom": "^0.18.15",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^20",

@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Inkfork
 
-## Getting Started
+Give it a story (a link or pasted text). It reads the plot, then plays it back
+as an illustrated book you turn page by page. Each scene runs over five or
+six short pages; on the last one you choose what the protagonist does: follow the
+original, or leave it.
 
-First, run the development server:
+## How it works
+
+1. **Ingest** (`lib/scrape.ts`): fetches a page, pulls the readable text
+   (Readability), or takes a `.txt` file or pasted text. Up to 144,000
+   characters are read.
+2. **Story bible** (`lib/engine.ts`): the text is read in parts, then reduced
+   to a setting, a cast with drawable descriptions, and 5 to 10 ordered beats.
+3. **Branching** (`lib/engine.ts`): each scene is written when first reached,
+   as 5 short pages (6 for the opening). Only the last page offers choices.
+   One choice follows the next original beat; the others depart. A departed
+   branch may rejoin the original or runs to its own ending within 3 scenes.
+4. **Pictures** (`modal/image_gen.py`, `lib/images.ts`): one image per page from
+   DreamShaper 8 LCM (Stable Diffusion 1.5, about 1B parameters, 6 steps) on a
+   Modal T4 that scales to zero.
+5. **NCP export** (`lib/ncp.ts`): every story exports as a Narrative Context
+   Protocol 3.0.0-rc.1 Core document. The branch graph sits in this app's own
+   extension namespace `inkfork-branching:` (schema in `ncp/`), because the
+   protocol's `ncp-interactive:` namespace is reserved without a schema.
+
+## Story model
+
+- **Local:** the Claude Code CLI login on this machine (`claude -p`). No key.
+- **Hosted, or by choice:** the visitor connects a model in the form: a Claude
+  API key (official SDK, default `claude-opus-5-5`) or any OpenAI-compatible
+  endpoint (base URL, key, model). The key lives in the browser and is sent
+  with each writing request; the server does not store it.
+- `ANTHROPIC_API_KEY` or `INKFORK_LLM_URL` in the environment give a
+  deployment its own default model.
+
+## Run locally
 
 ```bash
+modal deploy modal/image_gen.py   # put the URL in .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`.env.local` needs `INKFORK_TOKEN` (same value as the Modal secret
+`inkfork-auth`) and `INKFORK_IMAGE_URL`. See `.env.example`. Stories, source
+text and panels are stored under `data/` (git-ignored).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Hosted (Vercel)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npx vercel deploy --prod`. After publishing a new story, add `--force`: with the build cache, the new story's data file was left out of the server bundle. The hosted copy has three kinds of story:
 
-## Learn More
+- **Published:** finished stories bundled into the build as static files.
+  `node scripts/publish.mjs <storyId> ...` copies a sealed story and its
+  panels (as WebP) into `published/` and `public/panels/`. Free to serve.
+- **Made on the site:** stored in the project's private Vercel Blob store.
+  Needs the Modal image app deployed, `INKFORK_IMAGE_URL` and `INKFORK_TOKEN`
+  set on Vercel, and a story model connected in the form.
+- `INKFORK_STUDIO_CODE` on Vercel gates creating and extending stories, so
+  strangers cannot spend the GPU. Reading is open.
 
-To learn more about Next.js, take a look at the following resources:
+Without a Blob store the hosted copy is a read-only reading room.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+All take `<storyId> [base URL]` and talk to a running app.
 
-## Deploy on Vercel
+- `scripts/explore.mjs` writes every choice down to a depth, then one line
+  from each to an ending.
+- `scripts/close.mjs` finishes every open choice to an ending, draws every
+  panel, then seals the story (removes choices never written). After this
+  the story needs no model and no GPU.
+- `scripts/expand.mjs` retells a story written one passage per scene over
+  pages, keeping its choices; add `--draw` to draw the new pages' pictures.
+- `scripts/check.mjs` checks the branch graph: reachability, stalls, endings.
+- `scripts/publish.mjs` bundles sealed stories for the hosted build.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The branch canvas at `/story/<id>/tree` shows every written scene as a panel
+with a short title. Drag to move, scroll to zoom, click a scene to read it.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The craft rules behind the prompts are in
+`.claude/skills/branching-adaptation/SKILL.md`.
+
+## Limits
+
+- Reads text only. Manga pages that are images need OCR first; this does not do it.
+- The image model does not keep a character's look identical between panels.
+- Use stories you have the right to adapt.

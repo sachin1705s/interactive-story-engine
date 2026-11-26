@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:inkfork:branching:0.1.0",
+  "title": "inkfork-branching: 0.1.0",
+  "description": "Branching, reader choice and panel art for an NCP story. A private extension namespace; it does not claim conformance to the reserved, unpublished ncp-interactive: namespace.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["root", "source_beats", "players", "nodes"],
+  "properties": {
+    "root": { "type": "string", "minLength": 1 },
+    "setting": { "type": "string" },
+    "tone": { "type": "string" },
+    "art_style": { "type": "string" },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "role"],
+        "properties": {
+          "name": { "type": "string" },
+          "role": { "type": "string" },
+          "visual": { "type": "string" },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "source_beats": {
+      "description": "The source story in order. Each id is also a Core storytelling_moments id.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "moment_id", "origin", "text", "choices", "ending"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "moment_id": { "description": "Core storytelling_moments id for this node.", "type": "string", "minLength": 1 },
+          "parent": { "type": ["string", "null"] },
+          "origin": { "enum": ["source", "divergent"] },
+          "source_beat": { "description": "Id of the source beat this node plays out, when origin is source.", "type": ["string", "null"] },
+          "text": { "type": "string" },
+          "image_prompt": { "type": "string" },
+          "ending": { "type": "boolean" },
+          "choices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label", "follows"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "label": { "type": "string" },
+                "follows": { "enum": ["source", "divergent"] },
+                "leads_to": { "description": "Node id, or null while the branch is unexplored.", "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
