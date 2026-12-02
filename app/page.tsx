@@ -3,7 +3,16 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { EMPTY, loadConnection, saveConnection, writeRequest, type Connection } from "@/lib/connection";
+import {
+  DEFAULT_MODEL,
+  EMPTY,
+  PROVIDER_NAME,
+  detectProvider,
+  loadConnection,
+  saveConnection,
+  writeRequest,
+  type Connection,
+} from "@/lib/connection";
 import { panelSrc, thumbSrc } from "@/lib/panel";
 import { STYLES, type StorySummary, type StyleId } from "@/lib/types";
 
@@ -50,6 +59,11 @@ export default function Home() {
   }, []);
 
   const edit = (patch: Partial<Connection>) => setConn((c) => ({ ...c, ...patch }));
+  // The key says whether it is Claude's or OpenAI's. Any other key needs its endpoint named.
+  const [custom, setCustom] = useState(false);
+  const detected = detectProvider(conn.apiKey);
+  const unknownKey = !!conn.apiKey.trim() && !detected;
+  const otherEndpoint = custom || !!conn.baseUrl || unknownKey;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -204,29 +218,28 @@ export default function Home() {
                 {(config.needsModel || conn.apiKey) && (
                   <fieldset className="connect">
                     <legend className="label">Story model</legend>
-                    <div className="tabs" role="group" aria-label="Model provider">
+                    <div className="tabs" role="group" aria-label="Where the key is from">
                       <button
                         type="button"
-                        aria-pressed={conn.provider === "anthropic"}
-                        onClick={() => edit({ provider: "anthropic" })}
+                        aria-pressed={!otherEndpoint}
+                        onClick={() => {
+                          setCustom(false);
+                          edit({ baseUrl: "" });
+                        }}
                       >
-                        Claude API
+                        Claude or OpenAI
                       </button>
-                      <button
-                        type="button"
-                        aria-pressed={conn.provider === "openai"}
-                        onClick={() => edit({ provider: "openai" })}
-                      >
+                      <button type="button" aria-pressed={otherEndpoint} onClick={() => setCustom(true)}>
                         Other endpoint
                       </button>
                     </div>
-                    {conn.provider === "openai" && (
+                    {otherEndpoint && (
                       <label className="field">
                         <span className="label">OpenAI-compatible base URL</span>
                         <input
                           type="url"
                           required
-                          placeholder="https://api.openai.com/v1"
+                          placeholder="https://openrouter.ai/api/v1"
                           value={conn.baseUrl}
                           onChange={(e) => edit({ baseUrl: e.target.value })}
                         />
@@ -243,16 +256,23 @@ export default function Home() {
                       />
                     </label>
                     <label className="field">
-                      <span className="label">
-                        Model{conn.provider === "anthropic" ? " (optional)" : ""}
-                      </span>
+                      <span className="label">Model{otherEndpoint ? "" : " (optional)"}</span>
                       <input
-                        required={conn.provider === "openai"}
-                        placeholder={conn.provider === "anthropic" ? "claude-opus-5-5" : ""}
+                        required={otherEndpoint}
+                        placeholder={detected && !otherEndpoint ? DEFAULT_MODEL[detected] : ""}
                         value={conn.model}
                         onChange={(e) => edit({ model: e.target.value })}
                       />
                     </label>
+                    <p className="hint" aria-live="polite">
+                      {otherEndpoint
+                        ? unknownKey && !custom && !conn.baseUrl
+                          ? "This key is not from Claude or OpenAI, so name the endpoint it belongs to."
+                          : "The key is sent to this endpoint as it is."
+                        : detected
+                          ? `${PROVIDER_NAME[detected]} key recognised. Scenes are written with ${conn.model.trim() || DEFAULT_MODEL[detected]}.`
+                          : "Paste a Claude or OpenAI key. Inkfork reads which one it is from the key."}
+                    </p>
                     <p className="hint">
                       The key stays in this browser and is sent with each scene request. The server does not
                       store it.

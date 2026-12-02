@@ -17,7 +17,7 @@ original, or leave it.
    One choice follows the next original beat; the others depart. A departed
    branch may rejoin the original or runs to its own ending within 3 scenes.
 4. **Pictures** (`modal/image_gen.py`, `lib/images.ts`): one image per page from
-   DreamShaper 8 LCM (Stable Diffusion 1.5, about 1B parameters, 6 steps) on a
+   DreamShaper 8 LCM (Stable Diffusion 1.5, about 1B parameters, 12 steps) on a
    Modal T4 that scales to zero.
 5. **NCP export** (`lib/ncp.ts`): every story exports as a Narrative Context
    Protocol 3.0.0-rc.1 Core document. The branch graph sits in this app's own
@@ -27,12 +27,17 @@ original, or leave it.
 ## Story model
 
 - **Local:** the Claude Code CLI login on this machine (`claude -p`). No key.
-- **Hosted, or by choice:** the visitor connects a model in the form: a Claude
-  API key (official SDK, default `claude-opus-5-5`) or any OpenAI-compatible
-  endpoint (base URL, key, model). The key lives in the browser and is sent
-  with each writing request; the server does not store it.
-- `ANTHROPIC_API_KEY` or `INKFORK_LLM_URL` in the environment give a
-  deployment its own default model.
+- **Hosted, or by choice:** the visitor pastes a Claude or OpenAI API key in
+  the form. Inkfork reads which service the key belongs to from its prefix
+  (`sk-ant-` is Claude, `sk-proj-` and the other `sk-` forms are OpenAI) and
+  writes with `claude-opus-5-5` or `gpt-5.6` unless a model is named. A key
+  from any other OpenAI-compatible service works with its base URL and model.
+  The key lives in the browser and is sent with each writing request; the
+  server does not store it.
+- In the environment, `INKFORK_LLM_KEY` (either service), `ANTHROPIC_API_KEY`
+  or `OPENAI_API_KEY` give a deployment its own default model, and
+  `INKFORK_LLM_MODEL` names it. `INKFORK_LLM_URL` points at another endpoint.
+  With any of these set, the local CLI is not used.
 
 ## Run locally
 
@@ -78,7 +83,8 @@ The branch canvas at `/story/<id>/tree` shows every written scene as a panel
 with a short title. Drag to move, scroll to zoom, click a scene to read it.
 
 The craft rules behind the prompts are in
-`.claude/skills/branching-adaptation/SKILL.md`.
+`.claude/skills/branching-adaptation/SKILL.md`. `.agents/skills` links to the
+same folder, so Codex and other agents that read SKILL.md load it too.
 
 ## Limits
 

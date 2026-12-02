@@ -1,10 +1,13 @@
 /**
- * Story writing. Three ways to reach a model:
+ * Story writing. Four ways to reach a model:
  *
  *  - "anthropic": the Claude API through the official SDK, with an API key.
- *  - "openai":    any OpenAI-compatible chat endpoint (base URL, key, model).
+ *  - "openai" with no base URL: the OpenAI API, with an API key.
+ *  - "openai" with a base URL: any other OpenAI-compatible chat endpoint.
  *  - "claude-cli": the Claude Code CLI in headless mode (`claude -p`), which
  *    uses the login on this machine. Local only; a hosted build has no CLI.
+ *
+ * Which of the first two a key belongs to is read from the key itself.
  *
  * A request may carry its own connection (the hosted site asks the visitor
  * for one). It is held for that request only and never stored.
@@ -14,12 +17,15 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import { spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 import Anthropic from "@anthropic-ai/sdk";
+import { DEFAULT_MODEL, detectProvider, type Provider } from "./connection";
+
+const OPENAI_URL = "https://api.openai.com/v1";
 
 export interface LlmConnection {
-  provider: "anthropic" | "openai";
+  provider: Provider;
   apiKey: string;
   model?: string;
-  /** OpenAI-compatible endpoints only, e.g. https://api.openai.com/v1 */
+  /** Set for an OpenAI-compatible endpoint other than OpenAI's own. */
   baseUrl?: string;
 }
 
@@ -44,33 +50,56 @@ export function parseConnection(input: unknown): LlmConnection | undefined {
   const c = input as Record<string, unknown>;
   const apiKey = typeof c.apiKey === "string" ? c.apiKey.trim() : "";
   if (!apiKey) return undefined;
-  const provider = c.provider === "openai" ? "openai" : "anthropic";
   const model = typeof c.model === "string" && c.model.trim() ? c.model.trim() : undefined;
-  let baseUrl: string | undefined;
-  if (provider === "openai") {
-    baseUrl = typeof c.baseUrl === "string" ? c.baseUrl.trim().replace(/\/$/, "") : "";
+  const baseUrl = typeof c.baseUrl === "string" ? c.baseUrl.trim().replace(/\/$/, "") : "";
+
+  // A named endpoint wins over what the key looks like.
+  if (baseUrl) {
     if (!/^https:\/\//.test(baseUrl)) throw new Error("The model endpoint must be an https URL.");
     if (!model) throw new Error("Name the model to use on that endpoint.");
+    return { provider: "openai", apiKey, model, baseUrl };
   }
-  return { provider, apiKey, model, baseUrl };
+  const provider = detectProvider(apiKey);
+  if (!provider) {
+    throw new Error(
+      "That key is not a Claude or OpenAI key. If it is for another service, add that service's base URL and model.",
+    );
+  }
+  return { provider, apiKey, model };
 }
 
 /** From the environment, for a deployment that brings its own key. */
 function envConnection(): LlmConnection | undefined {
-  if (process.env.INKFORK_LLM_URL) {
+  const env = process.env;
+  const model = env.INKFORK_LLM_MODEL || undefined;
+  if (env.INKFORK_LLM_URL) {
     return {
       provider: "openai",
-      baseUrl: process.env.INKFORK_LLM_URL.replace(/\/$/, ""),
-      apiKey: process.env.INKFORK_LLM_KEY ?? "",
-      model: process.env.INKFORK_LLM_MODEL,
+      baseUrl: env.INKFORK_LLM_URL.replace(/\/$/, ""),
+      apiKey: env.INKFORK_LLM_KEY ?? "",
+      model,
     };
   }
-  if (process.env.ANTHROPIC_API_KEY) return { provider: "anthropic", apiKey: process.env.ANTHROPIC_API_KEY };
+  // One variable for either service: the key says which.
+  const own = env.INKFORK_LLM_KEY?.trim();
+  if (own) {
+    const provider = detectProvider(own);
+    if (!provider) throw new Fatal("INKFORK_LLM_KEY is not a Claude or OpenAI key. Set INKFORK_LLM_URL for another service.");
+    return { provider, apiKey: own, model };
+  }
+  if (env.ANTHROPIC_API_KEY) return { provider: "anthropic", apiKey: env.ANTHROPIC_API_KEY, model };
+  if (env.OPENAI_API_KEY) return { provider: "openai", apiKey: env.OPENAI_API_KEY, model };
   return undefined;
 }
 
 /** True when a story can be written without the caller supplying a connection. */
-export const hasDefaultModel = () => !!envConnection() || !process.env.VERCEL;
+export function hasDefaultModel(): boolean {
+  try {
+    return !!envConnection() || !process.env.VERCEL;
+  } catch {
+    return false;
+  }
+}
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -90,7 +119,7 @@ async function runAnthropic(call: JsonCall, c: LlmConnection): Promise<unknown> 
   const client = new Anthropic({ apiKey: c.apiKey });
   try {
     const response = await client.messages.create({
-      model: c.model || "claude-opus-5-5",
+      model: c.model || DEFAULT_MODEL.anthropic,
       max_tokens: 16000,
       system: call.system,
       messages: [{ role: "user", content: call.user }],
@@ -110,14 +139,20 @@ async function runAnthropic(call: JsonCall, c: LlmConnection): Promise<unknown> 
 }
 
 async function runOpenAiCompatible(call: JsonCall, c: LlmConnection): Promise<unknown> {
-  const res = await fetch(`${c.baseUrl}/chat/completions`, {
+  // OpenAI's own API when no endpoint is named.
+  const own = !c.baseUrl;
+  const model = c.model || DEFAULT_MODEL.openai;
+  const where = own ? "OpenAI" : "the model endpoint";
+  const res = await fetch(`${c.baseUrl || OPENAI_URL}/chat/completions`, {
     method: "POST",
     headers: {
       "content-type": "application/json",
       ...(c.apiKey ? { authorization: `Bearer ${c.apiKey}` } : {}),
     },
     body: JSON.stringify({
-      model: c.model,
+      model,
+      // Scenes are short and tightly specified; low effort keeps each one quick.
+      ...(own && /^(gpt-5|o\d)/.test(model) ? { reasoning_effort: "low" } : {}),
       messages: [
         { role: "system", content: call.system },
         { role: "user", content: call.user },
@@ -129,12 +164,21 @@ async function runOpenAiCompatible(call: JsonCall, c: LlmConnection): Promise<un
     }),
     signal: AbortSignal.timeout(4 * 60_000),
   });
-  if (res.status === 401 || res.status === 403) throw new Fatal("That API key was not accepted by the model endpoint.");
+  if (res.status === 401) throw new Fatal(`That API key was not accepted by ${where}.`);
+  if (res.status === 403) throw new Fatal(`That API key may not use ${model} on ${where}.`);
   if (res.status === 400 || res.status === 404) {
-    throw new Fatal(`The model endpoint rejected the request (${res.status}): ${(await res.text()).slice(0, 200)}`);
+    const detail = (await res.text()).slice(0, 200);
+    throw new Fatal(`${own ? "OpenAI" : "The model endpoint"} rejected the request (${res.status}): ${detail}`);
   }
-  if (!res.ok) throw new Error(`model endpoint answered ${res.status}`);
-  const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+  if (res.status === 429 && own) {
+    // Out of quota does not get better by asking again; a rate limit does.
+    const body = await res.text();
+    if (body.includes("insufficient_quota")) throw new Fatal("That OpenAI account has no credit left.");
+    throw new Error("OpenAI is rate limiting this key");
+  }
+  if (!res.ok) throw new Error(`${where} answered ${res.status}`);
+  const data = (await res.json()) as { choices?: { message?: { content?: string; refusal?: string } }[] };
+  if (data.choices?.[0]?.message?.refusal) throw new Fatal("The model declined to write this.");
   return parseJson(data.choices?.[0]?.message?.content ?? "");
 }
 
@@ -192,7 +236,7 @@ function runClaudeCli(call: JsonCall): Promise<unknown> {
 export async function chatJson<T>(call: JsonCall): Promise<T> {
   const connection = context.getStore() ?? envConnection();
   if (!connection && process.env.VERCEL) {
-    throw new Error("No story model is connected. Add a Claude API key or a model endpoint.");
+    throw new Error("No story model is connected. Add a Claude or OpenAI API key.");
   }
 
   let lastError = "";

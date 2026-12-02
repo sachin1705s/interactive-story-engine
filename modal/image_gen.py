@@ -1,8 +1,8 @@
 """Panel art for Inkfork: a small Stable Diffusion 1.5 LCM checkpoint on a T4.
 
 Deploy:  modal deploy modal/image_gen.py
-The model is ~1B parameters and needs 6 denoising steps, so one panel takes
-about a second on a warm container. The container scales to zero when idle.
+The model is ~1B parameters and runs 12 denoising steps by default, so one
+panel takes a few seconds on a warm container. The container scales to zero when idle.
 """
 
 import io
@@ -84,7 +84,7 @@ class Panels:
             negative_prompt=NEGATIVE,
             width=width,
             height=height,
-            num_inference_steps=int(body.get("steps", 6)),
+            num_inference_steps=int(body.get("steps", 12)),
             guidance_scale=float(body.get("guidance", 1.5)),
             generator=torch.Generator("cuda").manual_seed(seed),
         )

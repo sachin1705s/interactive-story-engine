@@ -10,6 +10,9 @@ function seedFor(text: string) {
   return h >>> 0;
 }
 
+/** Denoising steps per picture. The endpoint's own default applies if this is not sent. */
+const STEPS = Number(process.env.INKFORK_IMAGE_STEPS) || 12;
+
 async function render(prompt: string, seed: number, width: number, height: number): Promise<Buffer> {
   const url = process.env.INKFORK_IMAGE_URL;
   if (!url) throw new Error("INKFORK_IMAGE_URL is not set (see .env.example)");
@@ -26,6 +29,7 @@ async function render(prompt: string, seed: number, width: number, height: numbe
           seed,
           width,
           height,
+          steps: STEPS,
         }),
         signal: AbortSignal.timeout(5 * 60_000),
       });

@@ -34,7 +34,7 @@ export async function POST(request: Request) {
   let url: string | undefined;
   try {
     llm = parseConnection(body.llm);
-    if (!llm && !hasDefaultModel()) throw new Error("Connect a story model first: a Claude API key or a model endpoint.");
+    if (!llm && !hasDefaultModel()) throw new Error("Connect a story model first: a Claude or OpenAI API key.");
     if (body.url?.trim()) {
       url = body.url.trim();
       ({ title, text } = await fetchSource(url));

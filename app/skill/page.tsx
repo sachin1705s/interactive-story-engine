@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 const FILE = "/skill/branching-adaptation/SKILL.md";
-const INSTALL = `mkdir -p ~/.claude/skills/branching-adaptation
+const install = (home: string) => `mkdir -p ${home}/skills/branching-adaptation
 curl -fsSL https://inkfork-eta.vercel.app${FILE} \\
-  -o ~/.claude/skills/branching-adaptation/SKILL.md`;
+  -o ${home}/skills/branching-adaptation/SKILL.md`;
 
 /** The stories the prose quotes from. */
 const PAW = "s-bccb17545731";
@@ -361,7 +361,7 @@ export default async function SkillPage() {
           <p>
             From there the engine plans strands (other courses the same story could take), writes scenes,
             tells each scene over a handful of pages and draws one picture per page. The text is written by
-            the Claude CLI running locally. The pictures come from DreamShaper 8 LCM, a Stable Diffusion 1.5
+            the Claude CLI running locally, or by Claude or OpenAI through an API key. The pictures come from DreamShaper 8 LCM, a Stable Diffusion 1.5
             model of about 1 billion parameters, on a Modal T4 GPU at 6 denoising steps. Last, the story is
             sealed, which means any choice that was never written is removed, and a script walks the graph
             looking for scenes nothing reaches, choices that lead nowhere and scenes that stall.
@@ -900,12 +900,16 @@ export default async function SkillPage() {
           <p>
             Everything above, and the rest of how these stories are made (designing a choice, pacing pages,
             keeping one picture style, laying the story out as a book, checking the graph), is one file an
-            agent can follow. It works with Claude Code and other agents that read SKILL.md.
+            agent can follow. It works with Claude Code, OpenAI Codex and other agents that read SKILL.md.
           </p>
           <div className="skill-get">
             <div>
               <span className="label">Install for Claude Code</span>
-              <pre>{INSTALL}</pre>
+              <pre>{install("~/.claude")}</pre>
+            </div>
+            <div>
+              <span className="label">Install for OpenAI Codex</span>
+              <pre>{install("~/.agents")}</pre>
             </div>
             <a className="btn" href={FILE} download="SKILL.md">
               Download SKILL.md <span className="ar">→</span>
