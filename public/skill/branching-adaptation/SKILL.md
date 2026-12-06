@@ -1,6 +1,6 @@
 ---
 name: branching-adaptation
-description: Turn a finished linear story (a short story, a chapter, a plot summary, a manga synopsis) into a branching, illustrated story where the reader steers the protagonist. Use when adapting a source into branches, designing or reviewing choices, deciding where branches rejoin or end, pacing pages, writing scene and picture prompts, choosing a picture style, laying the story out as a book or as captioned frames, writing the next scenes while the reader reads, taking a story from source to finished, or checking a branch graph. Built for the Inkfork engine but the rules apply to any choice-based adaptation.
+description: Turn a finished linear story (a short story, a chapter, a plot summary, a manga synopsis) into a branching, illustrated story where the reader steers the protagonist. Use when adapting a source into branches, designing or reviewing choices, deciding where branches rejoin or end, pacing pages, writing scene and picture prompts, choosing a picture style, laying the story out as a book or as captioned frames, filming it as one video clip per scene, reviewing pictures and clips after they are made, writing the next scenes while the reader reads, taking a story from source to finished, or checking a branch graph. Built for the Inkfork engine but the rules apply to any choice-based adaptation.
 ---
 
 # Branching adaptation
@@ -343,6 +343,86 @@ going, write the next scenes while the current one is being read.
   says, in the five seconds this one takes.
 
 
+## 14. Filming it: one clip per scene
+
+A filmed story is the same graph with a video clip where the pictures were.
+The sound is the scene itself: what is said and heard there, not a page read
+aloud.
+
+- **Chapters.** Group scenes into chapters of three to five. Inside a chapter
+  each clip cuts straight to the next; only the last scene of a chapter asks
+  the viewer anything. A film that stops to ask after every clip is a quiz.
+- **Open on context, not on a face.** The first clip sets where and when: a
+  map, a coast, a city from above. So does the first clip of each chapter.
+  Characters come second.
+- **Maps are drawn, not generated.** A video model cannot letter a map or
+  keep a coastline true. Draw it from real map data, set the names in type,
+  and give it a little motion: a slow push, a route inked on, a ring on the
+  town the scene is about. Keep the narrator's voice from a filmed take.
+- **Words over the picture.** Each scene that moves in place or time opens
+  with a caption at the top: the place, then the date. It costs nothing, it
+  is always spelled right, and it frees the narrator from saying dates.
+- **A narrator for what is on record.** Real events are narrated in the past
+  tense and nobody is given lines the record does not hold (section 8). A
+  narrated clip says so: nobody on screen speaks.
+- **Length follows content.** Speech sets the floor (a little under three
+  words a second, plus a breath either side); each separate thing seen to
+  happen needs about three seconds; a clip that carries a decision needs ten,
+  so the options have time on screen. Take the shortest length the model
+  offers that holds all three. Clips of one length feel like a slideshow.
+- **One thing happens per clip.** A scripted action with four steps comes
+  back with one of them. Write one visible action, and put the person it is
+  about near the camera and facing it; a figure seen small or from behind
+  cannot be matched to anyone.
+- **Reference stills hold one person.** A still of a general "in uniform"
+  comes back with a row of soldiers behind him, and every later clip copies
+  the wrong man. Say one person, a bare wall, nobody else, and look at each
+  still before filming anything.
+
+What the video model needs told, every time:
+
+- The language. "says in English"; without it lines drift into French,
+  Japanese or sounds that are no language, more so when the names are
+  foreign.
+- Years in words. "1793" is read aloud a different wrong way each take;
+  "seventeen ninety-three" is not.
+- When speech stops. A short line in a long clip is followed by invented
+  talk. Say the line is spoken once and after it only the scene is heard. If
+  nobody speaks, say there are no voices at all.
+- When narration starts. Given an earlier clip's sound so the narrator keeps
+  one voice, the model tends to babble for some seconds before the scripted
+  words. Say the narrator starts in the first second and says only this.
+  It still happens; the review below catches it.
+
+## 15. Review what was made
+
+A model's output is a take, not a result. Nothing made by a picture or video
+model goes into the story unchecked, and the check is a step of its own that
+runs after generation, against the script, without spending anything.
+
+- **Hear.** Transcribe every clip on your own machine with word timings.
+  Lay the heard words against the scripted ones. This gives: how much of the
+  script was said; the language it was said in; and every stretch of speech
+  nobody wrote (before the narration, after a short line, slipped between two
+  sentences).
+- **Look.** Send a handful of frames in time order (or the page's picture)
+  with the scene as written to a model that reads images. Ask whether the
+  scripted people are there and match their descriptions, whether anyone is
+  there twice, whether the place and period are right, whether the action
+  visibly happens. Ask for a score, the problems in plain words, and one
+  sentence to add to the prompt next time.
+- **Decide.** Three verdicts. *Keep.* *Mend*: the picture is right and the
+  fault can be removed without the model; unscripted speech is faded out and
+  the picture left alone. *Take again*: the picture or the words are wrong;
+  the scene goes back with a new seed and the reviewer's sentence in its
+  prompt, and the failed take is kept, not deleted.
+- **Know when to stop.** A scene that fails twice the same way is a script
+  problem: the model cannot do that action. Rewrite the scene simpler
+  (section 14) before paying for a third take.
+- Do not flag a stretch you have already silenced: on silence the listening
+  model sometimes writes down words that are not there. A short line misheard
+  by one word ("Toulon" as "too long") is not a failed take.
+
 ## Diagnosing a story that is not working
 
 | Symptom | Cause | Fix |
@@ -411,3 +491,32 @@ going, write the next scenes while the current one is being read.
   kills the script; stop and start the server cleanly afterwards.
 - Sources: use text you have the right to adapt, or write a plot summary in
   your own words. Do not paste a copyrighted book's text.
+
+### Inkfork Video (the filmed engine)
+
+- A separate project with the same story file plus `shot` on each scene
+  (`place`, `action`, `camera`, `lines`, `narration`, `sound`, `music`, `cast`,
+  `seconds`, `caption`, `map`). `Choice.cut` joins scenes into chapters.
+  `clipSeconds()` and `scenePrompt()` are in `lib/shot.ts`; `spoken()` there
+  puts years into words.
+- Order of work, against a running app at `<base>`:
+  `node scripts/render.mjs <id> <base> --prompts` (read every prompt, free),
+  `--cast --go` (reference stills; look at them), `--go` (film; this spends),
+  `uv run --with faster-whisper python3 scripts/review.py <id>` (section 15),
+  `python3 scripts/mend.py <id>` (silence unscripted speech),
+  `python3 scripts/mapclip.py <id> <sceneId>` (draw a map scene from
+  `shot.map`, keeping the filmed take's sound),
+  `scripts/review.py <id> --retake` then `render.mjs ... --go` (film the
+  failures again with a new seed and `shot.fix`).
+- Reviews are in `data/reviews/<id>/review.json` and show in the canvas
+  drawer; replaced takes are in `data/takes/<id>/`.
+- The download (`/api/stories/<id>/bundle`) is an NCP document with an
+  `inkfork-film:` payload, the clips and a page that plays them offline;
+  `/api/stories/<id>/cut?path=a,b,c` joins one viewer's path into one MP4.
+
+### Reviewing pictures in Inkfork
+
+- `python3 scripts/review.py <id> [--limit N]` runs the look half of section
+  15 on every page picture and checks the caption's language and form;
+  `--redraw` deletes the failures so `expand.mjs --draw` draws them again
+  (that starts the GPU).
