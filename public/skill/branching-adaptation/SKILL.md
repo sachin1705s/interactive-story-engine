@@ -428,6 +428,17 @@ runs after generation, against the script, without spending anything.
 - **Trim.** A narrated clip whose opening was silenced now runs for seconds
   before the narrator speaks, and the words trail the picture. Cut the clip
   to start just before the first scripted word.
+- **The narrator is not the video model's job.** Asked to narrate, it
+  babbles before the words, garbles names and dates and drifts out of
+  English, and no prompt wording stops it. Film narrated scenes with no
+  speech at all, speak the narration once with a speech model in one voice,
+  and lay it over the clip's own sound with the model's speech faded out.
+  Do not run the unscripted-speech check on a narrator you added yourself:
+  what the listening model mishears there ("Niemen", "Aboukir") is not
+  babble, and silencing it cuts real words.
+- **Clip by the words.** To shorten a clip, hear it first and move every cut
+  point outward to the nearest gap between words, leaving a quarter second
+  of air. Never cut on a timestamp alone.
 - **Know when to stop.** A scene that fails twice the same way is a script
   problem: the model cannot do that action. Rewrite the scene simpler
   (section 14) before paying for a third take.
@@ -517,6 +528,12 @@ runs after generation, against the script, without spending anything.
   `uv run --with faster-whisper python3 scripts/review.py <id>` (section 15),
   `python3 scripts/mend.py <id>` (silence unscripted speech),
   `python3 scripts/trim.py <id>` (cut the silenced openings off),
+  `uv run --with faster-whisper python3 scripts/narrate.py <id>` (one narrator
+  voice over every narrated scene; `bible.narratorAdded` makes the prompts
+  ask for no speech; voice files in `data/voices/<id>/<scene>.mp3`),
+  `uv run --with faster-whisper python3 scripts/clip.py <id> --fit` (take off
+  dead time around speech) or `... <scene> --from a --to b` (a cut that is
+  moved off any word it would clip),
   `python3 scripts/mapclip.py <id> <sceneId>` (draw a map scene from
   `shot.map`, keeping the filmed take's sound; `realms` there make it a
   political map from the files in `data/geo`),

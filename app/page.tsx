@@ -99,6 +99,7 @@ export default function Home() {
             </Link>
             <nav className="links" aria-label="Primary">
               <a href="#stories">Your stories</a>
+              <Link href="/film">The film</Link>
               <Link href="/skill">The skill</Link>
               <a href="https://www.interactstudio.space/">interactstudio</a>
             </nav>
