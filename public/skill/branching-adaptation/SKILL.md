@@ -359,6 +359,15 @@ aloud.
   keep a coastline true. Draw it from real map data, set the names in type,
   and give it a little motion: a slow push, a route inked on, a ring on the
   town the scene is about. Keep the narrator's voice from a filmed take.
+  Make it a political map: the country the story is about washed in its own
+  colour with a firm border and its provinces lined inside, neighbours in
+  theirs. Today's borders can stand in only where they match the period.
+- **Who is in the crowd.** Say what the people in a scene are and are not:
+  "townspeople in civilian coats, no uniforms". A period line about an army
+  puts every extra in uniform, and a street crowd becomes a regiment.
+- **Words land on the action.** Write the line into the action ("he speaks as
+  his arm comes up") and keep a clip with one short line short. For narration
+  that names an event ("He fired"), put the event in the first second.
 - **Words over the picture.** Each scene that moves in place or time opens
   with a caption at the top: the place, then the date. It costs nothing, it
   is always spelled right, and it frees the narrator from saying dates.
@@ -416,6 +425,9 @@ runs after generation, against the script, without spending anything.
   the picture left alone. *Take again*: the picture or the words are wrong;
   the scene goes back with a new seed and the reviewer's sentence in its
   prompt, and the failed take is kept, not deleted.
+- **Trim.** A narrated clip whose opening was silenced now runs for seconds
+  before the narrator speaks, and the words trail the picture. Cut the clip
+  to start just before the first scripted word.
 - **Know when to stop.** A scene that fails twice the same way is a script
   problem: the model cannot do that action. Rewrite the scene simpler
   (section 14) before paying for a third take.
@@ -504,8 +516,10 @@ runs after generation, against the script, without spending anything.
   `--cast --go` (reference stills; look at them), `--go` (film; this spends),
   `uv run --with faster-whisper python3 scripts/review.py <id>` (section 15),
   `python3 scripts/mend.py <id>` (silence unscripted speech),
+  `python3 scripts/trim.py <id>` (cut the silenced openings off),
   `python3 scripts/mapclip.py <id> <sceneId>` (draw a map scene from
-  `shot.map`, keeping the filmed take's sound),
+  `shot.map`, keeping the filmed take's sound; `realms` there make it a
+  political map from the files in `data/geo`),
   `scripts/review.py <id> --retake` then `render.mjs ... --go` (film the
   failures again with a new seed and `shot.fix`).
 - Reviews are in `data/reviews/<id>/review.json` and show in the canvas
