@@ -1,0 +1,97 @@
+{
+ "v": 1798172003,
+ "label": "Saat Rasta",
+ "sample": "Nour",
+ "clips": [
+  "backup-black-blazer",
+  "backup-cream-knit",
+  "backup-red-jacket",
+  "black-blazer",
+  "black-boots",
+  "cream-knit",
+  "dark-jeans",
+  "loafers",
+  "opening",
+  "red-jacket",
+  "tailored-trousers",
+  "white-sneakers",
+  "wide-cream"
+ ],
+ "steps": [
+  {
+   "kind": "top",
+   "ask": "Which top should I wear?",
+   "items": [
+    {
+     "key": "red-jacket",
+     "name": "Red jacket",
+     "price": 4200,
+     "line": "Red! He loves me in red. Okay, now, which pants should I wear?"
+    },
+    {
+     "key": "black-blazer",
+     "name": "Black blazer",
+     "price": 5600,
+     "line": "A blazer. He'll think I came straight from work. Now, which pants should I wear?"
+    },
+    {
+     "key": "cream-knit",
+     "name": "Cream knit",
+     "price": 3400,
+     "line": "Oh, that's soft. He's going to steal this from me. Now, which pants should I wear?"
+    }
+   ]
+  },
+  {
+   "kind": "bottoms",
+   "ask": "Which pants should I wear?",
+   "items": [
+    {
+     "key": "dark-jeans",
+     "name": "Dark jeans",
+     "price": 2900,
+     "line": "Jeans. Perfect. Like I didn't try at all. Now, which shoes should I wear?"
+    },
+    {
+     "key": "tailored-trousers",
+     "name": "Tailored trousers",
+     "price": 3800,
+     "line": "Pressed trousers. So he knows I tried. Now, which shoes should I wear?"
+    },
+    {
+     "key": "wide-cream",
+     "name": "Wide-leg cream",
+     "price": 3600,
+     "line": "Ooh. If he takes me dancing, I'm ready. Now, which shoes should I wear?"
+    }
+   ]
+  },
+  {
+   "kind": "shoes",
+   "ask": "Which shoes should I wear?",
+   "items": [
+    {
+     "key": "white-sneakers",
+     "name": "White sneakers",
+     "price": 3200,
+     "line": "Sneakers. Good. He walks too fast anyway."
+    },
+    {
+     "key": "black-boots",
+     "name": "Black boots",
+     "price": 6400,
+     "line": "Boots. He'll hear me coming."
+    },
+    {
+     "key": "loafers",
+     "name": "Loafers",
+     "price": 4800,
+     "line": "Loafers. My mother would approve."
+    }
+   ]
+  }
+ ],
+ "opening": "My boyfriend is picking me up for our date in ten minutes, and I'm still in a bathrobe! Help me get dressed, fast. Which top should I wear?",
+ "ending": "{name}, he's here. Thank you! If you wanna get the look, tap the link up there.",
+ "backup": "He's here. Thank you so much! If you wanna get the look, tap the link up there."
+}

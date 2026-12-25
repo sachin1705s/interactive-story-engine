@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ten Minutes</title>
+<style>
+  :root { --ink: #111; --text: -apple-system, "SF Pro Text", "Helvetica Neue", Roboto, Arial, sans-serif; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #0c0c0d; color: #fff; font-family: var(--text); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+  #stage { position: relative; height: 100dvh; aspect-ratio: 9 / 16; max-width: 100vw; margin: 0 auto; background: #000; overflow: hidden; }
+  video, #reveal, #poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  video { opacity: 0; transition: opacity .25s; }
+  video.on { opacity: 1; }
+  #reveal { opacity: 0; transform: scale(1); }
+  #reveal.on { opacity: 1; transform: scale(1.14); transition: opacity .5s, transform 6.4s linear; }
+
+  #poster { filter: brightness(.55); }
+  #start { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 7% 6vh; z-index: 2; background: linear-gradient(to top, rgba(0,0,0,.85) 20%, rgba(0,0,0,0) 60%); }
+  #start h1 { font: 700 4.6vh/1.05 var(--text); letter-spacing: -.02em; }
+  #start p { font-size: 2vh; line-height: 1.4; margin: 1.2vh 0 2.6vh; opacity: .9; }
+  #start form { display: flex; gap: 1vh; }
+  #start input { flex: 1; min-width: 0; font: 500 2.1vh var(--text); padding: 1.6vh 1.8vh; border: 0; border-radius: 1.2vh; background: #fff; color: var(--ink); outline-offset: 2px; }
+  button { font: 600 2.1vh var(--text); border: 0; border-radius: 1.2vh; padding: 1.6vh 2.6vh; background: #fff; color: var(--ink); cursor: pointer; }
+  #start button { background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+  #start .fine { font-size: 1.4vh; opacity: .6; margin: 1.8vh 0 0; }
+
+  /* The clip has ended on her question; its last frame stays, dimmed, and the three options sit over it. */
+  #rail { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: center; padding: 0 4% 6vh; opacity: 0; pointer-events: none;
+          transition: opacity .35s; background: rgba(0,0,0,.5); }
+  #rail.on { opacity: 1; pointer-events: auto; }
+  #ask { font: 700 3.3vh/1.15 var(--text); letter-spacing: -.01em; text-align: center; margin-bottom: 3vh; }
+  #hang { display: flex; gap: 3%; align-items: flex-start; }
+  .item { flex: 1; min-width: 0; background: none; padding: 0; color: #fff; text-align: center; border-radius: 0; transition: opacity .25s, transform .25s; }
+  .item .wood { display: block; padding: 1.1vh; border-radius: 1.3vh; box-shadow: 0 1vh 2.6vh rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,235,200,.22);
+                background: repeating-linear-gradient(91deg, rgba(58,30,8,0) 0 .45vh, rgba(58,30,8,.13) .45vh .55vh, rgba(58,30,8,0) .55vh 1.3vh), linear-gradient(160deg, #b9854f, #8f5e31 55%, #a87440); }
+  .item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #f3f1ec; border-radius: .4vh; box-shadow: 0 0 0 1px rgba(40,20,5,.45); }
+  .item b { display: block; font: 600 1.75vh/1.25 var(--text); margin-top: 1.3vh; }
+  .item span.price { font-size: 1.5vh; opacity: .7; }
+  .item .wood { transition: transform .18s ease-out; }
+  @media (hover: hover) { .item:hover .wood { transform: scale(1.09); } }
+  .item:active .wood { transform: scale(.97); }
+  .item.gone { opacity: 0; }
+  .item.took { transform: scale(1.05); }
+
+  #link { position: absolute; left: 4%; right: 4%; top: 2.4%; z-index: 5; display: flex; align-items: center; gap: 1.4vh; padding: 1.1vh; border-radius: 1.6vh; background: #fff; color: var(--ink);
+          transform: translateY(-140%); visibility: hidden; transition: transform .45s ease-out, visibility 0s .45s; box-shadow: 0 .6vh 2.4vh rgba(0,0,0,.35); width: auto; text-align: left; }
+  #link.on { transform: none; visibility: visible; transition: transform .45s ease-out; }
+  #link .trio { display: flex; } #link .trio img { width: 5.4vh; height: 5.4vh; object-fit: cover; border-radius: .8vh; margin-right: -.8vh; border: .25vh solid #fff; }
+  #link strong { font: 600 2vh/1.2 var(--text); display: block; } #link em { font-style: normal; font-weight: 400; font-size: 1.5vh; opacity: .6; }
+  #link i { margin-left: auto; font: 500 2.4vh var(--text); font-style: normal; padding-right: .8vh; }
+  #cart { position: absolute; inset: 0; z-index: 6; background: #fff; color: var(--ink); transform: translateY(102%); transition: transform .35s; overflow-y: auto; padding: 4vh 6%; }
+  #cart.on { transform: none; }
+  #cart .shop { font-size: 1.6vh; opacity: .55; }
+  #cart h2 { font: 700 3.4vh/1.1 var(--text); letter-spacing: -.02em; margin: .4vh 0 0; }
+  #cart .look { display: flex; gap: 5%; margin: 2.6vh 0 1vh; align-items: flex-start; }
+  #cart .look > img { width: 36%; border-radius: 1.2vh; }
+  #cart ul { list-style: none; padding: 0; flex: 1; }
+  #cart li { display: flex; align-items: center; gap: 1.4vh; padding: 1.1vh 0; border-bottom: 1px solid #eee; font-size: 1.8vh; }
+  #cart li img { width: 6.2vh; height: 6.2vh; object-fit: cover; border-radius: .8vh; background: #f3f1ec; }
+  #cart li span { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #cart .sum { display: flex; justify-content: space-between; font: 600 2.2vh var(--text); padding: 1.6vh 0; }
+  #cart .note { font-size: 1.55vh; line-height: 1.45; opacity: .6; margin: 1vh 0 2.4vh; }
+  #cart button { background: var(--ink); color: #fff; margin-right: 1vh; }
+  #cart button.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px #ccc; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="poster" src="/media/posters/opening.jpg?3" alt="">
+  <video id="va" playsinline preload="auto"></video>
+  <video id="vb" playsinline preload="auto"></video>
+  <img id="reveal" alt="">
+
+  <div id="start">
+    <h1>Ten Minutes</h1>
+    <p>“My boyfriend is picking me up for a date in ten minutes. Help me get dressed, fast.”</p>
+    <form id="form">
+      <input id="name" name="given-name" autocomplete="given-name" maxlength="24" placeholder="Your first name" aria-label="Your first name" required>
+      <button>Start</button>
+    </form>
+    <p class="fine">Sound on. The woman and her voice are AI-generated.</p>
+  </div>
+
+  <div id="rail">
+    <div id="ask"></div>
+    <div id="hang"></div>
+  </div>
+
+  <button id="link">
+    <span class="trio"></span>
+    <span><strong></strong><em>Shop the three pieces</em></span>
+    <i>→</i>
+  </button>
+
+  <div id="cart">
+    <div class="shop"></div>
+    <h2></h2>
+    <div class="look"><img alt=""><ul></ul></div>
+    <div class="sum"><span>Total</span><span></span></div>
+    <p class="note">This is a sample product page. Saat Rasta is a label invented for this demo, so there is nothing to buy; in a real campaign this button opens the brand's own cart with these three pieces in it.</p>
+    <button id="again">Dress her again</button><button class="quiet" id="back">Back to the video</button>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const rupees = n => "₹" + n.toLocaleString("en-IN");
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let ad, name = "", picks = {}, ending = null, endingBlob = null, vids = [$("va"), $("vb")], cur = -1;
+const warmed = {};
+
+// Clips are fetched whole a step ahead, so a pick plays at once and nobody sees a loading screen.
+function warm(key, url) {
+  if (!warmed[key]) warmed[key] = fetch(url || `/media/clips/${key}.mp4?v=${ad.v}`).then(r => r.ok ? r.blob() : Promise.reject()).then(b => URL.createObjectURL(b)).catch(() => null);
+  return warmed[key];
+}
+
+async function play(key, url) {
+  const src = await warm(key, url) || url || `/media/clips/${key}.mp4`;
+  const next = vids[(cur + 1) % 2], prev = vids[cur];
+  next.src = src; next.currentTime = 0;
+  const done = new Promise(r => { next.onended = r; next.onerror = r; });
+  try { await next.play(); } catch (e) { next.muted = true; try { await next.play(); } catch (e2) {} }
+  next.classList.add("on"); if (prev) prev.classList.remove("on");
+  cur = (cur + 1) % 2;
+  await done;
+}
+
+function choose(step) {
+  return new Promise(resolve => {
+    $("ask").textContent = step.ask;
+    $("hang").innerHTML = "";
+    step.items.forEach(it => {
+      const el = document.createElement("button");
+      el.className = "item";
+      el.innerHTML = `<span class="wood"><img src="/media/items/${it.key}.jpg" alt=""></span><b>${it.name}</b><span class="price">${rupees(it.price)}</span>`;
+      el.onclick = async () => {
+        [...$("hang").children].forEach(c => { c.onclick = null; c.classList.add(c === el ? "took" : "gone"); });
+        await wait(260);
+        $("rail").classList.remove("on");
+        resolve(it);
+      };
+      $("hang").appendChild(el);
+    });
+    $("rail").classList.add("on");
+  });
+}
+
+async function askEnding() {
+  try {
+    const r = await (await fetch("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, top: picks.top.key }) })).json();
+    ending = r;
+    while (ending.status === "pending") { await wait(600); ending.status = (await (await fetch("/api/ending/" + ending.id)).json()).status; }
+    if (ending.status === "ready") endingBlob = await warm("live-" + ending.id, `/media/live/${ending.id}.mp4`);
+  } catch (e) { ending = { status: "backup" }; }
+}
+
+async function run() {
+  document.body.classList.add("playing");
+  $("start").hidden = true;
+  ad.steps[0].items.forEach(i => warm(i.key));
+  await play("opening");
+  $("poster").hidden = true;
+  for (let n = 0; n < ad.steps.length; n++) {
+    const step = ad.steps[n];
+    if (ad.steps[n + 1]) ad.steps[n + 1].items.forEach(i => warm(i.key));
+    const it = await choose(step);
+    picks[step.kind] = it;
+    if (step.kind === "top") { askEnding(); warm("backup-" + it.key); }     // the ending only needs the name and the top
+    if (step.kind === "shoes") { const im = new Image(); im.src = outfit(); }
+    await play(it.key);
+  }
+  // reveal: the whole outfit, a slow push-in
+  $("reveal").src = outfit();
+  $("reveal").classList.add("on");
+  await wait(6000);
+  // the thank-you: live if it is ready now, otherwise the backup. Never a wait.
+  const live = ending && ending.status === "ready" && endingBlob;
+  document.body.classList.add("end");
+  const key = live ? "live-" + ending.id : "backup-" + picks.top.key;
+  const playing = play(key, live ? `/media/live/${ending.id}.mp4` : undefined);
+  await wait(350);
+  $("reveal").classList.remove("on");
+  fillCart();
+  setTimeout(() => $("link").classList.add("on"), live ? 3400 : 4800);     // as she says "tap the link up there"
+  await playing;
+}
+
+const outfit = () => `/media/outfits/${picks.top.key}+${picks.bottoms.key}+${picks.shoes.key}.jpg`;
+function fillCart() {
+  const list = [picks.top, picks.bottoms, picks.shoes], who = (ending && ending.name) || "";
+  $("link").querySelector(".trio").innerHTML = list.map(i => `<img src="/media/items/${i.key}.jpg" alt="">`).join("");
+  $("link").querySelector("strong").textContent = who ? `${who}'s look` : "Your look";
+  $("cart").querySelector(".shop").textContent = ad.label;
+  $("cart").querySelector("h2").textContent = who ? `${who}'s look` : "Your look";
+  $("cart").querySelector(".look > img").src = outfit();
+  $("cart").querySelector("ul").innerHTML = list.map(i => `<li><img src="/media/items/${i.key}.jpg" alt=""><div>${i.name}</div><span>${rupees(i.price)}</span></li>`).join("");
+  $("cart").querySelector(".sum span:last-child").textContent = rupees(list.reduce((a, i) => a + i.price, 0));
+}
+$("link").onclick = () => $("cart").classList.add("on");
+$("back").onclick = () => $("cart").classList.remove("on");
+$("again").onclick = () => location.reload();
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  name = $("name").value.trim();
+  vids.forEach(v => { v.muted = false; });
+  run();     // started inside the tap, so the phone lets the sound play
+};
+
+fetch("/media/ad.json").then(r => r.json()).then(d => { ad = d; warm("opening"); });
+</script>
+</body>
+</html>
