@@ -79,6 +79,38 @@ All take `<storyId> [base URL]` and talk to a running app.
 - `scripts/check.mjs` checks the branch graph: reachability, stalls, endings.
 - `scripts/publish.mjs` bundles sealed stories for the hosted build.
 
+## Make a story from the command line
+
+`scripts/storyline/make.py` turns a text file into a finished story with no
+model key and no GPU. It needs Python 3 and the Claude Code command line
+(`claude`) signed in; the writing runs on that account.
+
+    npm install
+    npx next dev -p 3210
+    python3 scripts/storyline/make.py scripts/storyline/examples/cabuliwallah.txt my-story
+    pip install pillow && python3 scripts/storyline/cards.py my-story
+    open http://localhost:3210/story/my-story/tree
+
+- The source is any plain text you may adapt, a few thousand words at most:
+  the whole of it is sent with every scene. The id is 4 to 64 characters of
+  a-z, 0-9 and `-`. A file `<source>.meta.json` beside it, with `title` and
+  `url`, is recorded as where the story came from.
+- Claude plans the story as a few lasting facts, five to seven stages and
+  three to five endings; code plays every combination of choices and sends a
+  plan that fails back to be fixed. Then each scene is written with a list of
+  what is certain there and what differs between readers. About 25 scenes
+  take 15 minutes.
+- Everything is kept in `data/storyline/<id>/` (the plan, each scene and the
+  list it was written from). Run the same line again to go on after a stop.
+  To change the story, edit `plan.json`, delete the `scenes` folder and run
+  it again. `plan` as a last word stops after the plan.
+- `cards.py` puts a title card where each picture would be, so opening the
+  story draws nothing. Delete `data/images/<id>/` once an image model is set
+  up and the pictures are drawn on request.
+- On the canvas, click a scene and choose "Edit this scene" to change its
+  title, words and choice labels. "Download story" and "Download script" in
+  the header save the story file and its NCP document.
+
 The branch canvas at `/story/<id>/tree` shows every written scene as a panel
 with a short title. Drag to move, scroll to zoom, click a scene to read it.
 

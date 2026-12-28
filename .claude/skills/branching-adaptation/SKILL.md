@@ -15,6 +15,13 @@ and `adaptation` from danjdewhurst/story-skills (MIT), and `visual-novel` and
 `dialogue-systems` from gamedev-skills/awesome-gamedev-agent-skills
 (Apache-2.0).
 
+The rules on what survives a merge, kinds of choice, tracked values and
+earned endings draw on Sam Kabo Ashwell's standard patterns, Emily Short's
+writing on choice structures, Dan Fabulich's "By the Numbers", Jon Ingold's
+talks, Mawhorter et al. on choice poetics, and Fendt et al. (2012) on the
+feeling of agency. Their thresholds are rules of thumb; none is a tested
+number.
+
 ## 1. Read the source into a bible
 
 1. **Spine.** Reduce the source to 5-10 beats in order, covering the whole
@@ -27,6 +34,14 @@ and `adaptation` from danjdewhurst/story-skills (MIT), and `visual-novel` and
    want, and a drawable description (age, build, hair, face, clothing) that
    works without the name. Use the names the source uses; never the author's.
 4. **Setting and tone**, one line each.
+5. **Anchors.** Mark the source's turning points: what sets the story going,
+   its crisis and its climax. They stay fixed in every reading and arrive from
+   outside the protagonist (a letter, a knock, an army). The reader decides
+   how the protagonist meets them and what it costs, not whether they happen.
+6. **Two or three tracked values.** Name the story's central conflict as
+   things that can be more or less true of this protagonist (trusted or
+   feared; loyal to the family or to herself). Early choices set them, later
+   scenes and the endings read them (section 4).
 
 ## 2. Pick the structure before writing
 
@@ -34,6 +49,7 @@ and `adaptation` from danjdewhurst/story-skills (MIT), and `visual-novel` and
 |-----------|-------|-------------|
 | Weave | The plot runs in a few strands side by side; paths cross between them and share scenes (section 6) | Default for anything read over more than a few scenes. Every scene can ask a real question and the count stays small |
 | Branch and bottleneck | Paths leave the spine and rejoin at key beats, each path keeping its own copy of the scenes | When later scenes must quote what happened earlier on that exact path |
+| One road that remembers | Every reader goes through the same scenes in the same order; what was chosen changes lines inside them and which ending plays (below) | Short pieces of 5 to 10 choices, and anything filmed, where each extra scene costs a clip. Needs an engine that can hold alternate lines inside a scene: Inkfork cannot yet, so build it as a single page |
 | Gauntlet | A near-linear spine; departures end quickly | Short sources, or when the original must stay dominant |
 | Sorting hat | An early choice picks one of a few long routes | Sources with distinct factions or points of view |
 | Time cave | Every choice branches for good | Only very short pieces: 10 binary choices is 1,024 endings |
@@ -49,6 +65,44 @@ that way here, only an eighth to a quarter of the scenes that go on asked a
 real question. If the
 budget cannot hold the tree, weave.
 
+### One road that remembers
+
+The model is "Floor 14: Two Sugars": seven choices, seven scenes that every
+reader sees, four endings. Nothing forks, and every choice is kept.
+
+- **One question under all the choices.** There: is she straight with him?
+  Each choice asks it again in a new form (admit she forgot him or pretend;
+  read him his statement or hide it; tell him the truth about Sal or lie).
+- **Two or three yes/no facts, each settable at more than one choice.** "She
+  was straight with him at least once" can be earned at choice 1 or 3. One
+  bad pick does not close the good ending, and no single pick buys it.
+- **A rule the reader can say afterwards.** He names the right wire if she
+  was straight with him once and he knows his friend is alive. Write the
+  rule in one sentence before writing any scene. If it needs a table, it is
+  too big.
+- **The last choice asks the reader to judge the result of the rule.** He
+  says blue: believe him? That gives a two-by-two of endings (truth or lie,
+  believed or not), so even a reader who earned the truth can still lose
+  by not trusting it.
+- **Every scene after a choice has lines only that choice produces,** and
+  the character says why when it matters ("You asked me if I remembered
+  you. That was the time to lie to you.").
+- **One choice may change nothing in the plot if it is paid back in people.**
+  Floor seven or twenty-two decides who Reyes meets, who speaks on the radio
+  at the wire and who is on the street at each ending: three returns.
+- **No right and wrong answers, no clock.** The first draft of the same
+  story had 20 choices marked right or wrong and a clock that decided the
+  ending; few choices were remembered. Each rewrite cut choices (20, 9, 8,
+  7) and moved the weight from solving the puzzle to how one person treats
+  another.
+- **One thing may move between readings** (the bomb's room), as long as a
+  clue in the text moves with it, so a second reading is played and not
+  recited.
+
+Check it by listing every combination of choices (a few hundred at most):
+each gets exactly one ending, every alternate line can be reached, and no
+line states something its combination makes false.
+
 ## 3. Design every choice
 
 A choice passes only if it is all four:
@@ -62,6 +116,30 @@ A choice passes only if it is all four:
   are not choices.
 - **Acknowledged:** the next scene opens by showing the choice carried out.
 
+Two more tests, each with a one-line check:
+
+- **Not two tools for one job.** Options that reach the same goal by different
+  means ("climb the wall" or "pick the lock") feel like no choice at all.
+  Check: do the options name different goals, or the same goal twice?
+- **It is about this story.** Check: can the choice be explained in one
+  sentence that mentions the story's central conflict? If not, it is a
+  detour.
+
+Not every choice is a fork. Mark each one as it is planned:
+
+- **Fork.** Changes what happens: a strand, a lasting fact, an ending.
+- **Stance.** Changes who the protagonist is while the plot goes the same
+  way: what she says to this person now, what she admits. It still sets a
+  tracked value, and the next scene still answers it in its first lines.
+
+At least half the choices in a story are forks. A stance that sets nothing
+and is never answered is decoration; cut it.
+
+The first choice comes in the opening scene. Keep it small and make the
+story visibly remember it within two scenes. It teaches the reader that
+choices here are kept. A choice staged as momentous is announced before it
+arrives: let the reader hope to keep both things, then close the gap.
+
 Then make it a dilemma:
 
 - Options pull toward different values (duty or desire, safety or truth), so
@@ -73,6 +151,9 @@ Then make it a dilemma:
 - Write each as a short command starting with a verb, without the
   protagonist's name: "Sell the watch", "Follow the stranger into the fog".
 - One option follows the source. Do not mark it, and do not always list it first.
+- Two or three options. With three, a useful spread is accept, refuse, turn it
+  aside.
+- Cut any option that asks what the story has already answered.
 
 ## 4. Carry state down the path
 
@@ -83,6 +164,17 @@ Then make it a dilemma:
   pays off later.
 - Pay off each important choice with at least one later line, image or option.
   A choice that is never mentioned again feels fake even when it was real.
+- When a late result comes from an early choice, point back at the cause in
+  the prose or the picture. A consequence the reader does not notice is not
+  a consequence.
+- **Needs as well as changes.** For each scene also record what it needs:
+  the lasting facts its wording takes as already true (a title, a marriage,
+  a death, who holds what). Every way into the scene must have made each of
+  them true. This is what the route check in section 12 reads.
+- **Every recorded change is a debt.** Something later must read it. A change
+  nothing ever relies on was not worth recording, or its payoff is missing.
+- **Set early, test late.** Most of the choices that set a tracked value sit
+  in the first half; the second half and the endings read them.
 
 ## 5. Rejoining the spine
 
@@ -93,6 +185,13 @@ Then make it a dilemma:
 - If one scene is shared by several incoming paths, its prose must be true on
   every one of them. What differs by path stays out, or the paths do not
   merge there.
+- **Something must survive every merge.** Test: delete the choice and take
+  either branch; if no later scene differs, the choice was decoration. What
+  can survive is the strand the reader is now in, a tracked value an ending
+  reads, or a lasting change a later scene shows.
+- Rejoin at a natural seam, on an event in the world (the same morning, the
+  same knock at the door), not in the middle of one.
+- Keep a side branch short and do not open another inside it.
 
 ## 6. Weaving: let branches meet
 
@@ -148,6 +247,16 @@ number of paths.
   what the reader valued, not a punishment or a failure state. It can be sad.
 - Give endings comparable weight. If the source's ending is "the" ending,
   the others must still be worth reaching.
+- **An ending is earned by more than the last click.** At least some endings
+  are decided by the tracked values or by which strand the reader stands in.
+  If every ending hangs on the final choice alone, the earlier choices were
+  not kept.
+- All endings answer the same question, the story's own. Fewer endings that
+  each complete the arc beat many that scatter it: for 20 to 60 scenes, three
+  to six.
+- An early ending is foreshadowed in the scene before it and stays short.
+- Put the best scenes where most readings pass. A scene one reading in fifty
+  reaches is mostly unwritten for the reader.
 
 ## 8. Scenes, pages and pictures
 
@@ -306,7 +415,26 @@ Before calling a story finished:
 In Inkfork: `node scripts/check.mjs <storyId> <base>`. Open choices are reported
 as problems until the story is closed.
 
-The check proves the graph is whole and nothing more. Then read:
+The check proves the graph is whole and nothing more. Two more checks measure
+what it cannot see. Both read a story file and change nothing
+(`story-ft/route_check/`):
+
+- **Shape** (`graph.py`, code only, from 20,000 readings with choices picked
+  at random). Look at: the share of the story one reading sees (under about
+  a third, most of what was written goes unread; over about 85%, the choices
+  barely branch); the scene of the first choice; the longest stretch with
+  nothing to decide; choices whose options lead to identical futures; how
+  often each ending is reached (an ending under about 5% is nearly
+  unreachable); how many endings hang on the last choice alone. The bands
+  are rules of thumb, not tested numbers: report them and judge.
+- **Routes** (`facts.py`, one model call per scene). It carries each scene's
+  changes along every edge and works out, for every scene, what is true on
+  every way in and what is true on only some. A scene that needs a fact true
+  on only some ways in is a continuity risk, reported with a route that
+  arrives without it. Its findings are candidates: read each one against the
+  prose before changing anything.
+
+Then read:
 
 - The original strand end to end. For real events, check every date, name,
   place and number against a source.
@@ -374,6 +502,11 @@ aloud.
 - **A narrator for what is on record.** Real events are narrated in the past
   tense and nobody is given lines the record does not hold (section 8). A
   narrated clip says so: nobody on screen speaks.
+- **The picture keeps moving under a choice.** Never freeze the frame while
+  the options are up: action and sound run on beneath them.
+- **Not choosing is a path too.** Decide which option plays if the viewer
+  does nothing, and watch the whole film that way once. It must be a
+  complete story.
 - **Length follows content.** Speech sets the floor (a little under three
   words a second, plus a breath either side); each separate thing seen to
   happen needs about three seconds; a clip that carries a decision needs ten,
@@ -469,6 +602,11 @@ runs after generation, against the script, without spending anything.
 | A choice is made and its result is never shown | Two decisions packed into one stage | One decision per stage; open the next stage on its result |
 | A shared scene uses a title or fact its strand abolished | The premise was not carried into the vocabulary | List the words the premise kills when planning the strand |
 | A turn offers only the option just refused | The departure had nowhere to go | Cut the departure, or give the turn a second road |
+| A choice changes nothing after the branches meet | Nothing survived the merge | Let it set a tracked value an ending reads, or cut it (section 5) |
+| Both options feel the same | Two tools for one job | Give the options different goals (section 3) |
+| A shared scene assumes something only some readers saw | A need that is true on only some ways in | Run the route check (section 12); move the fact out, or do not merge there |
+| The early choices do not matter by the end | Every ending hangs on the last choice | Let tracked values or the strand decide some endings (section 7) |
+| Most of the story is never read | One reading sees too small a share | Fewer endings, more rejoining; best scenes on the common road |
 | Half a minute of nothing after a choice | Scenes written on the click | Write ahead (section 13) |
 | Pictures appear late while reading | Pages left to be drawn on first view | Render everything before calling it finished |
 
