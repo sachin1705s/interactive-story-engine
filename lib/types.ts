@@ -1,3 +1,5 @@
+import type { Inquiry } from "./inquiry";
+
 export type StyleId = "manga" | "anime" | "storybook" | "etching" | "painted";
 
 /**
@@ -151,7 +153,9 @@ export interface Story {
    * "documentary" is told as narration over full-width pictures, one caption
    * a frame, instead of as a book. Unset is the book.
    */
-  format?: "documentary";
+  format?: "documentary" | "inquiry";
+  /** An "inquiry" story has no scenes of the usual kind: the reader searches, asks and concludes. */
+  inquiry?: Inquiry;
   /** "history" is told as a documentary narrator would tell real events; unset is told as fiction. */
   narration?: "history";
   /** Bumped when the pictures are thrown away to be drawn again, so browsers fetch the new ones. */

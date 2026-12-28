@@ -1,0 +1,2565 @@
+/* An inquiry, set as an open manuscript folio: the painting is the miniature,
+   and the words sit in a ruled text block under it (beside it on a low, wide screen). */
+.ms {
+  --parchment: #efe3c8; /* page ground */
+  --parchment-deep: #e2d1aa; /* panels, shadows on paper */
+  --ink: #2b2118; /* body text */
+  --ink-soft: #5a4a3a; /* secondary text */
+  --gold: #b8913a; /* rulings, ornaments */
+  --gold-light: #d9b866; /* hover, highlights */
+  --lapis: #1f3a6b; /* unwan grounds, accents */
+  --vermilion: #b23a26; /* rubrics, speaker names */
+  --malachite: #3f6e4f; /* rare accent */
+  --sk-ink: #e6dcc6;
+  --sk-red: #dc4a33;
+  --body: var(--font-folio), "EB Garamond", "Iowan Old Style", Georgia, serif;
+  --pen: var(--font-ruqaa), "Aref Ruqaa", var(--font-folio), Georgia, serif;
+  /* On a wide window the miniature takes the left of the opening and the text block faces it. */
+  --mw: min(calc((100vw - 32px) * 0.63), calc((100dvh - 84px) * 16 / 9), 1100px);
+  --mh: calc(var(--mw) * 9 / 16);
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 0 16px;
+  color: var(--ink);
+  font-family: var(--body);
+  background-color: var(--parchment-deep);
+  /* Paper: a little grain, and a darker margin (hashiya). */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% 40%, var(--parchment) 40%, var(--parchment-deep) 100%);
+}
+
+.ms button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ms :focus-visible {
+  outline: 2px solid var(--lapis);
+  outline-offset: 3px;
+}
+
+.ms-folio {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--mw) minmax(0, 1fr);
+  grid-template-rows: auto var(--mh);
+  align-content: center;
+  gap: 12px 26px;
+  width: min(100%, 1680px);
+  min-height: 100dvh;
+  padding: 12px 0 16px;
+}
+
+.ms-folio.untold {
+  grid-template-columns: var(--mw);
+  grid-template-rows: var(--mh);
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------ running head */
+
+.ms-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 34px;
+}
+
+.ms-where {
+  margin: 0;
+  flex: 1;
+  font-family: var(--pen);
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--vermilion);
+}
+
+.ms-where em {
+  margin-left: 0.7em;
+  font-family: var(--body);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.ms-lamps {
+  display: flex;
+  align-items: flex-end;
+}
+
+.ms-lamp {
+  width: 22px;
+  height: 22px;
+  fill: var(--ink);
+}
+
+.ms-lamp.gap {
+  margin-left: 9px;
+}
+
+.ms-lamp .flame {
+  fill: var(--vermilion);
+}
+
+.ms-lamp.out {
+  fill: rgba(43, 33, 24, 0.28);
+}
+
+.ms-lamp.out .flame {
+  display: none;
+}
+
+.ms-lamp.now .flame {
+  transform-origin: 18px 12px;
+  animation: ms-flame 2.4s ease-in-out 3;
+}
+
+@keyframes ms-flame {
+  50% {
+    transform: scale(1.25, 1.4);
+  }
+}
+
+.ms-purse {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.ms-purse b {
+  font-weight: 500;
+  font-variant-numeric: oldstyle-nums;
+}
+
+.ms-shamsa {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  transition: transform 0.4s ease;
+}
+
+.ms-shamsa .eye {
+  fill: var(--lapis);
+  stroke: var(--gold);
+}
+
+.ms-purse:hover .ms-shamsa,
+.ms-purse:focus-visible .ms-shamsa {
+  transform: rotate(22.5deg);
+}
+
+.ms-purse.fresh .ms-shamsa .eye {
+  fill: var(--vermilion);
+}
+
+.ms-purse.fresh .ms-shamsa {
+  animation: ms-new 0.9s ease 2;
+}
+
+@keyframes ms-new {
+  50% {
+    transform: scale(1.18) rotate(22.5deg);
+  }
+}
+
+/* ------------------------------------------------------------ the miniature */
+
+.ms-mini {
+  container-type: inline-size;
+  position: relative;
+  width: var(--mw);
+  height: var(--mh);
+  background: #100d0a;
+  /* Jadwal: gold, a gap of paper, a vermilion line, a black hairline. */
+  box-shadow:
+    0 0 0 1px var(--ink),
+    0 0 0 3px var(--parchment),
+    0 0 0 4px var(--vermilion),
+    0 0 0 7px var(--parchment),
+    0 0 0 9px var(--gold),
+    0 10px 24px 6px rgba(43, 33, 24, 0.22);
+}
+
+.ms-folio:not(.untold) .ms-mini {
+  grid-row: 2;
+  grid-column: 1;
+}
+
+.ms-pic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ms-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: ms-fade 0.9s ease both;
+}
+
+.ms-pic .sketch {
+  animation: ms-fade 0.9s ease both;
+}
+
+.untold .ms-photo,
+.untold .sketch {
+  opacity: 0.55;
+}
+
+@keyframes ms-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.ms-stand {
+  position: absolute;
+  right: 1.4cqw;
+  bottom: 1.2cqw;
+  font-style: italic;
+  font-size: clamp(11px, 1.5cqw, 15px);
+  color: rgba(230, 220, 198, 0.6);
+}
+
+.ms-zone {
+  position: absolute;
+  inset: 0;
+}
+
+/* Things and people in the painting. No outlines: a light passes over them once, and they brighten under the hand. */
+.ms-shapes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ms-shapes polygon {
+  pointer-events: auto;
+  cursor: pointer;
+  fill: rgba(255, 240, 205, 0);
+  outline: none;
+  transition: fill 0.25s ease;
+  animation: ms-glimmer 1.6s ease 0.5s 2;
+}
+
+.ms-shapes polygon:hover,
+.ms-shapes polygon:focus-visible {
+  fill: rgba(255, 240, 205, 0.3);
+}
+
+.ms-shapes polygon.on {
+  fill: rgba(255, 240, 205, 0.12);
+}
+
+@keyframes ms-glimmer {
+  50% {
+    fill: rgba(255, 240, 205, 0.34);
+  }
+}
+
+.ms-spot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 240, 205, 0.22), rgba(255, 240, 205, 0));
+  transition: background 0.25s;
+}
+
+.ms-spot:hover,
+.ms-spot:focus-visible {
+  background: radial-gradient(closest-side, rgba(255, 240, 205, 0.45), rgba(255, 240, 205, 0));
+}
+
+/* A name written beside a thing, as a label is written into a miniature. */
+.ms-tag,
+.ms-place {
+  padding: 0.1em 0.6em 0.2em;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: clamp(13px, 2cqw, 18px);
+  line-height: 1.25;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px var(--gold), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.ms-tag {
+  position: absolute;
+  transform: translate(-50%, -130%);
+  pointer-events: none;
+}
+
+.ms-tag.under {
+  transform: translate(-50%, 40%);
+}
+
+.ms-tag.on {
+  color: var(--vermilion);
+  box-shadow: 0 0 0 1px var(--vermilion), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.ms .ms-place {
+  position: absolute;
+  transform: translate(0.9em, -50%);
+  padding: 0.1em 0.6em 0.2em;
+  background: var(--parchment);
+  transition: color 0.2s;
+}
+
+.ms .ms-place.left {
+  transform: translate(calc(-100% - 0.9em), -50%);
+}
+
+.ms-place i {
+  position: absolute;
+  top: 50%;
+  left: -0.9em;
+  width: 0.9em;
+  height: 0.9em;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--gold-light);
+  box-shadow: 0 0 0 2px var(--lapis), 0 0 0 3px var(--gold-light);
+}
+
+.ms-place.left i {
+  left: auto;
+  right: -0.9em;
+  transform: translate(50%, -50%) rotate(45deg);
+}
+
+.ms-place.seen i {
+  background: var(--parchment-deep);
+}
+
+.ms-place:hover,
+.ms-place:focus-visible {
+  color: var(--vermilion);
+}
+
+/* People with no painting yet: each stands in an arched frame. */
+.ms-people {
+  position: absolute;
+  inset: 5cqw 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5cqw;
+}
+
+.ms .ms-people button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5cqw;
+  width: 22cqw;
+  color: #f5efe2;
+}
+
+.ms-people .arch {
+  display: grid;
+  place-items: end center;
+  width: 15cqw;
+  height: 20cqw;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  background: var(--lapis);
+  box-shadow: 0 0 0 2px var(--gold), 0 0 0 4px #100d0a, 0 0 0 5px var(--gold);
+  transition: background 0.2s;
+}
+
+.ms-people svg {
+  height: 16cqw;
+}
+
+.ms-people b {
+  font-family: var(--pen);
+  font-weight: 400;
+  font-size: clamp(14px, 2.2cqw, 22px);
+  color: var(--gold-light);
+}
+
+.ms-people button > span:last-child {
+  font-style: italic;
+  font-size: clamp(12px, 1.7cqw, 16px);
+  color: rgba(245, 239, 226, 0.8);
+  text-wrap: balance;
+}
+
+.ms-people button:hover .arch,
+.ms-people button:focus-visible .arch,
+.ms-people button.on .arch {
+  background: #2a4d8c;
+}
+
+.ms-people button.on b {
+  color: #fff;
+}
+
+/* Three dishes; the apples laid on each. */
+.ms-plates {
+  position: absolute;
+  inset: 16cqw 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 30cqw);
+  justify-content: center;
+}
+
+.ms .ms-plates button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #f5efe2;
+}
+
+.ms-plates .fruit {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.5cqw;
+  height: 8cqw;
+  margin-bottom: 5.4cqw;
+}
+
+.ms-plates .fruit i,
+.ms-hand i {
+  display: block;
+  width: 3.6cqw;
+  height: 3.4cqw;
+  border: 1px solid #6e1c10;
+  border-radius: 48% 52% 50% 50% / 44% 46% 56% 54%;
+  background: var(--vermilion);
+}
+
+.ms-plates b {
+  font-family: var(--pen);
+  font-weight: 400;
+  font-size: clamp(15px, 2.4cqw, 24px);
+  color: var(--gold-light);
+}
+
+.ms-plates button > span:last-child {
+  max-width: 24cqw;
+  font-style: italic;
+  font-size: clamp(12px, 1.7cqw, 16px);
+  color: rgba(245, 239, 226, 0.8);
+  text-wrap: balance;
+}
+
+.ms-plates button:hover b,
+.ms-plates button:focus-visible b {
+  color: #fff;
+}
+
+.ms-hand {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.ms-hand i {
+  width: 20px;
+  height: 19px;
+}
+
+/* A headpiece for each new place and hour: shown for a moment, then gone; the running head keeps the name. */
+.ms-headpiece {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: ms-headpiece 2.8s ease both;
+}
+
+.ms-headpiece span {
+  display: grid;
+  justify-items: center;
+  gap: 0.2em;
+  padding: 1.6cqw 5cqw 1.9cqw;
+  background: var(--lapis);
+  box-shadow:
+    0 0 0 2px var(--gold-light),
+    0 0 0 6px var(--lapis),
+    0 0 0 7px var(--gold-light),
+    0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.ms-headpiece b {
+  font-family: var(--pen);
+  font-weight: 400;
+  font-size: clamp(20px, 4.2cqw, 42px);
+  color: #f4e6bd;
+}
+
+.ms-headpiece em {
+  font-size: clamp(13px, 2cqw, 19px);
+  color: #dfe6f5;
+}
+
+@keyframes ms-headpiece {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* The title page. */
+.ms .ms-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ms-unwan {
+  display: grid;
+  justify-items: center;
+  gap: 1cqw;
+  padding: 2.6cqw 6cqw 2.4cqw;
+  background: var(--lapis);
+  color: #f4e6bd;
+  box-shadow:
+    0 0 0 2px var(--gold-light),
+    0 0 0 8px var(--lapis),
+    0 0 0 9px var(--gold-light),
+    0 0 0 13px var(--parchment),
+    0 0 0 14px var(--ink),
+    0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.ms-unwan .ms-shamsa {
+  width: 5cqw;
+  height: 5cqw;
+  stroke: var(--gold-light);
+}
+
+.ms-unwan .ms-shamsa .eye {
+  fill: var(--vermilion);
+}
+
+.ms-unwan .ar {
+  font-family: var(--pen);
+  font-size: clamp(18px, 3.4cqw, 34px);
+  color: var(--gold-light);
+}
+
+.ms-unwan strong {
+  font-family: var(--pen);
+  font-weight: 400;
+  font-size: clamp(26px, 5cqw, 56px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.ms-unwan em {
+  margin-top: 0.6cqw;
+  font-size: clamp(15px, 2.2cqw, 21px);
+  color: #dfe6f5;
+  background: linear-gradient(var(--gold-light), var(--gold-light)) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+}
+
+/* ------------------------------------------------------------ the text block */
+
+.ms-text {
+  position: relative;
+  grid-row: 2;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 0;
+  padding: 36px 42px 36px;
+  overflow-y: auto;
+  background: var(--parchment);
+  border: 2px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 4px var(--parchment),
+    inset 0 0 0 5px var(--vermilion),
+    inset 0 0 0 7px var(--parchment),
+    inset 0 0 0 8px var(--ink);
+}
+
+.ms-corner {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  fill: var(--gold);
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.ms-corner path:first-child {
+  fill: none;
+}
+
+.ms-corner:nth-of-type(1) {
+  top: 11px;
+  left: 11px;
+}
+
+.ms-corner:nth-of-type(2) {
+  top: 11px;
+  right: 11px;
+  transform: scaleX(-1);
+}
+
+.ms-corner:nth-of-type(3) {
+  bottom: 11px;
+  left: 11px;
+  transform: scaleY(-1);
+}
+
+.ms-corner:nth-of-type(4) {
+  bottom: 11px;
+  right: 11px;
+  transform: scale(-1);
+}
+
+/* Who is speaking: written in red, as a heading is. */
+.ms-rubric {
+  margin: -4px 0 -4px;
+  font-family: var(--pen);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--vermilion);
+}
+
+.ms-caption {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 21px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.ms-caption span {
+  animation: ms-fade 0.7s ease both;
+}
+
+.ms-caption.now span {
+  animation: none;
+}
+
+.ms-hint {
+  margin: 0;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+/* Choices: each on its own line, marked with a lozenge. A gold line draws in under the one the hand is on. */
+.ms-choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.ms-choices.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+}
+
+.ms .ms-choice {
+  position: relative;
+  padding: 2px 2px 3px 26px;
+  font-size: 20px;
+  line-height: 1.35;
+  text-align: left;
+  color: var(--ink-soft);
+  background: linear-gradient(var(--gold), var(--gold)) 26px 100% / 0 2px no-repeat;
+  transition: color 0.2s, background-size 0.35s ease;
+}
+
+.ms-choice::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0.55em;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: var(--gold);
+  transition: background 0.2s;
+}
+
+.ms-choice:hover,
+.ms-choice:focus-visible {
+  color: var(--ink);
+  background-size: calc(100% - 26px) 2px;
+}
+
+.ms-choice:hover::before,
+.ms-choice:focus-visible::before {
+  background: var(--vermilion);
+}
+
+.ms-choice.put {
+  color: rgba(90, 74, 58, 0.62);
+}
+
+.ms-choice.put::before {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+/* The one way on, when there is nothing to choose. */
+.ms .ms-go {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+  color: var(--ink);
+  transition: color 0.2s;
+}
+
+.ms-go::before,
+.ms-go::after {
+  content: "";
+  width: 38px;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.ms-go:hover,
+.ms-go:focus-visible {
+  color: var(--vermilion);
+}
+
+.ms-go:hover::before,
+.ms-go:hover::after,
+.ms-go:focus-visible::before,
+.ms-go:focus-visible::after {
+  width: 60px;
+}
+
+/* Leaving is quieter than anything the story offers. */
+.ms .ms-exit {
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 145, 58, 0.7);
+  text-underline-offset: 4px;
+}
+
+.ms-exit:hover,
+.ms-exit:focus-visible {
+  color: var(--ink);
+}
+
+.ms-foot {
+  margin: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+
+/* Questions left here: strokes of the pen, struck out as they are spent. */
+.ms-tally {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.ms-tally i {
+  width: 2px;
+  height: 17px;
+  background: var(--ink);
+  transform: rotate(8deg);
+}
+
+.ms-tally i.gone {
+  background: rgba(43, 33, 24, 0.22);
+}
+
+/* Two men, one answer each, side by side. */
+.ms-claims {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 34px;
+  width: 100%;
+}
+
+.ms-claims > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.ms-claims > div + div {
+  padding-left: 34px;
+  border-left: 1px solid var(--gold);
+}
+
+.ms-claims .ms-rubric {
+  margin: 0;
+}
+
+.ms-claims p:not(.ms-rubric) {
+  margin: 0;
+  min-height: 3em;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+/* Before the judge: a sentence with two gaps to fill. */
+.ms-court {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ms-sheet {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+.ms-sheet b {
+  display: inline-block;
+  min-width: 4.5em;
+  padding: 0 0.3em;
+  border-bottom: 2px solid var(--gold);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.ms-sheet b.set {
+  font-style: normal;
+  color: var(--vermilion);
+}
+
+.ms-fill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  max-width: 100%;
+}
+
+.ms-fill > span {
+  font-family: var(--pen);
+  font-size: 17px;
+  color: var(--vermilion);
+}
+
+.ms .ms-fill button {
+  font-size: 18px;
+  color: var(--ink-soft);
+  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 2px no-repeat;
+  transition: color 0.2s, background-size 0.3s ease;
+}
+
+.ms-fill button:hover,
+.ms-fill button:focus-visible,
+.ms-fill button.on {
+  color: var(--ink);
+  background-size: 100% 2px;
+}
+
+.ms-fill button.on {
+  color: var(--vermilion);
+}
+
+.ms-chain {
+  display: grid;
+  gap: 10px;
+}
+
+.ms-chain ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  font-size: 19px;
+}
+
+.ms-chain li + li::before {
+  content: "\2192";
+  margin: 0 0.6em;
+  color: var(--gold);
+}
+
+.ms-chain li.next {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.ms-end {
+  display: grid;
+  gap: 8px;
+}
+
+.ms-end strong {
+  font-family: var(--pen);
+  font-weight: 400;
+  font-size: 28px;
+  color: var(--vermilion);
+}
+
+.ms-end > span {
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink-soft);
+}
+
+/* Where the reader is in a run of pages: lozenges, filled as they are read. */
+.ms-ticks {
+  display: flex;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.ms-ticks i {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.ms-ticks i.on {
+  background: var(--gold);
+}
+
+/* ------------------------------------------------------------ the ledger */
+
+.ms-veil {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(20, 14, 8, 0.66);
+  animation: ms-fade 0.25s ease both;
+}
+
+.ms-ledger {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: min(100%, 760px);
+  max-height: calc(100dvh - 32px);
+  padding: 30px 44px 24px;
+  overflow-y: auto;
+  background: var(--parchment);
+  border: 2px solid var(--gold);
+  box-shadow:
+    inset 0 0 0 4px var(--parchment),
+    inset 0 0 0 5px var(--vermilion),
+    inset 0 0 0 7px var(--parchment),
+    inset 0 0 0 8px var(--ink),
+    0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.ms-ledger h2 {
+  margin: 0;
+  font-family: var(--pen);
+  font-weight: 400;
+  font-size: 28px;
+  text-align: center;
+  color: var(--lapis);
+}
+
+.ms-ledger h3 {
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--gold);
+  font-family: var(--pen);
+  font-weight: 400;
+  font-size: 19px;
+  color: var(--vermilion);
+}
+
+.ms-ledger ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px 28px;
+}
+
+.ms-ledger li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  column-gap: 10px;
+  align-items: start;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.ms-ledger li > * {
+  grid-column: 2;
+}
+
+.ms-ledger li > .ms-icon {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.ms-icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ms-ledger li.fresh .ms-icon {
+  stroke: var(--vermilion);
+}
+
+.ms-ledger li b {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.ms-ledger li span {
+  color: var(--ink-soft);
+}
+
+.ms-ledger .ms-choice {
+  justify-self: start;
+  font-size: 17px;
+}
+
+.ms-ledger .ms-exit {
+  justify-self: center;
+}
+
+/* ------------------------------------------------------------ a speaking mouth */
+
+.ms-mouth i,
+.ms-mouth b {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ms-mouth i {
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: #2a1410;
+}
+
+.ms-mouth b {
+  -webkit-mask-image: radial-gradient(ellipse 50% 100% at 50% 0%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 100% at 50% 0%, #000 62%, transparent 100%);
+  animation: ms-speak 0.86s ease-in-out infinite;
+}
+
+@keyframes ms-speak {
+  0%,
+  62%,
+  100% {
+    transform: translateY(0);
+  }
+  14% {
+    transform: translateY(13%);
+  }
+  30% {
+    transform: translateY(3%);
+  }
+  46% {
+    transform: translateY(11%);
+  }
+  78% {
+    transform: translateY(8%);
+  }
+}
+
+/* ------------------------------------------------------------ other windows */
+
+/* A low window (a phone on its side): the same opening, set smaller. */
+@media (max-height: 560px) {
+  .ms {
+    --mw: min(calc((100vw - 32px) * 0.56), calc((100dvh - 64px) * 16 / 9));
+  }
+
+  .ms-folio {
+    gap: 6px 20px;
+    padding: 6px 0 10px;
+  }
+
+  .ms-head {
+    min-height: 26px;
+  }
+
+  .ms-where {
+    font-size: 16px;
+  }
+
+  .ms-text {
+    padding: 24px 30px 24px;
+    gap: 8px;
+  }
+
+  .ms-caption,
+  .ms .ms-choice,
+  .ms .ms-go,
+  .ms-claims p:not(.ms-rubric),
+  .ms-sheet {
+    font-size: 17px;
+  }
+
+  .ms-rubric {
+    font-size: 19px;
+  }
+
+  .ms-hint,
+  .ms .ms-exit {
+    font-size: 15px;
+  }
+
+  .ms-lamp {
+    width: 17px;
+    height: 17px;
+  }
+
+  .ms-corner {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* An upright window: the miniature above, the text block under it. */
+@media (max-aspect-ratio: 1 / 1) {
+  .ms {
+    --mw: min(calc(100vw - 32px), calc(58dvh * 16 / 9));
+  }
+
+  .ms-folio {
+    grid-template-columns: var(--mw);
+    grid-template-rows: auto var(--mh) auto;
+    justify-content: center;
+    align-content: start;
+  }
+
+  .ms-text {
+    grid-row: 3;
+    grid-column: 1;
+    min-height: 200px;
+    padding: 32px 30px 34px;
+    overflow: visible;
+  }
+
+  .ms-where em {
+    display: block;
+    margin: 0;
+  }
+
+  .ms-claims {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ms-claims > div + div {
+    padding: 10px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--gold);
+  }
+}
+
+@media (max-width: 620px) {
+  .ms-caption,
+  .ms .ms-choice,
+  .ms .ms-go {
+    font-size: 18px;
+  }
+
+  .ms-where {
+    font-size: 16px;
+  }
+
+  .ms-where em {
+    font-size: 14px;
+  }
+
+  .ms-lamp {
+    width: 15px;
+    height: 15px;
+  }
+
+  .ms-lamp.gap {
+    margin-left: 5px;
+  }
+
+  .ms-ledger {
+    padding: 26px 22px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-photo,
+  .ms-pic .sketch,
+  .ms-caption span,
+  .ms-shapes polygon,
+  .ms-lamp.now .flame,
+  .ms-purse.fresh .ms-shamsa,
+  .ms-veil {
+    animation: none;
+  }
+
+  .ms-mouth {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ the folio fills the window */
+
+/* A drawing that stands in for a painting is an underdrawing: brown ink on the page, not chalk on black. */
+.ms {
+  --sk-ink: #4a3828;
+  --sk-red: var(--vermilion);
+}
+
+.ms-mini {
+  background: #e7d8b4;
+}
+
+.ms-mini:has(.sketch) {
+  background-image: radial-gradient(120% 100% at 50% 45%, #efe3c8 35%, #dcc89c 100%);
+}
+
+.untold .ms-mini {
+  background: #100d0a;
+}
+
+.untold .ms-mini:has(.sketch) {
+  --sk-ink: #e6dcc6;
+  background-image: none;
+}
+
+.ms-stand {
+  color: rgba(74, 56, 40, 0.55);
+}
+
+.ms-pic .sketch path {
+  stroke-width: 0.7;
+}
+
+/* Unless the window is much wider than it is high, the miniature takes the full measure and the words sit under it. */
+@media (min-aspect-ratio: 1 / 1) and (max-aspect-ratio: 19 / 10) and (min-height: 561px) {
+  .ms {
+    --text-h: clamp(190px, 27dvh, 290px);
+    --mw: min(calc(100vw - 48px), calc((100dvh - var(--text-h) - 96px) * 16 / 9), 1500px);
+  }
+
+  .ms-folio {
+    grid-template-columns: var(--mw);
+    grid-template-rows: auto var(--mh) minmax(var(--text-h), auto);
+    justify-content: center;
+    gap: 10px 0;
+    padding: 10px 0 18px;
+  }
+
+  .ms-folio.untold {
+    grid-template-rows: var(--mh);
+  }
+
+  .ms-text {
+    grid-row: 3;
+    grid-column: 1;
+    margin-top: 10px;
+    gap: 12px;
+    /* The words keep a reading measure in the middle of the block. */
+    padding: 26px max(46px, calc((100% - 880px) / 2)) 30px;
+    overflow: visible;
+  }
+
+  .ms-caption {
+    font-size: clamp(21px, 1.55vw, 25px);
+    max-width: none;
+  }
+
+  .ms-choices:not(.row) {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 6px 30px;
+    width: 100%;
+    margin-top: 2px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(184, 145, 58, 0.55);
+  }
+
+  .ms-end .ms-choices:not(.row) {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .ms .ms-choice {
+    font-size: clamp(19px, 1.4vw, 22px);
+    color: var(--ink);
+  }
+
+  .ms-ticks {
+    position: absolute;
+    right: 46px;
+    bottom: 22px;
+    margin: 0;
+  }
+}
+
+/* The site's bar is not part of the page being read. */
+.stage:has(.ms) header.nav.bar {
+  opacity: 0;
+}
+
+.stage:has(.ms) header.nav.bar:hover,
+.stage:has(.ms) header.nav.bar:focus-within {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------ a printed book of the Nights */
+
+/* The ground is the blue cloth of an old binding; the page and the plate sit on it. */
+.ms {
+  --cloth: #1b2d50;
+  --cloth-deep: #14223d;
+  --band: #a8893d;
+  background-color: var(--cloth);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 95% at 50% 38%, var(--cloth) 35%, var(--cloth-deep) 100%);
+}
+
+.ms-where {
+  color: #ecd49a;
+}
+
+.ms-where em {
+  color: #c9d3e8;
+}
+
+.ms-lamp {
+  fill: #ecd49a;
+}
+
+.ms-lamp .flame {
+  fill: #e8684a;
+}
+
+.ms-lamp.out {
+  fill: rgba(236, 212, 154, 0.3);
+}
+
+.ms-purse {
+  color: #ecd49a;
+}
+
+.ms-shamsa {
+  stroke: #ecd49a;
+}
+
+.ms-purse .ms-shamsa .eye {
+  fill: #e8684a;
+}
+
+.ms :focus-visible {
+  outline-color: #ecd49a;
+}
+
+.ms-text :focus-visible,
+.ms-ledger :focus-visible {
+  outline-color: var(--lapis);
+}
+
+/* The plate: a printed band of flowers round it, as round the picture on a magazine cover. */
+.ms-mini {
+  z-index: 0;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 4px var(--parchment),
+    0 0 0 5px var(--vermilion);
+}
+
+.ms-mini::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -27px;
+  background:
+    var(--band)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.500c3.200 3.800 3.200 5.700 0 9.500c-3.200-3.800-3.200-5.700 0-9.500zM12 21.500c3.200-3.800 3.200-5.700 0-9.500c-3.200 3.800-3.200 5.700 0 9.500zM2.500 12c3.800-3.200 5.700-3.200 9.500 0c-3.800 3.200-5.700 3.200-9.500 0zM21.500 12c-3.800-3.200-5.700-3.200-9.500 0c3.800 3.200 5.700 3.200 9.500 0z' fill='%231d3560' stroke='%23f1e4c3' stroke-width='.7'/%3E%3Ccircle cx='12' cy='12' r='1.700' fill='%23f1e4c3'/%3E%3Cpath d='M0 3.200L3.200 0 0-3.200-3.200 0zM24 3.200L27.200 0 24-3.200 20.800 0zM0 27.200L3.200 24 0 20.800-3.200 24zM24 27.200L27.200 24 24 20.800 20.800 24z' fill='%23a5371f'/%3E%3C/svg%3E")
+    0 0 / 22px 22px round;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 4px #ecd49a,
+    0 14px 34px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* The page of words: cream paper, ruled. */
+.ms-text {
+  box-shadow:
+    inset 0 0 0 4px var(--parchment),
+    inset 0 0 0 5px var(--vermilion),
+    inset 0 0 0 7px var(--parchment),
+    inset 0 0 0 8px var(--ink),
+    0 12px 28px 4px rgba(0, 0, 0, 0.32);
+}
+
+/* The title: a paper label pasted on the cloth. */
+.ms-unwan {
+  background: var(--parchment);
+  color: var(--lapis);
+  box-shadow:
+    0 0 0 2px var(--lapis),
+    0 0 0 6px var(--parchment),
+    0 0 0 7px var(--vermilion),
+    0 0 0 11px var(--parchment),
+    0 0 0 13px var(--ink),
+    0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+.ms-unwan .ms-shamsa {
+  stroke: var(--gold);
+}
+
+.ms-unwan .ar {
+  color: var(--vermilion);
+}
+
+.ms-unwan em {
+  color: var(--ink);
+  background-image: linear-gradient(var(--vermilion), var(--vermilion));
+}
+
+.untold .ms-photo,
+.untold .sketch {
+  opacity: 0.8;
+}
+
+/* Room for the band. */
+.ms {
+  --mw: min(calc((100vw - 110px) * 0.62), calc((100dvh - 130px) * 16 / 9), 1100px);
+}
+
+.ms-folio {
+  gap: 34px 60px;
+}
+
+@media (min-aspect-ratio: 1 / 1) and (max-aspect-ratio: 19 / 10) and (min-height: 561px) {
+  .ms {
+    --mw: min(calc(100vw - 110px), calc((100dvh - var(--text-h) - 150px) * 16 / 9), 1500px);
+  }
+
+  .ms-folio {
+    gap: 32px 0;
+    padding: 8px 0 22px;
+  }
+
+  .ms-text {
+    margin: 12px -27px 0;
+  }
+}
+
+@media (max-height: 560px) {
+  .ms {
+    --mw: min(calc((100vw - 100px) * 0.56), calc((100dvh - 110px) * 16 / 9));
+  }
+
+  .ms-folio {
+    gap: 30px 52px;
+  }
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .ms {
+    --mw: min(calc(100vw - 76px), calc(56dvh * 16 / 9));
+  }
+
+  .ms-folio {
+    gap: 32px 0;
+  }
+
+  .ms-text {
+    margin: 4px -27px 0;
+  }
+}
+
+/* The band lies behind the plate, so the plate itself carries the paper. */
+.ms-pic {
+  background: #e7d8b4;
+}
+
+.ms-pic:has(.sketch) {
+  background-image: radial-gradient(120% 100% at 50% 45%, #f1e6cc 35%, #dfcca2 100%);
+}
+
+.untold .ms-pic {
+  background: #100d0a;
+}
+
+.stage:has(.ms) {
+  background: #1b2d50;
+}
+
+.stage:has(.ms) header.nav.bar {
+  opacity: 0 !important;
+  background: none;
+}
+
+.stage:has(.ms) header.nav.bar:hover,
+.stage:has(.ms) header.nav.bar:focus-within {
+  opacity: 1 !important;
+}
+
+.ms .ms-purse {
+  color: #ecd49a;
+}
+
+/* ------------------------------------------------------------ one picture, the whole window */
+
+/* The painting fills the window and the words are written on it, over a shade that rises from its foot. */
+.ms {
+  display: block;
+  padding: 0;
+  min-height: 100dvh;
+}
+
+.ms .ms-folio,
+.ms .ms-folio.untold {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ms .ms-mini {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: hidden;
+  box-shadow: none;
+  background: #100d0a;
+}
+
+.ms .ms-mini::before {
+  display: none;
+}
+
+/* The plate keeps its own shape and covers the window, so what can be touched stays where it was painted. */
+.ms .ms-pic {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, calc(100dvh * 16 / 9));
+  height: max(100dvh, calc(100vw * 9 / 16));
+  transform: translate(-50%, -50%);
+}
+
+/* A thin ruled line inside the edge of the window, as round a printed plate. */
+.ms .ms-folio::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 10px;
+  border: 1px solid rgba(236, 212, 154, 0.55);
+  box-shadow: inset 0 0 0 3px rgba(16, 13, 10, 0.25), inset 0 0 0 4px rgba(236, 212, 154, 0.3);
+  pointer-events: none;
+}
+
+.ms .ms-head {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  right: 0;
+  min-height: 0;
+  padding: 26px 34px 46px;
+  background: linear-gradient(rgba(12, 14, 26, 0.72), rgba(12, 14, 26, 0));
+  pointer-events: none;
+}
+
+.ms .ms-head > * {
+  pointer-events: auto;
+}
+
+.ms .ms-where {
+  font-size: clamp(18px, 1.7vw, 26px);
+  color: #f3dfa9;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.ms .ms-text {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: auto;
+  margin: 0;
+  align-items: center;
+  gap: 14px;
+  max-height: 62dvh;
+  min-height: 0;
+  padding: clamp(70px, 14dvh, 150px) max(34px, calc((100% - 1040px) / 2)) clamp(34px, 5.5dvh, 60px);
+  overflow-y: auto;
+  border: 0;
+  box-shadow: none;
+  background: linear-gradient(rgba(10, 12, 24, 0), rgba(10, 12, 24, 0.74) 34%, rgba(10, 12, 24, 0.93) 100%);
+  color: #f7eed6;
+  text-align: center;
+}
+
+.ms .ms-text .ms-corner {
+  display: none;
+}
+
+.ms .ms-caption {
+  max-width: 46em;
+  font-size: clamp(20px, 1.75vw, 29px);
+  line-height: 1.42;
+  text-wrap: balance;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
+}
+
+.ms .ms-rubric {
+  color: #f3dfa9;
+}
+
+.ms .ms-hint {
+  color: #d9cfb6;
+  font-size: clamp(16px, 1.25vw, 19px);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+.ms .ms-text .ms-choices:not(.row) {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 8px 40px;
+  width: 100%;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(236, 212, 154, 0.45);
+}
+
+.ms .ms-end .ms-choices:not(.row) {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.ms .ms-text .ms-choice {
+  font-size: clamp(19px, 1.55vw, 25px);
+  color: #f7eed6;
+  text-align: left;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  background-image: linear-gradient(#ecd49a, #ecd49a);
+}
+
+.ms .ms-text .ms-choice::before {
+  background: #ecd49a;
+}
+
+.ms .ms-text .ms-choice:hover,
+.ms .ms-text .ms-choice:focus-visible {
+  color: #fff;
+}
+
+.ms .ms-text .ms-choice:hover::before,
+.ms .ms-text .ms-choice:focus-visible::before {
+  background: #e8684a;
+}
+
+.ms .ms-text .ms-go {
+  font-size: clamp(17px, 1.3vw, 21px);
+  color: #e9dfc4;
+  font-style: italic;
+}
+
+.ms .ms-text .ms-go::before,
+.ms .ms-text .ms-go::after {
+  background: rgba(236, 212, 154, 0.7);
+}
+
+.ms .ms-text .ms-go:hover,
+.ms .ms-text .ms-go:focus-visible {
+  color: #fff;
+}
+
+.ms .ms-text .ms-exit {
+  color: #d9cfb6;
+}
+
+.ms .ms-end {
+  justify-items: center;
+}
+
+.ms .ms-end strong {
+  color: #f3dfa9;
+}
+
+.ms .ms-end > span {
+  color: #e9dfc4;
+}
+
+.ms .ms-text .ms-ticks {
+  position: static;
+  margin: 2px 0 0;
+}
+
+.ms .ms-text .ms-ticks i {
+  box-shadow: inset 0 0 0 1px rgba(236, 212, 154, 0.8);
+}
+
+.ms .ms-text .ms-ticks i.on {
+  background: #ecd49a;
+}
+
+.ms .ms-text :focus-visible {
+  outline-color: #ecd49a;
+}
+
+.ms .ms-stand {
+  right: auto;
+  left: 50%;
+  bottom: auto;
+  top: 50%;
+  transform: translate(-50%, 16cqw);
+  color: rgba(74, 56, 40, 0.45);
+}
+
+@media (max-width: 760px) {
+  .ms .ms-text .ms-choices:not(.row) {
+    grid-auto-flow: row;
+    justify-items: start;
+    width: auto;
+  }
+
+  .ms .ms-text {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* A drawing that stands in for a painting, full window: pale ink on the night blue of the cloth, so the shade under the words belongs to it. */
+.ms .ms-mini:has(.sketch),
+.ms .untold .ms-mini:has(.sketch) {
+  --sk-ink: #e9dcb8;
+  --sk-red: #e8684a;
+}
+
+.ms .ms-pic:has(.sketch),
+.ms .untold .ms-pic:has(.sketch) {
+  background: radial-gradient(110% 90% at 50% 40%, #24396a 20%, #131f3b 100%);
+}
+
+.ms .ms-stand {
+  top: 30px;
+  left: auto;
+  right: 34px;
+  transform: none;
+  z-index: 3;
+  color: rgba(233, 220, 184, 0.6);
+}
+
+.ms .ms-head:has(.ms-purse) ~ .ms-mini .ms-stand {
+  right: 120px;
+}
+
+.ms .ms-stand {
+  display: none;
+}
+
+/* Nothing of the site shares the window with the picture; its bar comes back under the pointer at the top edge. */
+.ms {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+}
+
+.stage:has(.ms) header.nav.bar {
+  position: fixed;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* ------------------------------------------------------------ the band, the faces, turning by touch */
+
+/* An old book face for the telling and a cut-reed face for names. */
+.ms {
+  --body: var(--font-fell), "IM Fell DW Pica", "EB Garamond", Georgia, serif;
+  --pen: var(--font-rakkas), "Rakkas", var(--font-ruqaa), Georgia, serif;
+  --band: clamp(20px, 3.1vw, 46px);
+}
+
+/* A thick illuminated band all the way round the window: flowers on gold between ruled lines, as round a manuscript page. */
+.ms .ms-folio::after {
+  inset: 0;
+  z-index: 4;
+  border: 0;
+  padding: var(--band);
+  box-shadow: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.500c3.200 3.800 3.200 5.700 0 9.500c-3.200-3.800-3.200-5.700 0-9.500zM12 21.500c3.200-3.800 3.200-5.700 0-9.500c-3.200 3.800-3.200 5.700 0 9.500zM2.500 12c3.800-3.200 5.700-3.200 9.500 0c-3.800 3.200-5.700 3.200-9.500 0zM21.500 12c-3.800-3.200-5.700-3.200-9.500 0c3.800 3.200 5.700 3.200 9.500 0z' fill='%231d3560' stroke='%23f1e4c3' stroke-width='.7'/%3E%3Ccircle cx='12' cy='12' r='1.700' fill='%23f1e4c3'/%3E%3Cpath d='M0 3.200L3.200 0 0-3.200-3.200 0zM24 3.200L27.200 0 24-3.200 20.800 0zM0 27.200L3.200 24 0 20.800-3.200 24zM24 27.200L27.200 24 24 20.800 20.800 24z' fill='%23a5371f'/%3E%3C/svg%3E")
+      0 0 / var(--band) var(--band) round,
+    #b98f35;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* The ruled lines either side of the band. */
+.ms .ms-folio::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 2px #14213d,
+    inset 0 0 0 4px #ecd49a,
+    inset 0 0 0 calc(var(--band) - 4px) transparent,
+    inset 0 0 0 calc(var(--band) - 2px) #ecd49a,
+    inset 0 0 0 var(--band) #14213d,
+    inset 0 0 0 calc(var(--band) + 2px) #a5371f,
+    inset 0 0 0 calc(var(--band) + 3px) #ecd49a,
+    inset 0 0 26px calc(var(--band) + 6px) rgba(8, 10, 22, 0.35);
+}
+
+.ms .ms-head {
+  padding: calc(var(--band) + 16px) calc(var(--band) + 24px) 46px;
+  align-items: center;
+}
+
+.ms .ms-where {
+  font-size: clamp(20px, 2vw, 32px);
+  letter-spacing: 0.01em;
+}
+
+.ms .ms-text {
+  padding-left: max(calc(var(--band) + 26px), calc((100% - 1040px) / 2));
+  padding-right: max(calc(var(--band) + 26px), calc((100% - 1040px) / 2));
+  padding-bottom: calc(var(--band) + clamp(18px, 3.4dvh, 38px));
+}
+
+.ms .ms-caption {
+  font-size: clamp(21px, 1.9vw, 31px);
+  line-height: 1.36;
+}
+
+.ms .ms-text .ms-choice {
+  font-size: clamp(20px, 1.65vw, 27px);
+}
+
+/* Any page without a decision turns when it is touched, anywhere. */
+.ms .ms-folio.turning {
+  cursor: pointer;
+}
+
+/* Begin again: a quiet word in the corner. */
+.ms .ms-again {
+  margin-left: auto;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: italic clamp(15px, 1.15vw, 19px) / 1.2 var(--body);
+  color: rgba(243, 223, 169, 0.82);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid rgba(243, 223, 169, 0.4);
+  cursor: pointer;
+}
+
+.ms .ms-again:hover,
+.ms .ms-again:focus-visible {
+  color: #fff;
+  border-bottom-color: #e8684a;
+}
+
+.ms .ms-lamps {
+  margin-left: 18px;
+}
+
+/* Where the picture itself is touched, the words go to the top so nothing to touch lies under them. */
+.ms .ms-text.top {
+  top: 0;
+  bottom: auto;
+  padding-top: calc(var(--band) + clamp(52px, 8dvh, 76px));
+  padding-bottom: clamp(40px, 9dvh, 90px);
+  gap: 6px;
+  background: linear-gradient(rgba(10, 12, 24, 0.9), rgba(10, 12, 24, 0.62) 55%, rgba(10, 12, 24, 0));
+  pointer-events: none;
+}
+
+.ms .ms-text.top button {
+  pointer-events: auto;
+}
+
+.ms .ms-text.top .ms-caption {
+  font-size: clamp(19px, 1.6vw, 26px);
+}
+
+.ms .ms-head:has(~ .ms-text.top) {
+  background: none;
+}
+
+/* The name tags of the places on the map. */
+.ms .ms-tag,
+.ms .ms-place {
+  font-family: var(--body);
+}
+
+/* The title label, in the new faces. */
+.ms .ms-unwan h1,
+.ms .ms-title {
+  font-family: var(--pen);
+}
+
+/* The band keeps its flowers: the ruled lines sit at its two edges and never over it. */
+.ms .ms-folio::after {
+  border: 3px double #14213d;
+}
+
+.ms .ms-folio::before {
+  inset: calc(var(--band) - 3px);
+  border: 2px solid #ecd49a;
+  box-shadow:
+    0 0 0 1px #14213d,
+    inset 0 0 0 2px #14213d,
+    inset 0 0 0 4px #a5371f,
+    inset 0 0 0 5px #ecd49a,
+    inset 0 0 30px 10px rgba(8, 10, 22, 0.4);
+}
+
+/* The band as star-and-cross tilework: eight-pointed stars in lapis on gold, as in the frames of illuminated Qur'ans and tiled walls. */
+.ms {
+  --band: clamp(24px, 3.6vw, 54px);
+}
+
+.ms .ms-folio::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23b98f35'/%3E%3Cpolygon points='48.00,24.00 40.97,31.03 40.97,40.97 31.03,40.97 24.00,48.00 16.97,40.97 7.03,40.97 7.03,31.03 0.00,24.00 7.03,16.97 7.03,7.03 16.97,7.03 24.00,0.00 31.03,7.03 40.97,7.03 40.97,16.97' fill='%231b2f5c' stroke='%23f1e4c3' stroke-width='1.3'/%3E%3Cpolygon points='39.50,24.00 34.96,28.54 34.96,34.96 28.54,34.96 24.00,39.50 19.46,34.96 13.04,34.96 13.04,28.54 8.50,24.00 13.04,19.46 13.04,13.04 19.46,13.04 24.00,8.50 28.54,13.04 34.96,13.04 34.96,19.46' fill='none' stroke='%23d9b866' stroke-width='1'/%3E%3Cpolygon points='32.78,27.64 29.14,29.14 27.64,32.78 24.00,31.27 20.36,32.78 18.86,29.14 15.22,27.64 16.73,24.00 15.22,20.36 18.86,18.86 20.36,15.22 24.00,16.73 27.64,15.22 29.14,18.86 32.78,20.36 31.27,24.00' fill='%232c7f7b' stroke='%23f1e4c3' stroke-width='.9'/%3E%3Ccircle cx='24' cy='24' r='2.6' fill='%23b23a26' stroke='%23f1e4c3' stroke-width='.7'/%3E%3Cpath d='M0 -4.2L4.2 0 0 4.2-4.2 0zM48 -4.2L52.2 0 48 4.2 43.8 0zM0 43.8L4.2 48 0 52.2-4.2 48zM48 43.8L52.2 48 48 52.2 43.8 48z' fill='%238f2d1c' stroke='%23f1e4c3' stroke-width='.7'/%3E%3C/svg%3E") 0 0 / var(--band) var(--band) round,
+    #b98f35;
+}
+
+/* No row of page marks under the words. */
+.ms .ms-text .ms-ticks {
+  display: none;
+}
+
+/* The pointer is a small upright hand drawn by the page itself (the Hand in inquiry.tsx), so it can move: it swells as it nears something to touch, turns gold and nods over it, and dips when pressed. */
+.ms.handed,
+.ms.handed * {
+  cursor: none !important;
+}
+
+.ms-pointer {
+  --grow: 1;
+  position: fixed;
+  z-index: 60;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.ms-pointer.seen {
+  opacity: 1;
+}
+
+/* The fingertip (44% across, 3% down the picture) sits on the pointer's own spot, and the hand grows from there. */
+.ms-pointer i {
+  position: absolute;
+  left: -11.5px;
+  top: -1px;
+  width: 26px;
+  height: 26px;
+  background: url("/cursors/hand.png") center / contain no-repeat;
+  transform-origin: 44% 3%;
+  transform: scale(var(--grow));
+  transition: transform 0.16s ease-out;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  animation: ms-pointer-idle 3.2s ease-in-out infinite;
+}
+
+.ms-pointer.over i {
+  background-image: url("/cursors/hand-on.png");
+  animation: ms-pointer-nod 0.9s ease-in-out infinite;
+}
+
+.ms-pointer.press i {
+  transform: scale(calc(var(--grow) * 0.86));
+  transition-duration: 0.07s;
+  animation: none;
+}
+
+@keyframes ms-pointer-idle {
+  50% {
+    translate: 0 1.5px;
+    rotate: -3deg;
+  }
+}
+
+@keyframes ms-pointer-nod {
+  50% {
+    translate: 0 -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-pointer i {
+    animation: none !important;
+  }
+}
+
+/* Only the controls in the head take the pointer; the scene's name lets a touch through to the picture under it. */
+.ms .ms-head > * {
+  pointer-events: none;
+}
+
+.ms .ms-head > button,
+.ms .ms-head > a {
+  pointer-events: auto;
+}
+
+/* Name tags sit above the shade behind the words. */
+.ms .ms-tag {
+  z-index: 3;
+}
+
+/* The scene and picture number of the page, for whoever is making the pictures. */
+.ms .ms-no {
+  margin-left: auto;
+  font: clamp(14px, 1.1vw, 18px) / 1.2 var(--body);
+  letter-spacing: 0.02em;
+  color: rgba(243, 223, 169, 0.9);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+.ms .ms-no + .ms-again {
+  margin-left: 22px;
+}
+
+.ms .ms-again + .ms-again {
+  margin-left: 22px;
+}
+
+.ms a.ms-again {
+  text-decoration: none;
+}
+
+/* ------------------------------------------------------------ the painted band and the cloth doors */
+
+/* A narrow band down each side of the window only, cut from a painted cloth: lapis with a run of flowers, kept dim so the picture leads. Nothing along the top or the foot. */
+.ms {
+  --band: clamp(16px, 2.3vw, 36px);
+}
+
+.ms .ms-folio::after {
+  padding: 0;
+  border: 0;
+  -webkit-mask: none;
+  mask: none;
+  background:
+    url("/borders/arabesque-side.webp") 0 0 / var(--band) auto repeat-y,
+    url("/borders/arabesque-side.webp") 100% 0 / var(--band) auto repeat-y;
+  filter: saturate(0.6) brightness(0.7);
+}
+
+.ms .ms-folio::before {
+  inset: 0 var(--band);
+  border: solid rgba(214, 186, 122, 0.6);
+  border-width: 0 1px;
+  box-shadow: inset 0 0 30px 8px rgba(8, 10, 22, 0.35);
+}
+
+.ms .ms-head {
+  padding-top: 18px;
+}
+
+.ms .ms-text {
+  padding-bottom: clamp(22px, 4dvh, 44px);
+}
+
+.ms .ms-text.top {
+  padding-top: clamp(56px, 9dvh, 84px);
+  padding-bottom: clamp(40px, 9dvh, 90px);
+}
+
+/* Before the story the window is shut by two doors of the same cloth; they part to either side when the title is touched. */
+.ms .ms-doors {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ms .ms-door {
+  --cloth: max(100vw, calc(100dvh * 1.7778));
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: #1b2f5c url("/borders/arabesque-doors.webp") 0 50% / var(--cloth) auto no-repeat;
+  transition: transform 1.7s cubic-bezier(0.6, 0.02, 0.25, 1) 0.15s;
+  will-change: transform;
+}
+
+.ms .ms-door.l {
+  left: 0;
+  background-position-x: calc(50vw - var(--cloth) / 2);
+  box-shadow: inset -1px 0 0 #2a1d0a, inset -12px 0 18px -10px rgba(0, 0, 0, 0.55), 14px 0 30px rgba(0, 0, 0, 0.45);
+}
+
+.ms .ms-door.r {
+  right: 0;
+  background-position-x: calc(0px - var(--cloth) / 2);
+  box-shadow: inset 1px 0 0 #2a1d0a, inset 12px 0 18px -10px rgba(0, 0, 0, 0.55), -14px 0 30px rgba(0, 0, 0, 0.45);
+}
+
+.ms .ms-doors.opening {
+  pointer-events: none;
+}
+
+.ms .ms-doors.opening .ms-door.l {
+  transform: translateX(-102%);
+}
+
+.ms .ms-doors.opening .ms-door.r {
+  transform: translateX(102%);
+}
+
+.ms .ms-doors .ms-title {
+  z-index: 1;
+  border: 0;
+  background: none;
+  transition: opacity 0.35s ease;
+}
+
+.ms .ms-doors.opening .ms-title {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms .ms-door {
+    transition-duration: 0.01s;
+  }
+}
+
+/* A story with a painted title card lays that card across the doors in place of the lettered label. */
+.ms .ms-doors .ms-card {
+  display: block;
+  width: clamp(280px, 50vw, 860px);
+  max-height: 72dvh;
+  object-fit: contain;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25), 0 16px 34px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease;
+}
+
+.ms .ms-doors.shut .ms-title:hover .ms-card,
+.ms .ms-doors.shut .ms-title:focus-visible .ms-card {
+  transform: scale(1.015);
+}
+
+/* While the doors are shut the cloth covers the whole window; the side bands come in as the doors part. */
+.ms .ms-folio::after,
+.ms .ms-folio::before {
+  transition: opacity 0.9s ease;
+}
+
+.ms .ms-folio:has(.ms-doors.shut)::after,
+.ms .ms-folio:has(.ms-doors.shut)::before {
+  opacity: 0;
+}
+
+/* The scene's name, its controls and its words wait until the doors have parted. */
+.ms .ms-head,
+.ms .ms-text {
+  transition: opacity 0.7s ease;
+}
+
+.ms .ms-folio:has(.ms-doors) .ms-head,
+.ms .ms-folio:has(.ms-doors) .ms-text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ the telling in Cormorant Garamond */
+
+/* The telling is set in Cormorant Garamond, semibold so it holds over a picture, at 20 to 22 px with open lines. A thought or a stress (*so* in the story's text) is in its italic, which looks written by hand. */
+.ms {
+  --body: var(--font-display), "Cormorant Garamond", "EB Garamond", Georgia, serif;
+}
+
+.ms .ms-caption,
+.ms .ms-text.top .ms-caption {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: clamp(20px, 1.55vw, 22px);
+  line-height: 1.65;
+}
+
+.ms .ms-caption em {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.06em;
+}
+
+.ms .ms-text .ms-choice {
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: clamp(19px, 1.45vw, 21px);
+  line-height: 1.45;
+}
+
+/* ------------------------------------------------------------ the day, at the top like a clock */
+
+/* The count of days sits at the top centre of the window, as a timer would: the count large, what it runs toward small under it. It swells once each time it changes. */
+.ms .ms-clock {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 6px 22px 7px;
+  background: rgba(10, 12, 24, 0.72);
+  border: 1px solid rgba(214, 186, 122, 0.55);
+  border-radius: 3px;
+  color: #f3dfa9;
+  text-align: center;
+  white-space: nowrap;
+  animation: ms-clock-in 0.9s ease both;
+}
+
+.ms .ms-clock b {
+  font: 600 clamp(19px, 1.7vw, 26px) / 1.05 var(--body);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ms .ms-clock em {
+  font: italic 500 clamp(13px, 1vw, 16px) / 1.1 var(--body);
+  color: rgba(243, 223, 169, 0.8);
+}
+
+@keyframes ms-clock-in {
+  0% {
+    scale: 1.35;
+    background: rgba(165, 55, 31, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms .ms-clock {
+    animation: none;
+  }
+}
+
+/* The site's slide-down bar sat over the story's own buttons and caught their clicks.
+   The story has its own row (All stories, Canvas, Begin again), so the bar is not shown here. */
+.stage:has(.ms) header.nav.bar {
+  display: none;
+}
+
+/* Page turns: the last picture stays under the new one, which comes up quickly; the words follow at once. */
+.ms .ms-under {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ms .ms-photo {
+  animation-duration: 0.35s;
+}
+.ms .ms-caption span {
+  animation-duration: 0.3s;
+}
+
+.ms .ms-no[hidden] {
+  display: none;
+}
+
+/* The day count, without a box: the words sit on the picture between two thin gold rules, and the days left are counted in apples. */
+.ms .ms-clock {
+  top: 14px;
+  gap: 3px;
+  padding: 4px 0 6px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: #f6e6b8;
+  text-shadow: 0 1px 2px rgba(6, 8, 18, 0.95), 0 0 14px rgba(6, 8, 18, 0.85);
+  animation: ms-clock-rise 0.7s ease both;
+}
+.ms .ms-clock::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -14px -90px -18px;
+  background: radial-gradient(closest-side, rgba(6, 8, 18, 0.62), rgba(6, 8, 18, 0));
+  pointer-events: none;
+}
+.ms .ms-clock b {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font: 600 clamp(15px, 1.25vw, 19px) / 1.1 var(--body);
+  letter-spacing: 0.24em;
+  margin-right: -0.24em;
+}
+.ms .ms-clock b::before,
+.ms .ms-clock b::after {
+  content: "";
+  width: clamp(28px, 4vw, 64px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(214, 186, 122, 0), rgba(214, 186, 122, 0.9));
+}
+.ms .ms-clock b::after {
+  transform: scaleX(-1);
+}
+.ms .ms-clock em {
+  font: italic 500 clamp(14px, 1.05vw, 17px) / 1.15 var(--body);
+  color: rgba(246, 230, 184, 0.86);
+}
+.ms .ms-days {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 1px;
+}
+.ms .ms-days svg {
+  width: clamp(15px, 1.25vw, 19px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px rgba(6, 8, 18, 0.9));
+}
+.ms .ms-days .fruit {
+  fill: #b63a26;
+  stroke: #f0cf8a;
+  stroke-width: 0.9;
+}
+.ms .ms-days .stem {
+  fill: none;
+  stroke: #f0cf8a;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.ms .ms-days .leaf {
+  fill: #7d9a4d;
+}
+.ms .ms-days .spent .fruit {
+  fill: rgba(6, 8, 18, 0.35);
+  stroke: rgba(240, 207, 138, 0.5);
+}
+.ms .ms-days .spent .stem {
+  stroke: rgba(240, 207, 138, 0.5);
+}
+.ms .ms-days .spent .leaf {
+  fill: none;
+}
+@keyframes ms-clock-rise {
+  0% {
+    opacity: 0;
+    translate: -50% 6px;
+  }
+}
+
+.ms .ms-clock b {
+  font-variant-numeric: lining-nums;
+}
+
+/* The day count is only its words: no apples, no rules, no second line. */
+.ms .ms-clock b::before,
+.ms .ms-clock b::after {
+  content: none;
+}
+
+/* What the days are for, as a small second line under the place name. */
+.ms .ms-where em.ms-why {
+  display: block;
+  margin: 3px 0 0;
+  font: italic 500 clamp(15px, 1.15vw, 19px) / 1.2 var(--body);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: rgba(246, 230, 184, 0.88);
+}
+
+/* A slow camera over the still picture, and small living light on a few of them. */
+.ms .ms-cam {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.ms .ms-cam.drifting {
+  animation: ms-drift 26s linear both;
+}
+@keyframes ms-drift {
+  from {
+    transform: var(--from);
+  }
+  to {
+    transform: var(--to);
+  }
+}
+.ms .ms-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: ms-fade 0.9s ease both;
+}
+.ms .ms-lights i {
+  position: absolute;
+  display: block;
+  mix-blend-mode: screen;
+}
+/* A lamp: a warm glow that breathes unevenly, as a flame does. */
+.ms .ms-flame {
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 140, 0.6), rgba(255, 170, 70, 0.22) 45%, rgba(255, 150, 50, 0));
+  animation: ms-flame 4s ease-in-out infinite;
+}
+@keyframes ms-flame {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 1;
+  }
+  12% {
+    opacity: 0.9;
+    scale: 1.07;
+  }
+  21% {
+    opacity: 0.5;
+    scale: 0.96;
+  }
+  38% {
+    opacity: 0.82;
+    scale: 1.04;
+  }
+  47% {
+    opacity: 0.66;
+    scale: 1;
+  }
+  63% {
+    opacity: 0.95;
+    scale: 1.09;
+  }
+  74% {
+    opacity: 0.58;
+    scale: 0.97;
+  }
+  88% {
+    opacity: 0.8;
+    scale: 1.03;
+  }
+}
+/* Dust: specks that rise and slide through a shaft of light. */
+.ms .ms-mote {
+  width: calc(var(--size) * 0.22vw);
+  min-width: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 240, 205, 0.95);
+  filter: blur(0.4px);
+  opacity: 0;
+  animation: ms-mote 14s linear infinite;
+}
+@keyframes ms-mote {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  55% {
+    opacity: 0.35;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    translate: var(--dx) var(--dy);
+  }
+}
+/* Water: short bright strokes that come and go. */
+.ms .ms-glint {
+  width: calc(var(--size) * 1.1vw);
+  height: max(1.5px, 0.12vw);
+  border-radius: 50%;
+  background: rgba(255, 244, 214, 0.9);
+  filter: blur(0.5px);
+  opacity: 0;
+  animation: ms-glint 3s ease-in-out infinite;
+}
+@keyframes ms-glint {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.4 1;
+  }
+  45% {
+    opacity: 0.8;
+    scale: 1 1;
+    translate: 0.25vw 0;
+  }
+  70% {
+    opacity: 0.25;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms .ms-cam.drifting,
+  .ms .ms-flame {
+    animation: none;
+  }
+  .ms .ms-mote,
+  .ms .ms-glint {
+    display: none;
+  }
+}

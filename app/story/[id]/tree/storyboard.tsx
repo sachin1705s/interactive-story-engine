@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { panelSrc, thumbSrc } from "@/lib/panel";
+import { filmCut } from "@/lib/inquiry-cut.mjs";
 import type { Story, StoryNode } from "@/lib/types";
+import Sketch from "../sketch";
 
 const W = 220;
 const H = 199; // 147 image + 52 title
@@ -25,13 +27,168 @@ interface View {
   k: number;
 }
 
+/**
+ * An inquiry has no scenes of the usual kind, so the board shows its film cut:
+ * the story as plain scenes joined by cuts and choices. A scene whose words
+ * already stand on the board is a repeat (`beat: null`); `copies` says how
+ * many scenes carry the same words.
+ */
+function asBoard(story: Story): { story: Story; copies: Record<string, number>; different: number; doors: Record<string, string> } {
+  const { scenes } = filmCut(story.inquiry!);
+  const wordsOf = (s: { title: string; summary: string }) => `${s.title}|${s.summary}`;
+  const count = new Map<string, number>();
+  for (const s of scenes) count.set(wordsOf(s), (count.get(wordsOf(s)) ?? 0) + 1);
+  const out = (s: (typeof scenes)[number]) => (s.next ? [{ label: "", to: s.next }] : (s.choices ?? []));
+  // Column: the longest way here from the opening. The cut has no loops.
+  const depth: Record<string, number> = { [scenes[0].id]: 0 };
+  const via: Record<string, string> = {};
+  const byId = new Map(scenes.map((s) => [s.id, s]));
+  const order: string[] = [];
+  const seen = new Set<string>();
+  const visit = (id: string) => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    for (const o of out(byId.get(id)!)) visit(o.to);
+    order.unshift(id);
+  };
+  visit(scenes[0].id);
+  for (const id of order) {
+    for (const o of out(byId.get(id)!)) {
+      depth[o.to] = Math.max(depth[o.to] ?? 0, (depth[id] ?? 0) + 1);
+      if (o.label) via[o.to] ??= o.label;
+    }
+  }
+  const told = new Set<string>();
+  const copies: Record<string, number> = {};
+  const nodes: Record<string, StoryNode> = {};
+  for (const s of scenes) {
+    const first = !told.has(wordsOf(s));
+    told.add(wordsOf(s));
+    copies[s.id] = count.get(wordsOf(s))!;
+    nodes[s.id] = {
+      id: s.id,
+      parentId: null,
+      via: via[s.id] ?? null,
+      depth: depth[s.id] ?? 0,
+      beat: first ? 0 : null,
+      nextBeat: null,
+      drift: 0,
+      title: s.title,
+      text: s.summary,
+      summary: s.summary,
+      imagePrompt: s.art,
+      choices: out(s).map((o, i) => ({ id: `${s.id}:${i}`, label: o.label || "Runs straight on", kind: "canon", childId: o.to })),
+      ending: !s.next && !s.choices?.length,
+      createdAt: story.createdAt,
+    };
+  }
+  // Where each card opens the story: its scene, its page, and what the reader holds by then.
+  const doors: Record<string, string> = {};
+  for (const s of scenes) {
+    const ask = new URLSearchParams({ at: s.where });
+    if (s.frame > 0) ask.set("page", String(s.frame + 1));
+    if (s.has.length) ask.set("has", s.has.join(","));
+    doors[s.id] = `/story/${story.id}?${ask}`;
+  }
+  return { story: { ...story, weave: true, rootId: scenes[0].id, nodes }, copies, different: count.size, doors };
+}
+
+/** Edit a scene's title, the words of each page and its choice labels. The shape of the story is not changed here. */
+function SceneEditor({
+  storyId,
+  node,
+  onSaved,
+  onClose,
+}: {
+  storyId: string;
+  node: StoryNode;
+  onSaved: (node: StoryNode) => void;
+  onClose: () => void;
+}) {
+  const [title, setTitle] = useState(node.title ?? "");
+  const [pages, setPages] = useState(() => (node.pages?.length ? node.pages.map((p) => p.text) : [node.text]));
+  const [labels, setLabels] = useState(() => node.choices.map((c) => c.label));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const save = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      const res = await fetch(`/api/stories/${storyId}/scene/${node.id}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ title, pages, choices: node.choices.map((c, i) => ({ id: c.id, label: labels[i] })) }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || "The scene could not be saved.");
+      onSaved(body as StoryNode);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      setBusy(false);
+    }
+  };
+  return (
+    <form
+      className="scene-edit"
+      onSubmit={(e) => {
+        e.preventDefault();
+        save();
+      }}
+    >
+      <label>
+        <span className="label">Title</span>
+        <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} />
+      </label>
+      {pages.map((text, i) => (
+        <label key={i}>
+          <span className="label">{pages.length > 1 ? `Page ${i + 1} of ${pages.length}` : "Text"}</span>
+          <textarea
+            value={text}
+            rows={Math.max(3, Math.ceil(text.length / 44))}
+            onChange={(e) => setPages((all) => all.map((t, j) => (j === i ? e.target.value : t)))}
+          />
+        </label>
+      ))}
+      {node.choices.map((c, i) => (
+        <label key={c.id}>
+          <span className="label">Choice {i + 1}</span>
+          <input
+            value={labels[i]}
+            maxLength={120}
+            onChange={(e) => setLabels((all) => all.map((t, j) => (j === i ? e.target.value : t)))}
+          />
+        </label>
+      ))}
+      {error && <p className="scene-edit-error">{error}</p>}
+      <div className="scene-edit-row">
+        <button type="submit" className="link-btn" disabled={busy}>
+          {busy ? "Saving" : "Save"}
+        </button>
+        <button type="button" className="link-btn" onClick={onClose} disabled={busy}>
+          Cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
 const nameOf = (n: StoryNode) => n.title || n.via || n.summary.split(" ").slice(0, 4).join(" ");
 
 export default function Storyboard({ id }: { id: string }) {
-  const [story, setStory] = useState<Story | null>(null);
+  const [loaded, setStory] = useState<Story | null>(null);
+  const board = useMemo(() => (loaded?.format === "inquiry" && loaded.inquiry ? asBoard(loaded) : null), [loaded]);
+  const story = board?.story ?? loaded;
+  const inquiry = !!board;
+  /** The real picture for a card of an inquiry, where one has been painted. */
+  const painted = (art: string) => loaded?.inquiry?.pictures?.[art]?.src;
+  /** The same picture at card size, where the story keeps a `thumbs` folder beside its pictures: the canvas shows every scene at once. */
+  const small = (art: string) => painted(art)?.replace(/\/(frames|painted)\/[^/]+$/, `/thumbs/${art}.webp`);
   const [view, setView] = useState<View>({ x: 40, y: 0, k: 0.45 });
   const [selected, setSelected] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
+  const [editing, setEditing] = useState<string | null>(null);
+  // A published story keeps its drawn panels as files; editing it would make it a working copy that draws again.
+  const canEdit = !!loaded && !inquiry && !loaded.published;
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ px: number; py: number; moved: boolean } | null>(null);
   const placedOnce = useRef(false);
@@ -43,7 +200,7 @@ export default function Storyboard({ id }: { id: string }) {
         setStory(next);
         // ?sel=<scene id> opens the canvas with that scene's panel showing.
         const sel = new URLSearchParams(window.location.search).get("sel");
-        if (sel && next?.nodes[sel]) setSelected(sel);
+        if (sel && (next?.nodes[sel] || next?.inquiry)) setSelected(sel);
       })
       .catch(() => {});
   }, [id]);
@@ -67,7 +224,8 @@ export default function Storyboard({ id }: { id: string }) {
       for (const p of placed) {
         for (const c of p.node.choices) {
           const to = c.childId ? byId.get(c.childId) : undefined;
-          if (!to) continue;
+          // Two choices that lead to the same scene are drawn as one line.
+          if (!to || edges.some((e) => e.from === p && e.to === to)) continue;
           edges.push({ from: p, to });
           to.parent ??= p;
         }
@@ -81,7 +239,9 @@ export default function Storyboard({ id }: { id: string }) {
           col.map((p) => {
             if (p.node.role === "shared") return [p, lane(p)] as const;
             const into = edges.filter((e) => e.to === p).map((e) => e.from.y);
-            return [p, into.length ? into.reduce((a, b) => a + b, 0) / into.length + ROW : lane(p) + ROW] as const;
+            // The film cut of an inquiry has no strands: a scene sits level with the scenes that lead into it.
+            const step = story.format === "inquiry" ? 0 : ROW;
+            return [p, into.length ? into.reduce((a, b) => a + b, 0) / into.length + step : lane(p) + step] as const;
           }),
         );
         col.sort((a, b) => want.get(a)! - want.get(b)!);
@@ -226,9 +386,24 @@ export default function Storyboard({ id }: { id: string }) {
             inkfork
           </Link>
           <h1>
-            {story ? `${story.title} · ${placed.length} scenes · ${endings} endings` : ""}
+            {!story
+              ? ""
+              : board
+                ? `${story.title} · ${placed.length} scenes · ${board.different} different · ${placed.length - board.different} repeats · ${endings} endings`
+                : `${story.title} · ${placed.length} scenes · ${endings} endings`}
           </h1>
           <nav className="links" aria-label="Story">
+            {process.env.NEXT_PUBLIC_BRIEF && <a href={process.env.NEXT_PUBLIC_BRIEF}>Back to the picture brief</a>}
+            {loaded && (
+              <a href={`/api/stories/${id}`} download={`${id}.inkfork.json`} title="The whole story as an Inkfork file">
+                Download story
+              </a>
+            )}
+            {loaded && !inquiry && (
+              <a href={`/api/stories/${id}/ncp`} title="The story and its branches as a Narrative Context Protocol file">
+                Download script
+              </a>
+            )}
             <Link href={`/story/${id}`}>Back to reading</Link>
           </nav>
         </header>
@@ -263,12 +438,38 @@ export default function Storyboard({ id }: { id: string }) {
                 }${selected === p.node.id ? " sel" : ""}`}
                 style={{ left: p.x, top: p.y }}
                 onClick={() => pick(p.node.id)}
+                onDoubleClick={() => {
+                  if (!drag.current?.moved) window.location.assign(board ? board.doors[p.node.id] : `/story/${story.id}?at=${p.node.id}`);
+                }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumbSrc(story, p.node.id)} alt="" loading="lazy" decoding="async" draggable={false} />
+                {board ? (
+                  <span className="cpic">
+                    {painted(p.node.imagePrompt) ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        className="cpainted"
+                        src={small(p.node.imagePrompt)}
+                        alt=""
+                        decoding="async"
+                        draggable={false}
+                        onError={(e) => {
+                          const full = painted(p.node.imagePrompt);
+                          if (full && !e.currentTarget.src.endsWith(full)) e.currentTarget.src = full;
+                        }}
+                      />
+                    ) : (
+                      <Sketch art={p.node.imagePrompt} />
+                    )}
+                    <span>{p.node.text}</span>
+                  </span>
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={thumbSrc(story, p.node.id)} alt="" loading="lazy" decoding="async" draggable={false} />
+                )}
                 <span className="ct">
                   <i />
                   {nameOf(p.node)}
+                  {board && board.copies[p.node.id] > 1 && <em>×{board.copies[p.node.id]}</em>}
                 </span>
               </button>
             ))}
@@ -277,17 +478,17 @@ export default function Storyboard({ id }: { id: string }) {
         <div className="canvas-key">
           <span>
             <i />
-            Original story
+            {inquiry ? "Words told here first" : "Original story"}
           </span>
           <span>
             <i className="off" />
-            New branch
+            {inquiry ? "The same words again" : "New branch"}
           </span>
           <span>
             <i className="fin" />
             Ending
           </span>
-          <span>Drag to move · scroll to zoom · click a scene to read it</span>
+          <span>Drag to move · scroll to zoom · click a scene to see it · double-click to read from there</span>
         </div>
 
         <div className="canvas-tools">
@@ -306,17 +507,63 @@ export default function Storyboard({ id }: { id: string }) {
             <button className="close" onClick={() => setSelected(null)}>
               Close
             </button>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img key={sel.id} src={panelSrc(story, sel.id)} alt={sel.imagePrompt} />
+            {board ? (
+              <span className="cpic wide" key={sel.id}>
+                {painted(sel.imagePrompt) ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="cpainted" src={painted(sel.imagePrompt)} alt="" />
+                ) : (
+                  <Sketch art={sel.imagePrompt} />
+                )}
+              </span>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={sel.id} src={panelSrc(story, sel.id)} alt={sel.imagePrompt} />
+            )}
             <div className="drawer-body">
               <span className="label">
-                {sel.beat !== null ? `Original story, beat ${sel.beat + 1}` : "New branch"}
+                {board
+                  ? board.copies[sel.id] > 1
+                    ? `${sel.id} · one of ${board.copies[sel.id]} scenes with these words`
+                    : `${sel.id} · told once`
+                  : sel.beat !== null
+                    ? `Original story, beat ${sel.beat + 1}`
+                    : "New branch"}
                 {sel.ending ? " · ending" : ""}
               </span>
-              <h2>{nameOf(sel)}</h2>
-              {sel.via && <span className="via">{sel.via}</span>}
-              <p className="text">{sel.text}</p>
-              {sel.choices.some((c) => c.childId) && (
+              {editing === sel.id ? (
+                <SceneEditor
+                  key={sel.id}
+                  storyId={story.id}
+                  node={sel}
+                  onClose={() => setEditing(null)}
+                  onSaved={(node) => {
+                    setStory((s) => {
+                      if (!s) return s;
+                      const nodes = { ...s.nodes, [node.id]: node };
+                      // The labels of this scene's choices are shown on the scenes they lead to.
+                      for (const c of node.choices) {
+                        const child = c.childId ? nodes[c.childId] : undefined;
+                        if (child && child.parentId === node.id) nodes[child.id] = { ...child, via: c.label };
+                      }
+                      return { ...s, nodes };
+                    });
+                    setEditing(null);
+                  }}
+                />
+              ) : (
+                <>
+                  <h2>{nameOf(sel)}</h2>
+                  {sel.via && <span className="via">{sel.via}</span>}
+                  <p className="text">{sel.text}</p>
+                  {canEdit && (
+                    <button className="link-btn" style={{ width: "fit-content" }} onClick={() => setEditing(sel.id)}>
+                      Edit this scene
+                    </button>
+                  )}
+                </>
+              )}
+              {editing !== sel.id && sel.choices.some((c) => c.childId) && (
                 <div className="next">
                   <span className="label">From here</span>
                   {sel.choices.map(
@@ -336,7 +583,7 @@ export default function Storyboard({ id }: { id: string }) {
                   )}
                 </div>
               )}
-              <Link className="link-btn" style={{ width: "fit-content" }} href={`/story/${story.id}?at=${sel.id}`}>
+              <Link className="link-btn" style={{ width: "fit-content" }} href={board ? board.doors[sel.id] : `/story/${story.id}?at=${sel.id}`}>
                 Read from here
               </Link>
             </div>

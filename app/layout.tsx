@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter_Tight, JetBrains_Mono, Literata, Newsreader } from "next/font/google";
+import { Aref_Ruqaa, Cormorant_Garamond, EB_Garamond, IM_Fell_DW_Pica, Rakkas, Inter_Tight, JetBrains_Mono, Literata, Newsreader } from "next/font/google";
 import "./globals.css";
 
 // Same three families as interactstudio.space.
@@ -15,6 +15,13 @@ const display = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
+// The manuscript pages of an inquiry: a book face for the text, a pen face for names and titles.
+const folio = EB_Garamond({ variable: "--font-folio", subsets: ["latin"], style: ["normal", "italic"] });
+const ruqaa = Aref_Ruqaa({ variable: "--font-ruqaa", subsets: ["latin", "arabic"], weight: ["400", "700"] });
+// The same story set as an old printed book of the Nights: a seventeenth-century book face, and a cut-reed display face.
+const fell = IM_Fell_DW_Pica({ variable: "--font-fell", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+const rakkas = Rakkas({ variable: "--font-rakkas", subsets: ["latin", "arabic"], weight: "400" });
+
 export const metadata: Metadata = {
   title: "Inkfork",
   description: "Turn any story into a branching comic you steer.",
@@ -22,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} ${book.variable} ${display.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} ${book.variable} ${display.variable} ${folio.variable} ${ruqaa.variable} ${fell.variable} ${rakkas.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -328,7 +328,9 @@ export default function Home() {
                     <h3>{s.title}</h3>
                     <p>
                       {s.status === "ready"
-                        ? `${s.nodeCount} scene${s.nodeCount === 1 ? "" : "s"}`
+                        ? s.format === "inquiry"
+                          ? "A case to work out"
+                          : `${s.nodeCount} scene${s.nodeCount === 1 ? "" : "s"}`
                         : s.status === "working"
                           ? s.progress || "Being read"
                           : "Stopped with an error"}

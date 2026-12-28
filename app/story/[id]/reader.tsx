@@ -8,6 +8,7 @@ import type { Choice, Story, StoryNode } from "@/lib/types";
 import { roman, typeset } from "@/lib/typeset";
 import Cover from "./cover";
 import Film from "./film";
+import Inquiry from "./inquiry";
 
 type Place = { id: string; page: number };
 
@@ -257,6 +258,22 @@ export default function Reader({ id }: { id: string }) {
             Try again
           </button>
         </div>
+      </Shell>
+    );
+  }
+
+  if (story.format === "inquiry" && story.inquiry) {
+    return (
+      <Shell
+        stage
+        title={story.title}
+        right={
+          <nav className="links" aria-label="Story">
+            <Link href={`/story/${id}/tree`}>Every scene</Link>
+          </nav>
+        }
+      >
+        <Inquiry story={story} />
       </Shell>
     );
   }

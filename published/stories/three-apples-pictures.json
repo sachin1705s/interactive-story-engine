@@ -1,0 +1,3438 @@
+{
+  "id": "three-apples-pictures",
+  "status": "ready",
+  "progress": "",
+  "title": "The Three Apples",
+  "logline": "A chest from the Tigris, a vizier with three days, and one apple too few.",
+  "style": "painted",
+  "source": {
+    "title": "The Tale of the Three Apples, from the Thousand and One Nights, retold",
+    "chars": 0,
+    "truncated": false
+  },
+  "createdAt": "2026-12-19T09:00:00.000Z",
+  "updatedAt": "2026-12-23T16:17:49.796Z",
+  "format": "inquiry",
+  "sealed": true,
+  "nodes": {},
+  "bible": {
+    "setting": "Baghdad on the Tigris under the Caliph Harun al-Rashid: the palace, the bridge of boats, the cloth market, a narrow lane, the vizier's own house.",
+    "tone": "Plain and close, a little dry. A murder told without relish; the weight is on who asked and who did not.",
+    "period": "Abbasid Baghdad, 9th century, turbans, long robes, oil lamps, mud brick",
+    "players": [
+      {
+        "name": "Ja'far",
+        "role": "The Caliph's vizier, and the reader",
+        "visual": "man of forty, trimmed black beard, white turban, long dark green robe with a wide sash",
+        "summary": "Has three days to find a killer or hang with forty of his family. Will not name a man he is not sure of, unless the reader does."
+      },
+      {
+        "name": "Harun al-Rashid",
+        "role": "The Caliph",
+        "visual": "man of thirty-five, short beard, black robe and black turban, heavy gold ring",
+        "summary": "Cannot sleep, loves a story, judges in the first minute of his anger."
+      },
+      {
+        "name": "Masrur",
+        "role": "The Caliph's sword-bearer",
+        "visual": "very tall broad man, shaved head, plain grey tunic, long straight sword",
+        "summary": "Does what is said the moment it is said."
+      },
+      {
+        "name": "The young merchant",
+        "role": "The husband",
+        "visual": "man of twenty-five, unshaven, good blue coat gone creased, bare head",
+        "summary": "Rode fifteen days for three apples, and killed his wife on one sentence from a stranger."
+      },
+      {
+        "name": "The old man",
+        "role": "Her father, the merchant's uncle",
+        "visual": "thin man of seventy, white beard, brown wool robe, walking stick",
+        "summary": "Has lost a daughter and will say anything to keep his grandsons' father alive."
+      },
+      {
+        "name": "Rayhan",
+        "role": "Slave of Ja'far's house",
+        "visual": "tall man of thirty, clean white linen tunic, a sprig of basil behind one ear",
+        "summary": "Took an apple from a child and told a lie about it because it made a better story."
+      }
+    ],
+    "beats": [
+      {
+        "id": "b1",
+        "summary": "The Caliph, walking in disguise, pays a fisherman for his next cast; the net brings up a locked chest with a murdered woman in it."
+      },
+      {
+        "id": "b2",
+        "summary": "The Caliph gives Ja'far three days to find the killer or hang with forty of his family. Ja'far chooses how to spend them."
+      },
+      {
+        "id": "b3",
+        "summary": "A young man and an old man each confess. Ja'far chooses whether to test them or take the old man's offer."
+      },
+      {
+        "id": "b4",
+        "summary": "The husband tells of the three apples from Basra, the slave's boast, the killing, and his son's confession that he took the apple."
+      },
+      {
+        "id": "b5",
+        "summary": "The Caliph gives Ja'far three more days to find the slave. The third apple is in his own daughter's pocket: the slave is his own Rayhan. Ja'far chooses between the Caliph and his house."
+      },
+      {
+        "id": "b6",
+        "summary": "The Caliph asks where the weight lies: the hand, the tongue or the haste."
+      }
+    ]
+  },
+  "inquiry": {
+    "arabic": "حكاية التفاحات الثلاث",
+    "titleCard": "/borders/three-apples-title.webp",
+    "start": "night",
+    "watchNames": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "marks": [
+      "hasty",
+      "named:fisherman",
+      "named:oldman"
+    ],
+    "things": {
+      "chest": {
+        "kind": "thing",
+        "name": "The chest",
+        "note": "Poplar bound with iron, the kind merchants hire by the month. A baler's mark on the lid, and no key."
+      },
+      "thread": {
+        "kind": "thing",
+        "name": "Red wool thread",
+        "note": "The basket was sewn shut with it, in long even stitches."
+      },
+      "carpet": {
+        "kind": "thing",
+        "name": "A piece of carpet",
+        "note": "Cut from a larger one with a knife. It lay over her."
+      },
+      "mantle": {
+        "kind": "thing",
+        "name": "The mantle",
+        "note": "A woman's, good wool, folded in four. It lay beside the basket."
+      },
+      "woman": {
+        "kind": "word",
+        "name": "The dead woman",
+        "note": "Young. A knife. No one in Baghdad has said a wife or a daughter is missing."
+      },
+      "fresh": {
+        "kind": "word",
+        "name": "Two nights in the river",
+        "note": "The wood had not swollen. The current carries things to the fishing stairs from the bridge of boats."
+      },
+      "mule": {
+        "kind": "word",
+        "name": "A young man with a mule",
+        "note": "He crossed the bridge before dawn two nights ago with a chest roped on, and came back without it."
+      },
+      "baler": {
+        "kind": "word",
+        "name": "A baler's stitch",
+        "note": "The thread-seller says the basket was sewn by someone who packs cloth for a living. Four shops buy that red."
+      },
+      "shop": {
+        "kind": "word",
+        "name": "The shut shop",
+        "note": "A young cloth merchant has not opened for two days. He lives with his uncle in the Lane of the Well."
+      },
+      "had": {
+        "kind": "word",
+        "name": "The old man's slip",
+        "note": "He said his daughter had a mantle like this one. Then he said has."
+      },
+      "hers": {
+        "kind": "word",
+        "name": "The boy's word",
+        "note": "The eldest boy says the mantle is his mother's."
+      },
+      "apple": {
+        "kind": "thing",
+        "name": "Two Basra apples",
+        "note": "From the shelf by the sickbed. Withered. The Caliph's name is inked on each skin."
+      },
+      "three": {
+        "kind": "word",
+        "name": "There were three",
+        "note": "The husband bought three apples at Basra. There are two."
+      },
+      "twin": {
+        "kind": "thing",
+        "name": "The third apple",
+        "note": "In his own daughter's pocket. Rayhan sold it to her for two dinars."
+      },
+      "boast": {
+        "kind": "word",
+        "name": "The slave's boast",
+        "note": "A tall slave told the husband he had the apple from his lover, whose fool of a husband rode to Basra for it."
+      },
+      "snatched": {
+        "kind": "word",
+        "name": "The boy's story",
+        "note": "He took one apple to play with. A tall slave snatched it in the lane, and the boy told him where it came from, begging for it back."
+      },
+      "basil": {
+        "kind": "word",
+        "name": "A sprig of basil",
+        "note": "The boy says the slave wore one behind his ear."
+      },
+      "linen": {
+        "kind": "word",
+        "name": "Good linen",
+        "note": "The thread-seller saw the slave. She says a great house dresses him."
+      },
+      "basra": {
+        "name": "The Caliph's orchard",
+        "kind": "word",
+        "note": "The fruit-seller knows the skin. No apples grow nearer Baghdad than Basra this season."
+      },
+      "softer": {
+        "name": "A softer buyer at home",
+        "kind": "word",
+        "note": "A tall slave would not sell his apple for two dirhams. He said he knew a softer buyer at home."
+      }
+    },
+    "people": {
+      "fisherman": {
+        "name": "The fisherman",
+        "role": "Pulled the chest out of the river.",
+        "shrug": []
+      },
+      "keeper": {
+        "name": "The keeper of the bridge",
+        "role": "Counts everything that crosses.",
+        "shrug": []
+      },
+      "threadseller": {
+        "name": "The thread-seller",
+        "role": "Sells wool thread by weight to the cloth shops.",
+        "shrug": []
+      },
+      "fruitseller": {
+        "name": "The fruit-seller",
+        "role": "Knows every fruit that comes into Baghdad.",
+        "shrug": []
+      },
+      "smuggler": {
+        "name": "The baler",
+        "role": "Hires out chests by the month, and sinks silk in them.",
+        "shrug": []
+      },
+      "oldman": {
+        "name": "The old man",
+        "role": "Uncle of the young merchant. He stands in the doorway.",
+        "shrug": []
+      },
+      "boy": {
+        "name": "The boy",
+        "role": "The eldest of three sons. Seven, perhaps eight.",
+        "shrug": [],
+        "child": true
+      },
+      "merchant": {
+        "name": "The young cloth merchant",
+        "role": "His shop has been shut for two days.",
+        "shrug": []
+      },
+      "daughter": {
+        "name": "Ja'far's daughter",
+        "role": "His youngest. She is keeping a secret, badly.",
+        "shrug": [],
+        "child": true
+      },
+      "rayhan": {
+        "name": "Rayhan",
+        "role": "Slave of Ja'far's house. Tall. Named for the basil he wears.",
+        "shrug": []
+      }
+    },
+    "places": {},
+    "replies": [],
+    "scenes": {
+      "night": {
+        "kind": "frames",
+        "title": "The net",
+        "frames": [
+          {
+            "text": "Baghdad. The Caliph cannot sleep, so he walks his city dressed as a merchant. His vizier Ja'far walks behind him.",
+            "art": "river-night",
+            "prompt": "night, the bank of the Tigris in old Baghdad, a ruler dressed as a merchant walking ahead under a crescent moon, his vizier in a green robe behind him, the tall guard last",
+            "pic": "night-1",
+            "voice": "/panels/three-apples/voice/night-1.mp3"
+          },
+          {
+            "text": "By the river an old fisherman has caught nothing all day. The Caliph pays him for one more cast.",
+            "art": "net",
+            "prompt": "night on the river bank, a ruler dressed as a merchant holding out a purse to an old fisherman who is folding an empty net",
+            "pic": "night-2",
+            "voice": "/panels/three-apples/voice/night-2.mp3"
+          },
+          {
+            "text": "The net comes up heavy. Not fish. A locked chest, with river water running from its corners.",
+            "art": "chest-closed",
+            "prompt": "an old fisherman and a tall guard dragging a heavy net onto wet stones on the river bank at night, a locked wooden chest inside it, water running from its corners",
+            "pic": "night-3",
+            "voice": "/panels/three-apples/voice/night-3.mp3"
+          },
+          {
+            "text": "In the palace the swordsman breaks the lock. 'Open it, Ja'far,' the Caliph says.",
+            "art": "hall",
+            "prompt": "a palace hall lit by oil lamps, a very tall man breaking the lock of a wet chest with the hilt of a sword, two men watching",
+            "pic": "night-4",
+            "voice": "/panels/three-apples/voice/night-4.mp3"
+          }
+        ],
+        "next": "chest",
+        "clock": [
+          "The first night",
+          ""
+        ]
+      },
+      "chest": {
+        "kind": "search",
+        "title": "What the chest held",
+        "art": "chest-open",
+        "prompt": "an open wooden chest under lamplight seen from above, a basket of palm leaves sewn with red thread inside it, a folded piece of carpet and a folded wool mantle beside the basket",
+        "text": "A basket sewn shut with red thread. A cut piece of carpet. A woman's mantle, folded in four.",
+        "hint": "Touch the basket to cut the thread.",
+        "spots": [
+          {
+            "id": "her",
+            "x": 32,
+            "y": 24,
+            "w": 35,
+            "h": 40,
+            "label": "Cut the red thread",
+            "say": "",
+            "gives": [],
+            "to": "body"
+          }
+        ],
+        "clock": [
+          "The first night",
+          ""
+        ],
+        "voice": "/panels/three-apples/voice/chest.mp3"
+      },
+      "body": {
+        "kind": "frames",
+        "title": "What the chest held",
+        "frames": [
+          {
+            "text": "In the basket is a young woman. Someone has killed her with a knife.",
+            "art": "chest-open",
+            "prompt": "the same open chest under lamplight, the basket cut open, a pale hand and a fold of a woman's sleeve showing among the palm leaves, nothing more of her seen",
+            "pic": "body-1",
+            "voice": "/panels/three-apples/voice/body-1.mp3"
+          },
+          {
+            "text": "The Caliph looks once, and turns his face to the wall.",
+            "art": "hall",
+            "prompt": "a ruler in a black robe turned to the wall of a lamplit hall with one hand over his eyes, an open chest on the floor behind him",
+            "pic": "body-2",
+            "voice": "/panels/three-apples/voice/body-2.mp3"
+          }
+        ],
+        "next": "decree",
+        "clock": [
+          "The first night",
+          ""
+        ]
+      },
+      "decree": {
+        "kind": "frames",
+        "title": "Three days",
+        "frames": [
+          {
+            "text": "Then he turns on Ja'far. 'Women killed and thrown in *my* river. Is this how you keep my city?'",
+            "art": "hall",
+            "prompt": "a ruler in a black robe weeping and furious in a lamplit hall, pointing at his vizier, an open chest on the floor between them",
+            "pic": "decree-1",
+            "voice": "/panels/three-apples/voice/decree-1.mp3"
+          },
+          {
+            "text": "'Find me the one who did this. Or I hang you at my gate, and forty of your family beside you.'",
+            "art": "hall",
+            "prompt": "a vizier in a green robe standing very still before a furious ruler, a tall guard behind",
+            "pic": "decree-2",
+            "voice": "/panels/three-apples/voice/decree-2.mp3"
+          },
+          {
+            "text": "'You have three days.' Ja'far wraps up the thread, the carpet and the mantle, and goes out.",
+            "art": "hall",
+            "prompt": "a vizier in a green robe walking out of a lamplit hall with a bundle wrapped in cloth under his arm, a tall guard watching him go",
+            "pic": "decree-3",
+            "voice": "/panels/three-apples/voice/decree-3.mp3"
+          }
+        ],
+        "next": "stairs",
+        "clock": [
+          "3 days",
+          "to find the killer, or hang"
+        ]
+      },
+      "stairs": {
+        "kind": "frames",
+        "title": "The fisherman",
+        "frames": [
+          {
+            "text": "Morning. The old fisherman sees the vizier's robe and drops his net. He has been waiting for this.",
+            "art": "stairs",
+            "prompt": "an old fisherman on stone river stairs dropping his net as a vizier in a green robe comes down toward him, morning",
+            "pic": "stairs-1",
+            "voice": "/panels/three-apples/voice/stairs-1.mp3"
+          },
+          {
+            "text": "'Two nights it was down there, lord, no more. The river brings things here from the bridge of boats.'",
+            "art": "stairs",
+            "prompt": "an old fisherman pointing upriver toward a bridge of moored boats, a vizier listening",
+            "pic": "stairs-2",
+            "voice": "/panels/three-apples/voice/stairs-2.mp3"
+          },
+          {
+            "text": "'I have daughters,' he says. He says it twice. Nobody would ask a second question about an old man who pulled up a body.",
+            "art": "stairs",
+            "prompt": "an old fisherman with both hands raised, pleading, alone on the river stairs before a vizier",
+            "pic": "stairs-3",
+            "voice": "/panels/three-apples/voice/stairs-3.mp3"
+          }
+        ],
+        "options": [
+          {
+            "label": "Tell him he is safe",
+            "to": "bridge"
+          },
+          {
+            "label": "Give his name to the Caliph",
+            "to": "named",
+            "gives": [
+              "hasty",
+              "named:fisherman"
+            ]
+          }
+        ],
+        "clock": [
+          "Day 1 of 3",
+          "to find the killer"
+        ]
+      },
+      "named": {
+        "kind": "frames",
+        "title": "A name",
+        "frames": [
+          {
+            "text": "Ja'far gives the Caliph the fisherman. The Caliph thinks for one breath. It is enough for him.",
+            "art": "hall",
+            "prompt": "a vizier in green speaking low to a ruler in black on a dais, the ruler already nodding",
+            "pic": "named-1",
+            "voice": "/panels/three-apples/voice/named-1.mp3"
+          },
+          {
+            "text": "The old man is walked to the palace gate, still saying he has daughters.",
+            "art": "gallows",
+            "prompt": "an old fisherman led by two guards toward a palace gate where a rope hangs, a crowd gathering",
+            "pic": "named-2",
+            "voice": "/panels/three-apples/voice/named-2.mp3"
+          },
+          {
+            "text": "The rope is being fitted when a young man in a blue coat shoves through the crowd. 'Not him. *I* killed her. Hang me.'",
+            "art": "gallows",
+            "prompt": "a young unshaven man in a good blue coat pushing through a crowd at a palace gate, one arm raised, shouting",
+            "pic": "named-3",
+            "voice": "/panels/three-apples/voice/named-3.mp3"
+          },
+          {
+            "text": "Then an old man, out of breath, pulling at his sleeve. 'He is lying. I killed her. *I alone.*'",
+            "art": "two-men",
+            "prompt": "a bent old man pulling at the sleeve of a young man in a blue coat, both shouting at the guards",
+            "pic": "named-4",
+            "voice": "/panels/three-apples/voice/named-4.mp3"
+          }
+        ],
+        "next": "test",
+        "clock": [
+          "Day 2 of 3",
+          "to find the killer"
+        ]
+      },
+      "bridge": {
+        "kind": "frames",
+        "title": "The bridge of boats",
+        "frames": [
+          {
+            "text": "At the bridge the keeper cuts a notch in a stick for everyone who crosses. He remembers two nights ago.",
+            "art": "bridge",
+            "prompt": "a bridge keeper sitting at the end of a bridge of moored boats, cutting notches in a tally stick, a vizier in green before him",
+            "pic": "bridge-1",
+            "voice": "/panels/three-apples/voice/bridge-1.mp3"
+          },
+          {
+            "text": "'A young man in a blue coat, with a chest on a mule. He came back without the chest, crying.'",
+            "art": "bridge",
+            "prompt": "before dawn, a young man in a blue coat leading a mule with a chest roped on its back across a bridge of boats",
+            "pic": "bridge-2",
+            "voice": "/panels/three-apples/voice/bridge-2.mp3"
+          }
+        ],
+        "next": "cloth",
+        "clock": [
+          "Day 1 of 3",
+          "to find the killer"
+        ]
+      },
+      "cloth": {
+        "kind": "frames",
+        "title": "The cloth market",
+        "frames": [
+          {
+            "text": "In the cloth market a thread-seller knows the red thread at once. 'Mine. Only four shops buy that red.'",
+            "art": "cloth",
+            "prompt": "a woman who sells wool thread by weight looking up from her scales at a length of red thread held by a vizier, bolts of cloth stacked behind",
+            "pic": "cloth-1",
+            "voice": "/panels/three-apples/voice/cloth-1.mp3"
+          },
+          {
+            "text": "'And that stitch is how a man sews a bale. Three of my four are greybeards. The fourth is young.'",
+            "art": "cloth",
+            "prompt": "the thread seller at her thread stall holding the red thread close to her eye, showing the long locked stitch",
+            "pic": "cloth-2",
+            "voice": "/panels/three-apples/voice/cloth-2.mp3"
+          },
+          {
+            "text": "'His shutters have been down two days. He lives with his uncle, in the Lane of the Well.'",
+            "art": "cloth",
+            "prompt": "a row of open cloth shops in a covered market, one with its wooden shutters closed",
+            "pic": "cloth-3",
+            "voice": "/panels/three-apples/voice/cloth-3.mp3"
+          }
+        ],
+        "next": "lane",
+        "clock": [
+          "Day 2 of 3",
+          "to find the killer"
+        ]
+      },
+      "lane": {
+        "kind": "frames",
+        "title": "The Lane of the Well",
+        "frames": [
+          {
+            "text": "A narrow house. An old man fills the doorway. A boy sits on the step. Ja'far unwraps the mantle.",
+            "art": "door",
+            "prompt": "a narrow mud-brick lane with a well, an old man standing in the doorway of a small house, a boy sitting on the step, an inner door shut behind them",
+            "pic": "lane-1",
+            "voice": "/panels/three-apples/voice/lane-1.mp3"
+          },
+          {
+            "text": "The boy reaches for it. 'That is Mother's.' Then he puts his hand behind his back.",
+            "art": "door",
+            "prompt": "a small boy on a doorstep reaching toward a folded wool mantle held out by a vizier, his other hand behind his back",
+            "who": "boy",
+            "pic": "lane-2",
+            "voice": "/panels/three-apples/voice/lane-2.mp3"
+          },
+          {
+            "text": "'She is in the country,' the old man says. His hands are folding the mantle in four.",
+            "art": "door",
+            "prompt": "a bent old man in a doorway folding a woman's wool mantle in four, not looking up",
+            "who": "oldman",
+            "pic": "lane-3",
+            "voice": "/panels/three-apples/voice/lane-3.mp3"
+          }
+        ],
+        "next": "threshold",
+        "clock": [
+          "Day 3 of 3",
+          "to find the killer"
+        ]
+      },
+      "threshold": {
+        "kind": "frames",
+        "title": "The shut door",
+        "frames": [
+          {
+            "text": "Behind them is a shut door. A floorboard creaks. Someone is breathing, close to the wood.",
+            "art": "door",
+            "prompt": "a shut inner door in a poor house seen past an old man's shoulder, a line of light under it",
+            "pic": "threshold-1",
+            "voice": "/panels/three-apples/voice/threshold-1.mp3"
+          },
+          {
+            "text": "The old man steps in front of it. 'Nobody is in there. *I* did it. Put my name to it and go.'",
+            "art": "door",
+            "prompt": "a bent old man standing with his back against a shut door, arms out, facing a vizier",
+            "who": "oldman",
+            "pic": "threshold-2",
+            "voice": "/panels/three-apples/voice/threshold-2.mp3"
+          }
+        ],
+        "options": [
+          {
+            "label": "Wait for the door to open",
+            "to": "seized"
+          },
+          {
+            "label": "Take the old man's word",
+            "to": "oldstand",
+            "gives": [
+              "hasty",
+              "named:oldman"
+            ]
+          }
+        ],
+        "clock": [
+          "Day 3 of 3",
+          "to find the killer"
+        ]
+      },
+      "seized": {
+        "kind": "frames",
+        "title": "Two confessions",
+        "frames": [
+          {
+            "text": "The bolt slides. A young man, unshaven, in a blue coat. He looks at the mantle and holds out both wrists.",
+            "art": "door",
+            "prompt": "a young unshaven man in a blue coat in an open doorway holding out both wrists, an old man beside him with his face in his hands",
+            "pic": "seized-1",
+            "voice": "/panels/three-apples/voice/seized-1.mp3"
+          },
+          {
+            "text": "At the palace he says it before anyone asks. 'I killed her. Hang me.'",
+            "art": "hall",
+            "prompt": "a young man in a blue coat standing before a ruler in black, looking at a wet wooden chest on the floor",
+            "pic": "seized-2",
+            "voice": "/panels/three-apples/voice/seized-2.mp3"
+          },
+          {
+            "text": "The old man has followed them in. 'He is lying. He is a boy. I killed her. *I alone.*'",
+            "art": "two-men",
+            "prompt": "a bent old man pushing between two guards in a palace hall toward a young man in a blue coat",
+            "pic": "seized-3",
+            "voice": "/panels/three-apples/voice/seized-3.mp3"
+          }
+        ],
+        "next": "test",
+        "clock": [
+          "Day 3 of 3",
+          "to find the killer"
+        ]
+      },
+      "oldstand": {
+        "kind": "frames",
+        "title": "The old man says yes",
+        "frames": [
+          {
+            "text": "The old man walks to the palace gate without being held. He says yes to everything. He looks relieved.",
+            "art": "gallows",
+            "prompt": "a bent old man walking calmly between guards toward a palace gate where a rope hangs",
+            "pic": "oldstand-1",
+            "voice": "/panels/three-apples/voice/oldstand-1.mp3"
+          },
+          {
+            "text": "The rope is being fitted when a young man in a blue coat shoves through the crowd, unshaven, shouting.",
+            "art": "gallows",
+            "prompt": "a young unshaven man in a good blue coat pushing through a crowd at a palace gate, one arm raised",
+            "pic": "oldstand-2",
+            "voice": "/panels/three-apples/voice/oldstand-2.mp3"
+          },
+          {
+            "text": "'Not him. He was not even in the room. *I* killed her. Hang me.' 'He is lying!' the old man shouts.",
+            "art": "two-men",
+            "prompt": "a young man and a bent old man shouting at each other under a gallows rope, guards looking from one to the other",
+            "pic": "oldstand-3",
+            "voice": "/panels/three-apples/voice/oldstand-3.mp3"
+          }
+        ],
+        "next": "test",
+        "clock": [
+          "Day 3 of 3",
+          "to find the killer"
+        ]
+      },
+      "test": {
+        "kind": "frames",
+        "title": "Which of them",
+        "frames": [
+          {
+            "text": "The fisherman is untied. He walks home without looking at Ja'far.",
+            "art": "gallows",
+            "prompt": "an old fisherman walking away from a palace gate rubbing his wrists, not looking back",
+            "when": {
+              "has": [
+                "named:fisherman"
+              ]
+            },
+            "pic": "test-1",
+            "voice": "/panels/three-apples/voice/test-1.mp3"
+          },
+          {
+            "text": "Two men, and each of them asking for the one rope. 'Hang them both, then,' says the Caliph.",
+            "art": "two-men",
+            "prompt": "a young man in a blue coat and a bent old man side by side before a ruler in black who has turned half away, out of patience",
+            "pic": "test-2",
+            "voice": "/panels/three-apples/voice/test-2.mp3"
+          },
+          {
+            "text": "Only the killer knows what was in that chest. Ja'far unwraps the three things.",
+            "art": "hall",
+            "prompt": "a vizier in green kneeling to unwrap a cloth bundle on a palace floor: a length of red thread, a cut piece of carpet, a folded wool mantle",
+            "pic": "test-3",
+            "voice": "/panels/three-apples/voice/test-3.mp3"
+          }
+        ],
+        "next": "ask",
+        "clock": [
+          "Day 3 of 3",
+          "to find the killer"
+        ]
+      },
+      "ask": {
+        "kind": "search",
+        "title": "One question",
+        "art": "chest-open",
+        "prompt": "an open wooden chest under lamplight seen from above, a basket of palm leaves sewn with red thread inside it, a folded piece of carpet and a folded wool mantle beside the basket",
+        "text": "One question will tell the two men apart. What does Ja'far ask about?",
+        "hint": "Touch the thing only the killer could describe.",
+        "spots": [
+          {
+            "id": "mantle",
+            "x": 68,
+            "y": 30,
+            "w": 20,
+            "h": 40,
+            "label": "The mantle",
+            "say": "'Hers. Good wool, folded in four,' they say, almost together. Both men lived in her house.",
+            "gives": []
+          },
+          {
+            "id": "carpet",
+            "x": 45,
+            "y": 30,
+            "w": 20,
+            "h": 40,
+            "label": "The carpet",
+            "say": "'From the floor of her room,' says the old man. 'Cut with a knife,' says the young one. Both know that floor.",
+            "gives": []
+          },
+          {
+            "id": "basket",
+            "x": 12,
+            "y": 24,
+            "w": 30,
+            "h": 46,
+            "label": "The thread on the basket",
+            "say": "",
+            "gives": [],
+            "to": "proved"
+          }
+        ],
+        "clock": [
+          "Day 3 of 3",
+          "to find the killer"
+        ],
+        "voice": "/panels/three-apples/voice/ask.mp3"
+      },
+      "proved": {
+        "kind": "frames",
+        "title": "Red wool",
+        "frames": [
+          {
+            "text": "'What was the basket sewn shut with?' 'Rope,' the old man says. 'I think it was rope.'",
+            "art": "two-men",
+            "prompt": "a bent old man answering a vizier, unsure, his eyes on the floor of a palace hall",
+            "who": "oldman",
+            "pic": "proved-1",
+            "voice": "/panels/three-apples/voice/proved-1.mp3"
+          },
+          {
+            "text": "The young one does not look up. 'Red wool, from my own shop. I sewed it the way I sew a bale.'",
+            "art": "two-men",
+            "prompt": "a young man in a blue coat with his head down, speaking, an old man beside him closing his eyes",
+            "who": "merchant",
+            "pic": "proved-2",
+            "voice": "/panels/three-apples/voice/proved-2.mp3"
+          }
+        ],
+        "next": "tale",
+        "clock": [
+          "Day 3 of 3",
+          "to find the killer"
+        ]
+      },
+      "tale": {
+        "kind": "frames",
+        "title": "The husband's tale",
+        "frames": [
+          {
+            "text": "'She was my wife, and my uncle's daughter. Last month she fell ill with a fever.'",
+            "art": "sickbed",
+            "prompt": "a young woman lying ill on a low bed in a small room, a young man in a blue coat sitting beside her holding a cup",
+            "who": "merchant",
+            "pic": "tale-1",
+            "voice": "/panels/three-apples/voice/tale-1.mp3"
+          },
+          {
+            "text": "'When it broke she asked for one thing. An apple. There was not one in all Baghdad.'",
+            "art": "sickbed",
+            "prompt": "the young woman sitting up in bed, thin, smiling a little, asking for something with one open hand, her husband leaning close",
+            "who": "merchant",
+            "pic": "tale-2",
+            "voice": "/panels/three-apples/voice/tale-2.mp3"
+          },
+          {
+            "text": "'So I rode to Basra, to the Caliph's own orchard. Fifteen days. I brought her three.'",
+            "art": "basra",
+            "prompt": "a young man in a blue coat on a mule at the gate of a walled orchard, a gardener handing up three apples",
+            "who": "merchant",
+            "pic": "tale-3",
+            "voice": "/panels/three-apples/voice/tale-3.mp3"
+          },
+          {
+            "text": "'By then she did not want them. They sat on the shelf by her bed.'",
+            "art": "sickbed",
+            "prompt": "three apples in a row on a shelf above a low bed where a young woman sleeps",
+            "who": "merchant",
+            "pic": "tale-4",
+            "voice": "/panels/three-apples/voice/tale-4.mp3"
+          },
+          {
+            "text": "'Two days ago a tall slave walked past my shop, tossing an apple. I asked him where he got it.'",
+            "art": "cloth",
+            "prompt": "a tall man in clean white linen walking through a cloth market tossing an apple in one hand, a young merchant rising from his shop front",
+            "who": "merchant",
+            "pic": "tale-5",
+            "voice": "/panels/three-apples/voice/tale-5.mp3"
+          },
+          {
+            "text": "'From my lover, he said. Her fool of a husband rode all the way to Basra for it.'",
+            "art": "cloth",
+            "prompt": "a tall man in white linen laughing over his shoulder in a cloth market, holding up the apple, the young merchant gone white",
+            "who": "merchant",
+            "pic": "tale-6",
+            "voice": "/panels/three-apples/voice/tale-6.mp3"
+          },
+          {
+            "text": "'I ran home. Two apples on the shelf. I asked her where the third was. She said, *I do not know.*'",
+            "art": "sickbed",
+            "prompt": "two apples and an empty space on a shelf, a young woman in bed looking up, puzzled, at her husband in the doorway",
+            "who": "merchant",
+            "pic": "tale-7",
+            "voice": "/panels/three-apples/voice/tale-7.mp3"
+          },
+          {
+            "text": "'I did not ask her anything else.'",
+            "art": "sickbed",
+            "prompt": "an empty low bed with the blanket pulled off, two apples on the shelf above it, a knife's shadow on the wall, no people",
+            "who": "merchant",
+            "pic": "tale-8",
+            "voice": "/panels/three-apples/voice/tale-8.mp3"
+          },
+          {
+            "text": "'When I came back from the river, my son was crying on the step. He had taken the apple to play with.'",
+            "art": "door",
+            "prompt": "a small boy crying on a doorstep at dawn, a young man in a blue coat standing over him with a mule behind",
+            "who": "merchant",
+            "pic": "tale-9",
+            "voice": "/panels/three-apples/voice/tale-9.mp3"
+          },
+          {
+            "text": "'A tall slave snatched it from him. My boy told him about Basra, begging to have it back.'",
+            "art": "door",
+            "prompt": "a tall man in white linen holding an apple high out of reach of a small boy who is pulling at his sleeve, in a narrow lane",
+            "who": "merchant",
+            "pic": "tale-10",
+            "voice": "/panels/three-apples/voice/tale-10.mp3"
+          },
+          {
+            "text": "He holds out the two apples that are left. 'She never knew. Hang me.'",
+            "art": "apples",
+            "prompt": "two withered apples held out in a young man's open hands, the Caliph's name inked on each skin",
+            "pic": "tale-11",
+            "voice": "/panels/three-apples/voice/tale-11.mp3"
+          }
+        ],
+        "next": "order",
+        "clock": [
+          "Day 3 of 3",
+          "to find the killer"
+        ]
+      },
+      "order": {
+        "kind": "frames",
+        "title": "The slave",
+        "frames": [
+          {
+            "text": "The Caliph is quiet for a long time. 'I will hang no one but that slave.'",
+            "art": "hall",
+            "prompt": "a ruler in black sitting very still on a dais, a young man and an old man kneeling before him, two apples on the floor",
+            "pic": "order-1",
+            "voice": "/panels/three-apples/voice/order-1.mp3"
+          },
+          {
+            "text": "'Three more days, Ja'far. Bring him to me, or take his place.'",
+            "art": "hall",
+            "prompt": "a ruler in black pointing at his vizier without looking at him",
+            "pic": "order-2",
+            "voice": "/panels/three-apples/voice/order-2.mp3"
+          }
+        ],
+        "next": "clue1",
+        "clock": [
+          "3 days",
+          "to find the slave, or hang"
+        ]
+      },
+      "clue1": {
+        "kind": "frames",
+        "title": "A tall slave",
+        "frames": [
+          {
+            "text": "Baghdad is full of tall slaves. Ja'far starts with the one person who saw the right one.",
+            "art": "door",
+            "prompt": "a vizier in green crouching to talk to a small boy who sits on a doorstep with nothing in his hands",
+            "pic": "clue1-1",
+            "voice": "/panels/three-apples/voice/clue1-1.mp3"
+          },
+          {
+            "text": "'He laughed when I cried,' the boy says. 'He had a green sprig behind his ear.'",
+            "art": "door",
+            "prompt": "a small boy on a doorstep touching his own ear to show where the sprig was",
+            "who": "boy",
+            "pic": "clue1-2",
+            "voice": "/panels/three-apples/voice/clue1-2.mp3"
+          }
+        ],
+        "next": "clue2",
+        "clock": [
+          "Day 1 of 3",
+          "to find the slave"
+        ]
+      },
+      "clue2": {
+        "kind": "frames",
+        "title": "The fruit-sellers' row",
+        "frames": [
+          {
+            "text": "The fruit-seller remembers him too. 'I offered two coins for his apple. He said he had a softer buyer at home.'",
+            "art": "fruit",
+            "prompt": "a fruit-seller at his fruit stall building a pyramid of quinces, turning a withered apple over in his fingers, a vizier waiting",
+            "who": "fruitseller",
+            "pic": "clue2-1",
+            "voice": "/panels/three-apples/voice/clue2-1.mp3"
+          }
+        ],
+        "next": "clue3",
+        "clock": [
+          "Day 2 of 3",
+          "to find the slave"
+        ]
+      },
+      "clue3": {
+        "kind": "frames",
+        "title": "The cloth market",
+        "frames": [
+          {
+            "text": "'Clean linen,' says the thread-seller. 'A great house dresses that one. All he ever carries is a cloak.'",
+            "art": "cloth",
+            "prompt": "the thread-seller at her thread stall describing someone tall with her hand held high, a vizier listening",
+            "pic": "clue3-1",
+            "voice": "/panels/three-apples/voice/clue3-1.mp3"
+          },
+          {
+            "text": "Out of days, Ja'far goes home. His servant Rayhan takes his cloak at the gate, as he has for twenty years.",
+            "art": "court",
+            "prompt": "the gate of a rich house at evening, a tall servant in clean white linen taking a green cloak from a tired vizier",
+            "pic": "clue3-2",
+            "voice": "/panels/three-apples/voice/clue3-2.mp3"
+          }
+        ],
+        "next": "yard",
+        "clock": [
+          "Day 3 of 3",
+          "to find the slave"
+        ]
+      },
+      "yard": {
+        "kind": "search",
+        "title": "Ja'far's house",
+        "art": "court",
+        "prompt": "courtyard of a rich house in old Baghdad with a fountain and an arcade, a small girl sitting on the rim of the fountain, a tall servant in white linen with a sprig of basil behind his ear holding a cloak, a clay pot of basil beside a kitchen door",
+        "text": "His own courtyard. His daughter at the fountain. Rayhan holding the cloak. A pot of basil by the kitchen door. Who is the tall slave?",
+        "hint": "Touch the one Ja'far has to name.",
+        "pins": true,
+        "spots": [
+          {
+            "id": "basilpot",
+            "x": 84,
+            "y": 53,
+            "w": 10,
+            "h": 10,
+            "label": "The pot of basil",
+            "say": "Green basil. Anyone in the house may pick it. One stem was pinched off this morning.",
+            "gives": []
+          },
+          {
+            "id": "daughter",
+            "x": 64,
+            "y": 55,
+            "w": 10,
+            "h": 10,
+            "label": "His daughter",
+            "say": "'Look what I bought!' A withered apple, with the Caliph's name inked on the skin. 'Rayhan sold it to me. Two dinars.'",
+            "gives": []
+          },
+          {
+            "id": "rayhan",
+            "x": 17,
+            "y": 45,
+            "w": 10,
+            "h": 10,
+            "label": "Rayhan",
+            "say": "",
+            "gives": [],
+            "to": "rayhan"
+          }
+        ],
+        "clock": [
+          "Day 3 of 3",
+          "to find the slave"
+        ],
+        "voice": "/panels/three-apples/voice/yard.mp3"
+      },
+      "rayhan": {
+        "kind": "frames",
+        "title": "His own house",
+        "frames": [
+          {
+            "text": "Rayhan sees his master looking at the sprig behind his ear, and sits down on the ground.",
+            "art": "court",
+            "prompt": "a tall servant in white linen sitting down on the paving of a courtyard, a sprig of basil behind his ear, a vizier standing over him",
+            "pic": "rayhan-1",
+            "voice": "/panels/three-apples/voice/rayhan-1.mp3"
+          },
+          {
+            "text": "'I took it from a child, master. The rest I made up, for a man who asked. It was something to say.'",
+            "art": "court",
+            "prompt": "the tall servant on the ground with his head down, a withered apple lying between him and the vizier",
+            "who": "rayhan",
+            "pic": "rayhan-2",
+            "voice": "/panels/three-apples/voice/rayhan-2.mp3"
+          },
+          {
+            "text": "He was raised in this house. The Caliph wants him by tonight, or Ja'far in his place.",
+            "art": "court",
+            "prompt": "a vizier looking down at a servant he has known all his life, a small girl watching from the fountain",
+            "pic": "rayhan-3",
+            "voice": "/panels/three-apples/voice/rayhan-3.mp3"
+          }
+        ],
+        "options": [
+          {
+            "label": "Take him to the Caliph",
+            "to": "bring"
+          },
+          {
+            "label": "Send him out of Baghdad tonight",
+            "to": "hid"
+          }
+        ],
+        "clock": [
+          "Day 3 of 3",
+          "to find the slave"
+        ]
+      },
+      "hid": {
+        "kind": "frames",
+        "title": "The road south",
+        "frames": [
+          {
+            "text": "Ja'far gives him a purse and the road south. His daughter asks who will carry the cloak now.",
+            "art": "court",
+            "prompt": "a tall servant slipping out of a house gate at night with a small bundle, a vizier holding the gate",
+            "pic": "hid-1",
+            "voice": "/panels/three-apples/voice/hid-1.mp3"
+          },
+          {
+            "text": "Next day he tells the Caliph he has found no slave. The Caliph does not shout. He nods to the swordsman.",
+            "art": "hall",
+            "prompt": "a ruler in black nodding once toward a very tall guard, a vizier standing alone before him",
+            "pic": "hid-2",
+            "voice": "/panels/three-apples/voice/hid-2.mp3"
+          },
+          {
+            "text": "The rope is on Ja'far's neck when a tall man shoves through the crowd, dusty to the knees, basil behind his ear.",
+            "art": "gallows",
+            "prompt": "a vizier in green standing under a rope at a palace gate, a tall dusty man pushing through the crowd toward him",
+            "pic": "hid-3",
+            "voice": "/panels/three-apples/voice/hid-3.mp3"
+          },
+          {
+            "text": "'It was me. I took the apple. I told the lie.'",
+            "art": "gallows",
+            "prompt": "a tall man in dusty white linen on his knees before the palace gate, a dry sprig behind his ear",
+            "who": "rayhan",
+            "pic": "hid-4",
+            "voice": "/panels/three-apples/voice/hid-4.mp3"
+          },
+          {
+            "text": "The Caliph looks at the husband, the old man and the slave. 'Is there *anyone* in Baghdad who does not want my rope?'",
+            "art": "gallows",
+            "prompt": "a ruler in black on a gate tower looking down at three men and a rope, one hand raised in disbelief",
+            "pic": "hid-5",
+            "voice": "/panels/three-apples/voice/hid-5.mp3"
+          },
+          {
+            "text": "He has the rope taken down and goes in to sleep. Rayhan carries the cloak home, three steps behind his master.",
+            "art": "court",
+            "prompt": "a vizier walking home at dawn, a tall servant three steps behind him carrying a green cloak",
+            "pic": "hid-6",
+            "voice": "/panels/three-apples/voice/hid-6.mp3"
+          }
+        ],
+        "end": "Three men for one rope",
+        "clock": [
+          "The last day",
+          ""
+        ]
+      },
+      "bring": {
+        "kind": "frames",
+        "title": "To the palace",
+        "frames": [
+          {
+            "text": "Ja'far walks his own servant to the palace, a hand on his shoulder and the third apple in his sleeve.",
+            "art": "hall",
+            "prompt": "a vizier in green leading a tall servant in white linen into a palace hall, one hand on the man's shoulder",
+            "pic": "bring-1",
+            "voice": "/panels/three-apples/voice/bring-1.mp3"
+          },
+          {
+            "text": "The Caliph looks from one to the other and laughs once, with no joy in it. 'Your *own* house, Ja'far. All this time.'",
+            "art": "hall",
+            "prompt": "a ruler in black looking from a kneeling servant to a vizier, laughing without smiling",
+            "pic": "bring-2",
+            "voice": "/panels/three-apples/voice/bring-2.mp3"
+          }
+        ],
+        "next": "judge",
+        "clock": [
+          "Day 3 of 3",
+          "to find the slave"
+        ]
+      },
+      "judge": {
+        "kind": "frames",
+        "title": "Where the weight lies",
+        "frames": [
+          {
+            "text": "The two apples are set on the floor. The husband, the old man and the slave stand along the wall.",
+            "art": "apples",
+            "prompt": "two withered apples on a palace floor, three men standing along the wall behind them: a young man in blue, a bent old man, a tall servant in white",
+            "pic": "judge-1",
+            "voice": "/panels/three-apples/voice/judge-1.mp3"
+          },
+          {
+            "text": "'A woman is dead, and three men say it was their doing. You are my vizier. Where does the weight lie?'",
+            "art": "hall",
+            "prompt": "a ruler in black leaning forward on his dais toward a vizier who stands alone in the middle of the hall",
+            "pic": "judge-2",
+            "voice": "/panels/three-apples/voice/judge-2.mp3"
+          }
+        ],
+        "options": [
+          {
+            "label": "On the hand that struck",
+            "to": "endhand"
+          },
+          {
+            "label": "On the tongue that lied",
+            "to": "endtongue"
+          },
+          {
+            "label": "On the haste that asked once",
+            "to": "endhaste"
+          }
+        ],
+        "clock": [
+          "The last day",
+          ""
+        ]
+      },
+      "endhand": {
+        "kind": "frames",
+        "title": "Her father's word",
+        "frames": [
+          {
+            "text": "'The hand,' Ja'far says. 'Then her blood belongs to her father,' says the Caliph. 'Old man, his life is yours.'",
+            "art": "hall",
+            "prompt": "a ruler in black pointing from a young man to a bent old man in a palace hall",
+            "pic": "endhand-1",
+            "voice": "/panels/three-apples/voice/endhand-1.mp3"
+          },
+          {
+            "text": "The old man has already tried to die for this boy. 'I have three grandsons,' he says. 'Someone has to feed them.'",
+            "art": "two-men",
+            "prompt": "a bent old man looking for a long time at a young man who cannot look back",
+            "pic": "endhand-2",
+            "voice": "/panels/three-apples/voice/endhand-2.mp3"
+          },
+          {
+            "text": "So the husband lives, and opens his shop each morning. Nobody in the market hears him bargain.",
+            "art": "cloth",
+            "prompt": "a young merchant sitting silent at the front of his cloth shop, customers passing",
+            "pic": "endhand-3",
+            "voice": "/panels/three-apples/voice/endhand-3.mp3"
+          },
+          {
+            "text": "The two apples go back on the shelf in the Lane of the Well. Nobody in that house will move them.",
+            "art": "apples",
+            "prompt": "two withered apples on a shelf beside a stripped bed in a small house",
+            "when": {
+              "not": [
+                "hasty"
+              ]
+            },
+            "pic": "endhand-4",
+            "voice": "/panels/three-apples/voice/endhand-4.mp3"
+          },
+          {
+            "text": "Ja'far, who gave a name before he knew, asks for one of the apples. He keeps it where he can see it.",
+            "art": "apples",
+            "prompt": "one withered apple alone on a shelf in a rich house",
+            "when": {
+              "has": [
+                "hasty"
+              ]
+            },
+            "pic": "endhand-5",
+            "voice": "/panels/three-apples/voice/endhand-5.mp3"
+          }
+        ],
+        "end": "Judged by her father",
+        "clock": [
+          "The last day",
+          ""
+        ]
+      },
+      "endtongue": {
+        "kind": "frames",
+        "title": "A story for a life",
+        "frames": [
+          {
+            "text": "'The tongue,' Ja'far says. 'Then the slave hangs,' says the Caliph. Rayhan makes no sound.",
+            "art": "hall",
+            "prompt": "a tall servant in white linen kneeling very still in a palace hall, a ruler in black above him",
+            "pic": "endtongue-1",
+            "voice": "/panels/three-apples/voice/endtongue-1.mp3"
+          },
+          {
+            "text": "Ja'far kneels. 'I know a stranger tale than this one. If it is stranger, give me his life for it.'",
+            "art": "hall",
+            "prompt": "a vizier kneeling before a ruler on a dais, one hand raised as he begins to speak",
+            "pic": "endtongue-2",
+            "voice": "/panels/three-apples/voice/endtongue-2.mp3"
+          },
+          {
+            "text": "The Caliph cannot sleep at night, and he has never refused a story. 'Tell it.'",
+            "art": "hall",
+            "prompt": "a ruler leaning back on his cushions, interested, a lamp being lit beside him",
+            "pic": "endtongue-3",
+            "voice": "/panels/three-apples/voice/endtongue-3.mp3"
+          },
+          {
+            "text": "Ja'far tells it until the lamps burn low. Rayhan walks home behind his master.",
+            "art": "hall",
+            "prompt": "a vizier telling a story late at night to a ruler, a scribe writing, a tall servant waiting by the door",
+            "pic": "endtongue-4",
+            "voice": "/panels/three-apples/voice/endtongue-4.mp3"
+          }
+        ],
+        "end": "As the old tale ends",
+        "clock": [
+          "The last day",
+          ""
+        ]
+      },
+      "endhaste": {
+        "kind": "frames",
+        "title": "The second question",
+        "frames": [
+          {
+            "text": "'The haste,' Ja'far says. 'He asked her once.' Nobody in the hall breathes.",
+            "art": "hall",
+            "prompt": "a vizier standing straight before a ruler in black, courtiers frozen along the walls",
+            "pic": "endhaste-1",
+            "voice": "/panels/three-apples/voice/endhaste-1.mp3"
+          },
+          {
+            "text": "'She said, I do not know,' says the Caliph slowly. 'And what did *I* say to you, Ja'far, that first night?'",
+            "art": "hall",
+            "prompt": "a ruler in black speaking slowly, looking at a young man in a blue coat, then at his vizier",
+            "pic": "endhaste-2",
+            "voice": "/panels/three-apples/voice/endhaste-2.mp3"
+          },
+          {
+            "text": "He hangs no one. The husband goes home to his sons. Rayhan is sent to carry water in the Lane of the Well.",
+            "art": "door",
+            "prompt": "a tall man in plain clothes carrying two water jars down a narrow lane, a small boy watching from a doorstep",
+            "pic": "endhaste-3",
+            "voice": "/panels/three-apples/voice/endhaste-3.mp3"
+          },
+          {
+            "text": "After that the Caliph keeps one rule: no sentence of death on the day of the anger. A scribe writes it over the door.",
+            "art": "hall",
+            "prompt": "a scribe on a ladder painting a line of writing above the door of a palace hall",
+            "when": {
+              "not": [
+                "hasty"
+              ]
+            },
+            "pic": "endhaste-4",
+            "voice": "/panels/three-apples/voice/endhaste-4.mp3"
+          },
+          {
+            "text": "After that the Caliph keeps one rule: no sentence of death on the day of the anger. Ja'far, who gave a name too early himself, writes it down.",
+            "art": "hall",
+            "prompt": "a vizier writing a decree at the foot of a dais, a ruler watching",
+            "when": {
+              "has": [
+                "hasty"
+              ]
+            },
+            "pic": "endhaste-5",
+            "voice": "/panels/three-apples/voice/endhaste-5.mp3"
+          }
+        ],
+        "end": "Nobody hangs",
+        "clock": [
+          "The last day",
+          ""
+        ]
+      }
+    },
+    "numbers": {
+      "order": [
+        "night",
+        "chest",
+        "body",
+        "decree",
+        "stairs",
+        "bridge",
+        "named",
+        "cloth",
+        "test",
+        "lane",
+        "ask",
+        "threshold",
+        "proved",
+        "seized",
+        "oldstand",
+        "tale",
+        "order",
+        "clue1",
+        "clue2",
+        "clue3",
+        "yard",
+        "rayhan",
+        "bring",
+        "hid",
+        "judge",
+        "endhand",
+        "endtongue",
+        "endhaste"
+      ],
+      "scenes": {
+        "night": 1,
+        "chest": 2,
+        "body": 3,
+        "decree": 4,
+        "stairs": 5,
+        "bridge": 6,
+        "named": 7,
+        "cloth": 8,
+        "test": 9,
+        "lane": 10,
+        "ask": 11,
+        "threshold": 12,
+        "proved": 13,
+        "seized": 14,
+        "oldstand": 15,
+        "tale": 16,
+        "order": 17,
+        "clue1": 18,
+        "clue2": 19,
+        "clue3": 20,
+        "yard": 21,
+        "rayhan": 22,
+        "bring": 23,
+        "hid": 24,
+        "judge": 25,
+        "endhand": 26,
+        "endtongue": 27,
+        "endhaste": 28
+      },
+      "pictures": {
+        "night-1": 1,
+        "night-2": 2,
+        "night-3": 3,
+        "night-4": 4,
+        "chest": 5,
+        "body-1": 6,
+        "body-2": 7,
+        "decree-1": 8,
+        "decree-2": 9,
+        "decree-3": 10,
+        "stairs-1": 11,
+        "stairs-2": 12,
+        "stairs-3": 13,
+        "bridge-1": 14,
+        "bridge-2": 15,
+        "named-1": 16,
+        "named-2": 17,
+        "named-3": 18,
+        "named-4": 19,
+        "cloth-1": 20,
+        "cloth-2": 21,
+        "cloth-3": 22,
+        "test-1": 23,
+        "test-2": 24,
+        "test-3": 25,
+        "lane-1": 26,
+        "lane-2": 27,
+        "lane-3": 28,
+        "threshold-1": 29,
+        "threshold-2": 30,
+        "proved-1": 31,
+        "proved-2": 32,
+        "seized-1": 33,
+        "seized-2": 34,
+        "seized-3": 35,
+        "oldstand-1": 36,
+        "oldstand-2": 37,
+        "oldstand-3": 38,
+        "tale-1": 39,
+        "tale-2": 40,
+        "tale-3": 41,
+        "tale-4": 42,
+        "tale-5": 43,
+        "tale-6": 44,
+        "tale-7": 45,
+        "tale-8": 46,
+        "tale-9": 47,
+        "tale-10": 48,
+        "tale-11": 49,
+        "order-1": 50,
+        "order-2": 51,
+        "clue1-1": 52,
+        "clue1-2": 53,
+        "clue2-1": 54,
+        "clue3-1": 55,
+        "clue3-2": 56,
+        "yard": 57,
+        "rayhan-1": 58,
+        "rayhan-2": 59,
+        "rayhan-3": 60,
+        "bring-1": 61,
+        "bring-2": 62,
+        "hid-1": 63,
+        "hid-2": 64,
+        "hid-3": 65,
+        "hid-4": 66,
+        "hid-5": 67,
+        "hid-6": 68,
+        "judge-1": 69,
+        "judge-2": 70,
+        "endhand-1": 71,
+        "endhand-2": 72,
+        "endhand-3": 73,
+        "endhand-4": 74,
+        "endhand-5": 75,
+        "endtongue-1": 76,
+        "endtongue-2": 77,
+        "endtongue-3": 78,
+        "endtongue-4": 79,
+        "endhaste-1": 80,
+        "endhaste-2": 81,
+        "endhaste-3": 82,
+        "endhaste-4": 83,
+        "endhaste-5": 84,
+        "ask": 5
+      }
+    },
+    "pictures": {
+      "river-night": {
+        "src": "/panels/three-apples/river.webp"
+      },
+      "net": {
+        "src": "/panels/three-apples/river.webp",
+        "zoom": [
+          62,
+          92,
+          2.3
+        ]
+      },
+      "chest-open": {
+        "src": "/panels/three-apples/painted/chest.webp",
+        "shapes": {
+          "chest": [
+            [
+              17,
+              13
+            ],
+            [
+              88,
+              13
+            ],
+            [
+              84,
+              24
+            ],
+            [
+              21,
+              24
+            ]
+          ],
+          "basket": [
+            [
+              29.5,
+              29.6
+            ],
+            [
+              25.2,
+              30.4
+            ],
+            [
+              20.4,
+              34.6
+            ],
+            [
+              17,
+              41.4
+            ],
+            [
+              15.8,
+              46.1
+            ],
+            [
+              15.2,
+              51.7
+            ],
+            [
+              15.5,
+              59.6
+            ],
+            [
+              18.1,
+              69.4
+            ],
+            [
+              20.2,
+              73.7
+            ],
+            [
+              24.8,
+              78.6
+            ],
+            [
+              28.7,
+              79.6
+            ],
+            [
+              31.9,
+              79.2
+            ],
+            [
+              34.8,
+              77.8
+            ],
+            [
+              38.6,
+              73.2
+            ],
+            [
+              41.5,
+              66.1
+            ],
+            [
+              42.6,
+              61.3
+            ],
+            [
+              43,
+              56.1
+            ],
+            [
+              42.2,
+              46.3
+            ],
+            [
+              39.7,
+              37.7
+            ],
+            [
+              35.2,
+              32.1
+            ],
+            [
+              33.1,
+              30.4
+            ]
+          ],
+          "carpet": [
+            [
+              46.2,
+              32.1
+            ],
+            [
+              45.4,
+              33.6
+            ],
+            [
+              45.2,
+              36.3
+            ],
+            [
+              45.1,
+              74.3
+            ],
+            [
+              45.6,
+              78
+            ],
+            [
+              46.3,
+              78.9
+            ],
+            [
+              48.4,
+              79.4
+            ],
+            [
+              60.4,
+              79.7
+            ],
+            [
+              61.8,
+              79.4
+            ],
+            [
+              63.5,
+              77.7
+            ],
+            [
+              63.9,
+              72.4
+            ],
+            [
+              63.6,
+              55
+            ],
+            [
+              63.9,
+              36.3
+            ],
+            [
+              62.9,
+              34.3
+            ],
+            [
+              62.6,
+              32.4
+            ],
+            [
+              60.5,
+              31.2
+            ],
+            [
+              54.4,
+              31.8
+            ],
+            [
+              48.6,
+              31.1
+            ]
+          ],
+          "mantle": [
+            [
+              67.2,
+              32.2
+            ],
+            [
+              65.4,
+              38.2
+            ],
+            [
+              65.7,
+              70.4
+            ],
+            [
+              66.1,
+              77.4
+            ],
+            [
+              68.1,
+              78.8
+            ],
+            [
+              74.4,
+              78.3
+            ],
+            [
+              79.7,
+              79
+            ],
+            [
+              81.9,
+              78.4
+            ],
+            [
+              82.4,
+              76.6
+            ],
+            [
+              83.4,
+              75.1
+            ],
+            [
+              83.8,
+              72.3
+            ],
+            [
+              82.9,
+              53.9
+            ],
+            [
+              83.4,
+              41.6
+            ],
+            [
+              83.2,
+              36.3
+            ],
+            [
+              82.4,
+              35.7
+            ],
+            [
+              81.8,
+              32.3
+            ],
+            [
+              80.2,
+              31.7
+            ],
+            [
+              69,
+              31.6
+            ]
+          ],
+          "her": [
+            [
+              29.5,
+              29.6
+            ],
+            [
+              25.2,
+              30.4
+            ],
+            [
+              20.4,
+              34.6
+            ],
+            [
+              17,
+              41.4
+            ],
+            [
+              15.8,
+              46.1
+            ],
+            [
+              15.2,
+              51.7
+            ],
+            [
+              15.5,
+              59.6
+            ],
+            [
+              18.1,
+              69.4
+            ],
+            [
+              20.2,
+              73.7
+            ],
+            [
+              24.8,
+              78.6
+            ],
+            [
+              28.7,
+              79.6
+            ],
+            [
+              31.9,
+              79.2
+            ],
+            [
+              34.8,
+              77.8
+            ],
+            [
+              38.6,
+              73.2
+            ],
+            [
+              41.5,
+              66.1
+            ],
+            [
+              42.6,
+              61.3
+            ],
+            [
+              43,
+              56.1
+            ],
+            [
+              42.2,
+              46.3
+            ],
+            [
+              39.7,
+              37.7
+            ],
+            [
+              35.2,
+              32.1
+            ],
+            [
+              33.1,
+              30.4
+            ]
+          ],
+          "lid": [
+            [
+              4,
+              0
+            ],
+            [
+              96,
+              0
+            ],
+            [
+              96,
+              11.5
+            ],
+            [
+              4,
+              11.5
+            ]
+          ]
+        }
+      },
+      "bridge": {
+        "src": "/panels/three-apples/bridge.webp",
+        "shapes": {
+          "keeper": [
+            [
+              36.2,
+              14
+            ],
+            [
+              33.8,
+              19.1
+            ],
+            [
+              34.3,
+              27.2
+            ],
+            [
+              29.8,
+              33.8
+            ],
+            [
+              28.1,
+              41.1
+            ],
+            [
+              27.7,
+              67.9
+            ],
+            [
+              29.1,
+              71.6
+            ],
+            [
+              29.7,
+              81.8
+            ],
+            [
+              32,
+              87.6
+            ],
+            [
+              35,
+              87.8
+            ],
+            [
+              37.6,
+              93.1
+            ],
+            [
+              37.5,
+              99.9
+            ],
+            [
+              41.6,
+              99.9
+            ],
+            [
+              40.4,
+              94.6
+            ],
+            [
+              41.4,
+              87
+            ],
+            [
+              43.8,
+              86.9
+            ],
+            [
+              44.3,
+              88.8
+            ],
+            [
+              47.2,
+              85.6
+            ],
+            [
+              48.2,
+              86.4
+            ],
+            [
+              47.8,
+              93.3
+            ],
+            [
+              54.4,
+              96.2
+            ],
+            [
+              54.5,
+              92.8
+            ],
+            [
+              50.6,
+              88.2
+            ],
+            [
+              51.8,
+              82
+            ],
+            [
+              53.9,
+              77.4
+            ],
+            [
+              52.7,
+              64.8
+            ],
+            [
+              51.7,
+              61.4
+            ],
+            [
+              50.2,
+              60.1
+            ],
+            [
+              50.2,
+              58.4
+            ],
+            [
+              52.2,
+              56.6
+            ],
+            [
+              52.2,
+              54.1
+            ],
+            [
+              51.2,
+              52.1
+            ],
+            [
+              47.9,
+              53.9
+            ],
+            [
+              43.1,
+              33.8
+            ],
+            [
+              40.8,
+              30.4
+            ],
+            [
+              41.9,
+              17
+            ],
+            [
+              40.3,
+              14.2
+            ]
+          ]
+        },
+        "mouths": {
+          "keeper": [
+            38.7,
+            27.5,
+            2.2
+          ]
+        }
+      },
+      "fruit": {
+        "src": "/panels/three-apples/fruit.webp",
+        "shapes": {
+          "fruitseller": [
+            [
+              33.7,
+              3.1
+            ],
+            [
+              29.6,
+              2.2
+            ],
+            [
+              25.8,
+              6.8
+            ],
+            [
+              24.8,
+              10.6
+            ],
+            [
+              25.5,
+              18.4
+            ],
+            [
+              19.8,
+              27.7
+            ],
+            [
+              18,
+              33.8
+            ],
+            [
+              17.4,
+              42.2
+            ],
+            [
+              18.1,
+              58.7
+            ],
+            [
+              16.4,
+              66.3
+            ],
+            [
+              14.8,
+              95.4
+            ],
+            [
+              16.1,
+              99.9
+            ],
+            [
+              23.6,
+              99.9
+            ],
+            [
+              23.7,
+              94.8
+            ],
+            [
+              22,
+              92
+            ],
+            [
+              21.9,
+              89.1
+            ],
+            [
+              32.8,
+              81.8
+            ],
+            [
+              32.2,
+              69.7
+            ],
+            [
+              34.6,
+              67.7
+            ],
+            [
+              35.6,
+              64
+            ],
+            [
+              38.3,
+              60.7
+            ],
+            [
+              38.8,
+              55.6
+            ],
+            [
+              44.8,
+              54.9
+            ],
+            [
+              46.6,
+              51
+            ],
+            [
+              45.4,
+              47.3
+            ],
+            [
+              45.8,
+              44.7
+            ],
+            [
+              48.3,
+              47.4
+            ],
+            [
+              48.6,
+              51.2
+            ],
+            [
+              49.9,
+              49.4
+            ],
+            [
+              49.6,
+              45
+            ],
+            [
+              48.2,
+              42.3
+            ],
+            [
+              44.2,
+              43
+            ],
+            [
+              40.6,
+              37.2
+            ],
+            [
+              37.1,
+              28
+            ],
+            [
+              34.2,
+              25.1
+            ],
+            [
+              36.6,
+              9.2
+            ],
+            [
+              35.9,
+              6
+            ]
+          ]
+        },
+        "mouths": {
+          "fruitseller": [
+            32.55,
+            22.1,
+            2.8
+          ]
+        }
+      },
+      "door": {
+        "src": "/panels/three-apples/lane.webp",
+        "shapes": {
+          "oldman": [
+            [
+              48.5,
+              12.2
+            ],
+            [
+              47.4,
+              12.8
+            ],
+            [
+              46.3,
+              14.9
+            ],
+            [
+              46.1,
+              17.8
+            ],
+            [
+              46.9,
+              19.9
+            ],
+            [
+              47.1,
+              23.1
+            ],
+            [
+              44.6,
+              28.6
+            ],
+            [
+              43.4,
+              33.3
+            ],
+            [
+              43.2,
+              42
+            ],
+            [
+              44.2,
+              46.4
+            ],
+            [
+              43.6,
+              52.1
+            ],
+            [
+              44.2,
+              56.7
+            ],
+            [
+              43.8,
+              69
+            ],
+            [
+              44.6,
+              73.9
+            ],
+            [
+              46.2,
+              76
+            ],
+            [
+              46.1,
+              78.1
+            ],
+            [
+              44.4,
+              80.1
+            ],
+            [
+              44.3,
+              81.6
+            ],
+            [
+              45.1,
+              82.2
+            ],
+            [
+              47.4,
+              81.6
+            ],
+            [
+              48.9,
+              80.1
+            ],
+            [
+              49,
+              76.4
+            ],
+            [
+              50.7,
+              76.6
+            ],
+            [
+              50.6,
+              82.9
+            ],
+            [
+              52.2,
+              83.8
+            ],
+            [
+              53.1,
+              82.7
+            ],
+            [
+              52.7,
+              76.6
+            ],
+            [
+              54.5,
+              74.4
+            ],
+            [
+              55.2,
+              69.2
+            ],
+            [
+              54.8,
+              56.1
+            ],
+            [
+              55.3,
+              50.8
+            ],
+            [
+              54.9,
+              43.2
+            ],
+            [
+              55.9,
+              34.1
+            ],
+            [
+              54.1,
+              25.8
+            ],
+            [
+              51.2,
+              21.9
+            ],
+            [
+              52,
+              17.1
+            ],
+            [
+              51.5,
+              14.2
+            ],
+            [
+              50.2,
+              12.6
+            ]
+          ],
+          "boy": [
+            [
+              19.2,
+              42
+            ],
+            [
+              18.1,
+              43.4
+            ],
+            [
+              17.4,
+              46
+            ],
+            [
+              17.9,
+              51.4
+            ],
+            [
+              15.2,
+              60.3
+            ],
+            [
+              15,
+              67.7
+            ],
+            [
+              15.5,
+              69.8
+            ],
+            [
+              15.6,
+              74.6
+            ],
+            [
+              18.6,
+              79.4
+            ],
+            [
+              18.6,
+              84.2
+            ],
+            [
+              18,
+              85
+            ],
+            [
+              18,
+              86.6
+            ],
+            [
+              19.3,
+              87.6
+            ],
+            [
+              19.5,
+              90.1
+            ],
+            [
+              22.3,
+              90
+            ],
+            [
+              23.1,
+              94
+            ],
+            [
+              24.4,
+              95.2
+            ],
+            [
+              25.4,
+              95.1
+            ],
+            [
+              26.3,
+              94
+            ],
+            [
+              24.2,
+              89.4
+            ],
+            [
+              23.5,
+              82.9
+            ],
+            [
+              26.3,
+              83.3
+            ],
+            [
+              25.9,
+              87.8
+            ],
+            [
+              26.4,
+              89.9
+            ],
+            [
+              27.5,
+              91.2
+            ],
+            [
+              29.8,
+              91.9
+            ],
+            [
+              30.4,
+              91.2
+            ],
+            [
+              30.2,
+              89.9
+            ],
+            [
+              27.8,
+              86.9
+            ],
+            [
+              28.1,
+              82.2
+            ],
+            [
+              29.6,
+              79.3
+            ],
+            [
+              28.9,
+              72.1
+            ],
+            [
+              26.1,
+              68.9
+            ],
+            [
+              23.8,
+              57.4
+            ],
+            [
+              22.2,
+              54.1
+            ],
+            [
+              23.2,
+              47.1
+            ],
+            [
+              23.1,
+              44.8
+            ],
+            [
+              21.5,
+              42
+            ]
+          ],
+          "door": [
+            [
+              37.7,
+              0
+            ],
+            [
+              37.6,
+              0.9
+            ],
+            [
+              30.9,
+              5.6
+            ],
+            [
+              30.2,
+              6.7
+            ],
+            [
+              30.1,
+              56.6
+            ],
+            [
+              30.6,
+              62.1
+            ],
+            [
+              37.1,
+              65.3
+            ],
+            [
+              40.8,
+              65.6
+            ],
+            [
+              40.8,
+              56.6
+            ],
+            [
+              40.3,
+              56.2
+            ],
+            [
+              40,
+              45.8
+            ],
+            [
+              40.8,
+              45.4
+            ],
+            [
+              40.8,
+              42.7
+            ],
+            [
+              40.1,
+              42.6
+            ],
+            [
+              40,
+              6.7
+            ],
+            [
+              40.5,
+              0
+            ]
+          ]
+        },
+        "mouths": {
+          "oldman": [
+            48.66,
+            22.3,
+            1.25
+          ],
+          "boy": [
+            20.84,
+            52.1,
+            0.95
+          ]
+        }
+      },
+      "open-1": {
+        "src": "/panels/three-apples/open-1.webp"
+      },
+      "open-2": {
+        "src": "/panels/three-apples/open-2.webp"
+      },
+      "open-3": {
+        "src": "/panels/three-apples/open-3.webp"
+      },
+      "open-4": {
+        "src": "/panels/three-apples/open-4.webp"
+      },
+      "map": {
+        "src": "/panels/three-apples/map.webp",
+        "shapes": {
+          "bridge": [
+            [
+              43,
+              45
+            ],
+            [
+              47,
+              40
+            ],
+            [
+              56,
+              37
+            ],
+            [
+              63,
+              35
+            ],
+            [
+              68,
+              36
+            ],
+            [
+              68,
+              40
+            ],
+            [
+              66,
+              44
+            ],
+            [
+              60,
+              48
+            ],
+            [
+              52,
+              52
+            ],
+            [
+              47,
+              51
+            ],
+            [
+              43,
+              49
+            ]
+          ],
+          "stairs": [
+            [
+              72.5,
+              49
+            ],
+            [
+              80,
+              43.5
+            ],
+            [
+              92,
+              55
+            ],
+            [
+              88,
+              60
+            ],
+            [
+              86,
+              66
+            ],
+            [
+              83,
+              64
+            ],
+            [
+              80,
+              62
+            ],
+            [
+              76,
+              63
+            ],
+            [
+              73,
+              60
+            ],
+            [
+              73,
+              53
+            ]
+          ],
+          "cloth": [
+            [
+              6,
+              75
+            ],
+            [
+              29,
+              61
+            ],
+            [
+              36,
+              66
+            ],
+            [
+              35,
+              79
+            ],
+            [
+              22,
+              90
+            ],
+            [
+              12,
+              96
+            ],
+            [
+              5,
+              90
+            ]
+          ],
+          "fruit": [
+            [
+              39,
+              79
+            ],
+            [
+              41,
+              71
+            ],
+            [
+              51,
+              71
+            ],
+            [
+              60,
+              75
+            ],
+            [
+              67,
+              80
+            ],
+            [
+              68,
+              96
+            ],
+            [
+              60,
+              99
+            ],
+            [
+              52,
+              96
+            ],
+            [
+              44,
+              90
+            ],
+            [
+              39,
+              86
+            ]
+          ],
+          "lane": [
+            [
+              0,
+              29
+            ],
+            [
+              7,
+              28
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              21,
+              58
+            ],
+            [
+              13,
+              62
+            ],
+            [
+              9,
+              63
+            ],
+            [
+              7,
+              69
+            ],
+            [
+              0,
+              70
+            ]
+          ],
+          "home": [
+            [
+              71,
+              19
+            ],
+            [
+              86,
+              8
+            ],
+            [
+              98,
+              17
+            ],
+            [
+              98,
+              33
+            ],
+            [
+              88,
+              37
+            ],
+            [
+              78,
+              30
+            ],
+            [
+              71,
+              23
+            ]
+          ],
+          "cloth2": [
+            [
+              6,
+              75
+            ],
+            [
+              29,
+              61
+            ],
+            [
+              36,
+              66
+            ],
+            [
+              35,
+              79
+            ],
+            [
+              22,
+              90
+            ],
+            [
+              12,
+              96
+            ],
+            [
+              5,
+              90
+            ]
+          ],
+          "lane2": [
+            [
+              0,
+              29
+            ],
+            [
+              7,
+              28
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              21,
+              58
+            ],
+            [
+              13,
+              62
+            ],
+            [
+              9,
+              63
+            ],
+            [
+              7,
+              69
+            ],
+            [
+              0,
+              70
+            ]
+          ],
+          "yard": [
+            [
+              71,
+              19
+            ],
+            [
+              86,
+              8
+            ],
+            [
+              98,
+              17
+            ],
+            [
+              98,
+              33
+            ],
+            [
+              88,
+              37
+            ],
+            [
+              78,
+              30
+            ],
+            [
+              71,
+              23
+            ]
+          ]
+        }
+      },
+      "court": {
+        "src": "/panels/three-apples/painted/yard.webp"
+      },
+      "night-1": {
+        "src": "/panels/three-apples/frames/night-1.webp",
+        "lights": [
+          {
+            "kind": "water",
+            "x": 3,
+            "y": 57,
+            "w": 45,
+            "h": 33
+          }
+        ]
+      },
+      "night-2": {
+        "src": "/panels/three-apples/frames/night-2.webp",
+        "lights": [
+          {
+            "kind": "water",
+            "x": 8,
+            "y": 50,
+            "w": 36,
+            "h": 12
+          },
+          {
+            "kind": "flame",
+            "x": 83.5,
+            "y": 25
+          },
+          {
+            "kind": "flame",
+            "x": 89.5,
+            "y": 50
+          }
+        ]
+      },
+      "night-3": {
+        "src": "/panels/three-apples/frames/night-3.webp",
+        "lights": [
+          {
+            "kind": "water",
+            "x": 2,
+            "y": 42,
+            "w": 42,
+            "h": 28
+          }
+        ]
+      },
+      "night-4": {
+        "src": "/panels/three-apples/frames/night-4.webp"
+      },
+      "body-1": {
+        "src": "/panels/three-apples/frames/body-1.webp"
+      },
+      "body-2": {
+        "src": "/panels/three-apples/frames/body-2.webp"
+      },
+      "decree-1": {
+        "src": "/panels/three-apples/frames/decree-1.webp",
+        "lights": [
+          {
+            "kind": "flame",
+            "x": 48,
+            "y": 17.5,
+            "r": 11
+          },
+          {
+            "kind": "dust",
+            "x": 18,
+            "y": 14,
+            "w": 22,
+            "h": 50
+          }
+        ]
+      },
+      "decree-2": {
+        "src": "/panels/three-apples/frames/decree-2.webp",
+        "lights": [
+          {
+            "kind": "flame",
+            "x": 40.5,
+            "y": 22
+          },
+          {
+            "kind": "flame",
+            "x": 94,
+            "y": 17,
+            "r": 11
+          },
+          {
+            "kind": "flame",
+            "x": 8.5,
+            "y": 52,
+            "r": 6
+          }
+        ]
+      },
+      "decree-3": {
+        "src": "/panels/three-apples/frames/decree-3.webp"
+      },
+      "stairs-1": {
+        "src": "/panels/three-apples/frames/stairs-1.webp"
+      },
+      "stairs-2": {
+        "src": "/panels/three-apples/frames/stairs-2.webp",
+        "lights": [
+          {
+            "kind": "water",
+            "x": 80,
+            "y": 52,
+            "w": 20,
+            "h": 38
+          },
+          {
+            "kind": "flame",
+            "x": 10.5,
+            "y": 48,
+            "r": 6
+          }
+        ]
+      },
+      "stairs-3": {
+        "src": "/panels/three-apples/frames/stairs-3.webp"
+      },
+      "named-1": {
+        "src": "/panels/three-apples/frames/named-1.webp"
+      },
+      "named-2": {
+        "src": "/panels/three-apples/frames/named-2.webp"
+      },
+      "named-3": {
+        "src": "/panels/three-apples/frames/named-3.webp"
+      },
+      "named-4": {
+        "src": "/panels/three-apples/frames/named-4.webp"
+      },
+      "bridge-1": {
+        "src": "/panels/three-apples/frames/bridge-1.webp"
+      },
+      "bridge-2": {
+        "src": "/panels/three-apples/frames/bridge-2.webp",
+        "lights": [
+          {
+            "kind": "water",
+            "x": 0,
+            "y": 4,
+            "w": 30,
+            "h": 20
+          },
+          {
+            "kind": "water",
+            "x": 86,
+            "y": 62,
+            "w": 14,
+            "h": 30
+          }
+        ]
+      },
+      "cloth-1": {
+        "src": "/panels/three-apples/frames/cloth-1.webp"
+      },
+      "cloth-2": {
+        "src": "/panels/three-apples/frames/cloth-2.webp"
+      },
+      "cloth-3": {
+        "src": "/panels/three-apples/frames/cloth-3.webp"
+      },
+      "lane-1": {
+        "src": "/panels/three-apples/frames/lane-1.webp"
+      },
+      "lane-2": {
+        "src": "/panels/three-apples/frames/lane-2.webp"
+      },
+      "lane-3": {
+        "src": "/panels/three-apples/frames/lane-3.webp"
+      },
+      "threshold-1": {
+        "src": "/panels/three-apples/frames/threshold-1.webp"
+      },
+      "threshold-2": {
+        "src": "/panels/three-apples/frames/threshold-2.webp"
+      },
+      "seized-1": {
+        "src": "/panels/three-apples/frames/seized-1.webp"
+      },
+      "seized-2": {
+        "src": "/panels/three-apples/frames/seized-2.webp",
+        "lights": [
+          {
+            "kind": "flame",
+            "x": 44,
+            "y": 21,
+            "r": 11
+          },
+          {
+            "kind": "flame",
+            "x": 95,
+            "y": 29
+          },
+          {
+            "kind": "flame",
+            "x": 23,
+            "y": 46,
+            "r": 6
+          },
+          {
+            "kind": "dust",
+            "x": 58,
+            "y": 40,
+            "w": 22,
+            "h": 42
+          }
+        ]
+      },
+      "seized-3": {
+        "src": "/panels/three-apples/frames/seized-3.webp"
+      },
+      "oldstand-1": {
+        "src": "/panels/three-apples/frames/oldstand-1.webp"
+      },
+      "oldstand-2": {
+        "src": "/panels/three-apples/frames/oldstand-2.webp"
+      },
+      "oldstand-3": {
+        "src": "/panels/three-apples/frames/oldstand-3.webp"
+      },
+      "test-1": {
+        "src": "/panels/three-apples/frames/test-1.webp"
+      },
+      "test-2": {
+        "src": "/panels/three-apples/frames/test-2.webp"
+      },
+      "test-3": {
+        "src": "/panels/three-apples/frames/test-3.webp"
+      },
+      "proved-1": {
+        "src": "/panels/three-apples/frames/proved-1.webp"
+      },
+      "proved-2": {
+        "src": "/panels/three-apples/frames/proved-2.webp"
+      },
+      "tale-1": {
+        "src": "/panels/three-apples/frames/tale-1.webp",
+        "lights": [
+          {
+            "kind": "dust",
+            "x": 22,
+            "y": 8,
+            "w": 48,
+            "h": 60
+          },
+          {
+            "kind": "flame",
+            "x": 4,
+            "y": 52,
+            "r": 7
+          }
+        ]
+      },
+      "tale-2": {
+        "src": "/panels/three-apples/frames/tale-2.webp"
+      },
+      "tale-3": {
+        "src": "/panels/three-apples/frames/tale-3.webp"
+      },
+      "tale-4": {
+        "src": "/panels/three-apples/frames/tale-4.webp"
+      },
+      "tale-5": {
+        "src": "/panels/three-apples/frames/tale-5.webp"
+      },
+      "tale-6": {
+        "src": "/panels/three-apples/frames/tale-6.webp"
+      },
+      "tale-7": {
+        "src": "/panels/three-apples/frames/tale-7.webp"
+      },
+      "tale-8": {
+        "src": "/panels/three-apples/frames/tale-8.webp",
+        "lights": [
+          {
+            "kind": "dust",
+            "x": 28,
+            "y": 8,
+            "w": 50,
+            "h": 70
+          },
+          {
+            "kind": "flame",
+            "x": 84,
+            "y": 71.5,
+            "r": 9
+          }
+        ]
+      },
+      "tale-9": {
+        "src": "/panels/three-apples/frames/tale-9.webp"
+      },
+      "tale-10": {
+        "src": "/panels/three-apples/frames/tale-10.webp"
+      },
+      "tale-11": {
+        "src": "/panels/three-apples/frames/tale-11.webp",
+        "lights": [
+          {
+            "kind": "dust",
+            "x": 35,
+            "y": 15,
+            "w": 45,
+            "h": 45
+          },
+          {
+            "kind": "flame",
+            "x": 64,
+            "y": 33,
+            "r": 6
+          }
+        ]
+      },
+      "order-1": {
+        "src": "/panels/three-apples/frames/order-1.webp"
+      },
+      "order-2": {
+        "src": "/panels/three-apples/frames/order-2.webp"
+      },
+      "clue1-1": {
+        "src": "/panels/three-apples/frames/clue1-1.webp"
+      },
+      "clue1-2": {
+        "src": "/panels/three-apples/frames/clue1-2.webp"
+      },
+      "clue2-1": {
+        "src": "/panels/three-apples/frames/clue2-1.webp"
+      },
+      "clue3-1": {
+        "src": "/panels/three-apples/frames/clue3-1.webp"
+      },
+      "clue3-2": {
+        "src": "/panels/three-apples/frames/clue3-2.webp"
+      },
+      "rayhan-1": {
+        "src": "/panels/three-apples/frames/rayhan-1.webp"
+      },
+      "rayhan-2": {
+        "src": "/panels/three-apples/frames/rayhan-2.webp"
+      },
+      "rayhan-3": {
+        "src": "/panels/three-apples/frames/rayhan-3.webp",
+        "lights": [
+          {
+            "kind": "dust",
+            "x": 12,
+            "y": 5,
+            "w": 40,
+            "h": 65
+          },
+          {
+            "kind": "water",
+            "x": 33,
+            "y": 68,
+            "w": 35,
+            "h": 6
+          },
+          {
+            "kind": "flame",
+            "x": 30,
+            "y": 57,
+            "r": 5
+          },
+          {
+            "kind": "flame",
+            "x": 68,
+            "y": 57,
+            "r": 5
+          }
+        ]
+      },
+      "hid-1": {
+        "src": "/panels/three-apples/frames/hid-1.webp"
+      },
+      "hid-2": {
+        "src": "/panels/three-apples/frames/hid-2.webp"
+      },
+      "hid-3": {
+        "src": "/panels/three-apples/frames/hid-3.webp"
+      },
+      "hid-4": {
+        "src": "/panels/three-apples/frames/hid-4.webp"
+      },
+      "hid-5": {
+        "src": "/panels/three-apples/frames/hid-5.webp"
+      },
+      "hid-6": {
+        "src": "/panels/three-apples/frames/hid-6.webp"
+      },
+      "bring-1": {
+        "src": "/panels/three-apples/frames/bring-1.webp"
+      },
+      "bring-2": {
+        "src": "/panels/three-apples/frames/bring-2.webp"
+      },
+      "judge-1": {
+        "src": "/panels/three-apples/frames/judge-1.webp"
+      },
+      "judge-2": {
+        "src": "/panels/three-apples/frames/judge-2.webp",
+        "lights": [
+          {
+            "kind": "flame",
+            "x": 44.5,
+            "y": 17,
+            "r": 11
+          },
+          {
+            "kind": "flame",
+            "x": 17,
+            "y": 31,
+            "r": 7
+          },
+          {
+            "kind": "dust",
+            "x": 32,
+            "y": 38,
+            "w": 20,
+            "h": 45
+          }
+        ]
+      },
+      "endhand-1": {
+        "src": "/panels/three-apples/frames/endhand-1.webp"
+      },
+      "endhand-2": {
+        "src": "/panels/three-apples/frames/endhand-2.webp"
+      },
+      "endhand-3": {
+        "src": "/panels/three-apples/frames/endhand-3.webp"
+      },
+      "endhand-4": {
+        "src": "/panels/three-apples/frames/endhand-4.webp"
+      },
+      "endhand-5": {
+        "src": "/panels/three-apples/frames/endhand-5.webp"
+      },
+      "endtongue-1": {
+        "src": "/panels/three-apples/frames/endtongue-1.webp"
+      },
+      "endtongue-2": {
+        "src": "/panels/three-apples/frames/endtongue-2.webp"
+      },
+      "endtongue-3": {
+        "src": "/panels/three-apples/frames/endtongue-3.webp",
+        "lights": [
+          {
+            "kind": "flame",
+            "x": 52.5,
+            "y": 67,
+            "r": 11
+          },
+          {
+            "kind": "flame",
+            "x": 45,
+            "y": 15
+          },
+          {
+            "kind": "flame",
+            "x": 42,
+            "y": 36,
+            "r": 6
+          },
+          {
+            "kind": "flame",
+            "x": 71,
+            "y": 29,
+            "r": 6
+          }
+        ]
+      },
+      "endtongue-4": {
+        "src": "/panels/three-apples/frames/endtongue-4.webp",
+        "lights": [
+          {
+            "kind": "flame",
+            "x": 50.5,
+            "y": 19,
+            "r": 11
+          },
+          {
+            "kind": "flame",
+            "x": 23.5,
+            "y": 27,
+            "r": 7
+          },
+          {
+            "kind": "flame",
+            "x": 78.5,
+            "y": 27,
+            "r": 7
+          },
+          {
+            "kind": "dust",
+            "x": 5,
+            "y": 25,
+            "w": 30,
+            "h": 50
+          }
+        ]
+      },
+      "endhaste-1": {
+        "src": "/panels/three-apples/frames/endhaste-1.webp"
+      },
+      "endhaste-2": {
+        "src": "/panels/three-apples/frames/endhaste-2.webp"
+      },
+      "endhaste-3": {
+        "src": "/panels/three-apples/frames/endhaste-3.webp"
+      },
+      "endhaste-4": {
+        "src": "/panels/three-apples/frames/endhaste-4.webp",
+        "lights": [
+          {
+            "kind": "flame",
+            "x": 51.5,
+            "y": 19,
+            "r": 11
+          },
+          {
+            "kind": "flame",
+            "x": 92,
+            "y": 38
+          },
+          {
+            "kind": "dust",
+            "x": 10,
+            "y": 25,
+            "w": 25,
+            "h": 55
+          }
+        ]
+      },
+      "endhaste-5": {
+        "src": "/panels/three-apples/frames/endhaste-5.webp"
+      }
+    }
+  }
+}
