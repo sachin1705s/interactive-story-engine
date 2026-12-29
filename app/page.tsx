@@ -13,7 +13,7 @@ import {
   writeRequest,
   type Connection,
 } from "@/lib/connection";
-import { panelSrc, thumbSrc } from "@/lib/panel";
+import { thumbSrc } from "@/lib/panel";
 import { STYLES, type StorySummary, type StyleId } from "@/lib/types";
 
 const STARTERS = [
@@ -22,8 +22,25 @@ const STARTERS = [
   { label: "The Metamorphosis", url: "https://gutenberg.pglaf.org/5/2/0/5200/5200-0.txt" },
 ];
 
-/** The story shown first: Napoleon, the first told in captions. */
-const FEATURED = "s-00dffed8c19a";
+/** Put forward in the hero: the two filmed pieces. */
+const FEATURES = [
+  {
+    href: "/film",
+    img: "/films/napoleon/posters/n-a3-austerlitz.jpg",
+    label: "The film",
+    title: "Napoleon",
+    line: "54 clips, 8 decisions, 8 endings. Toulon to Saint Helena, or somewhere else.",
+    go: "Watch it",
+  },
+  {
+    href: "/ad",
+    img: "/ads/ten-minutes/posters/opening.jpg",
+    label: "The ad",
+    title: "Ten Minutes",
+    line: "Her boyfriend is on his way, and you dress her.",
+    go: "Play it",
+  },
+];
 
 interface Config {
   canCreate: boolean;
@@ -84,9 +101,6 @@ export default function Home() {
     }
   }
 
-  // The story put forward in the hero, when it is on this shelf.
-  const featured = stories?.find((st) => st.id === FEATURED && st.status === "ready");
-
   return (
     <>
       <header className="nav">
@@ -130,20 +144,22 @@ export default function Home() {
                   the right to adapt; public-domain texts are safe.
                 </p>
               )}
-              {featured?.rootId && (
-                <Link href={`/story/${featured.id}`} className="feature">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={panelSrc(featured, `${featured.rootId}-p2`)} alt="" />
-                  <span className="feature-words">
-                    <span className="label">Start here</span>
-                    <strong>{featured.title}</strong>
-                    <span className="feature-line">From Toulon to Saint Helena. You make his decisions.</span>
-                    <span className="btn">
-                      Try it <span className="ar">→</span>
+              <div className="features">
+                {FEATURES.map((f) => (
+                  <Link key={f.href} href={f.href} className="feature">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={f.img} alt="" />
+                    <span className="feature-words">
+                      <span className="label">{f.label}</span>
+                      <strong>{f.title}</strong>
+                      <span className="feature-line">{f.line}</span>
+                      <span className="btn">
+                        {f.go} <span className="ar">→</span>
+                      </span>
                     </span>
-                  </span>
-                </Link>
-              )}
+                  </Link>
+                ))}
+              </div>
             </div>
 
             {config === null ? (
@@ -319,9 +335,9 @@ export default function Home() {
               {stories.map((s) => (
                 <Link key={s.id} href={`/story/${s.id}`} className="card">
                   <div className="card-art">
-                    {s.rootId && (
+                    {(s.cover || s.rootId) && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={thumbSrc(s, s.rootId)} alt="" loading="lazy" />
+                      <img src={s.cover ?? thumbSrc(s, s.rootId!)} alt="" loading="lazy" />
                     )}
                   </div>
                   <div className="card-body">

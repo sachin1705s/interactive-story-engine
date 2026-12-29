@@ -145,6 +145,16 @@ export function updateStory(id: string, fn: (s: Story) => void): Promise<Story> 
   });
 }
 
+/** An inquiry has no root scene, so its shelf picture is the small copy of its first page. */
+function coverOf(s: Story): string | undefined {
+  const q = s.inquiry;
+  const first = q?.scenes?.[q.start];
+  const frame = first && "frames" in first ? first.frames?.[0] : undefined;
+  const key = frame?.pic ?? frame?.art;
+  const src = key ? q?.pictures?.[key]?.src : undefined;
+  return src?.replace(/\/(frames|painted)\/[^/]+$/, `/thumbs/${key}.webp`);
+}
+
 export async function listStories(): Promise<StorySummary[]> {
   const ids = new Set<string>();
   for (const key of await listKeys("stories/")) {
@@ -169,6 +179,7 @@ export async function listStories(): Promise<StorySummary[]> {
       published: s.published,
       format: s.format,
       art: s.art,
+      cover: coverOf(s),
       nodeCount: Object.keys(s.nodes).length,
       sourceTitle: s.source.title,
     }))

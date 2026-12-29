@@ -168,4 +168,4 @@ export interface Story {
 export type StorySummary = Pick<
   Story,
   "id" | "status" | "progress" | "title" | "logline" | "style" | "createdAt" | "rootId" | "published" | "format" | "art"
-> & { nodeCount: number; sourceTitle: string };
+> & { nodeCount: number; sourceTitle: string; /** Shelf picture for a story with no opening scene of the usual kind. */ cover?: string };
